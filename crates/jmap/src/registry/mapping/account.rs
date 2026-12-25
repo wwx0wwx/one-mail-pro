@@ -980,7 +980,7 @@ pub(crate) fn validate_credential_permissions(
         .map_err(build_set_error)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/jmap/src/registry/mapping/account/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/jmap/src/registry/mapping/account/tests.rs"]
 mod tests;

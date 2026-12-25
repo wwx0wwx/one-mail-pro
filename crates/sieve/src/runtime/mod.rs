@@ -166,13 +166,13 @@ impl Runtime {
         #[allow(unused_mut)]
         let mut allowed_capabilities = AHashSet::from_iter(Capability::all().iter().cloned());
 
-        #[cfg(all(test, stalwart_tests))]
-        allowed_capabilities.insert(Capability::Other("vnd.stalwart.testsuite".to_string()));
+        #[cfg(all(test, onemailpro_tests))]
+        allowed_capabilities.insert(Capability::Other("vnd.onemailpro.testsuite".to_string()));
 
         Runtime {
             allowed_capabilities,
             environment: AHashMap::from_iter([
-                ("name".into(), "Stalwart Sieve".into()),
+                ("name".into(), "OnemailPro Sieve".into()),
                 ("version".into(), env!("CARGO_PKG_VERSION").into()),
             ]),
             metadata: Vec::new(),

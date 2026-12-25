@@ -29,12 +29,12 @@ use exchange_proto::{
     ids::ews::EwsObjectId,
 };
 use std::mem;
-#[cfg(stalwart_tests)]
+#[cfg(onemailpro_tests)]
 use std::sync::atomic::{AtomicBool, Ordering};
 use store::roaring::RoaringBitmap;
 use types::{keyword::Keyword, type_state::DataType};
 
-#[cfg(stalwart_tests)]
+#[cfg(onemailpro_tests)]
 pub static FAIL_REMOVAL: AtomicBool = AtomicBool::new(false);
 
 pub(super) enum Destination {
@@ -284,7 +284,7 @@ pub(super) async fn transfer_mail(
             ctx.account.account_id,
             &copied,
             |round, (_, item)| {
-                #[cfg(stalwart_tests)]
+                #[cfg(onemailpro_tests)]
                 if FAIL_REMOVAL.load(Ordering::Relaxed) {
                     return Ok(Err(ItemError::Conflict));
                 }

@@ -174,7 +174,7 @@ pub(super) trait IndexMessage {
     ) -> trc::Result<&mut Self>;
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/email/src/message/index/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/email/src/message/index/tests.rs"]
 mod tests;

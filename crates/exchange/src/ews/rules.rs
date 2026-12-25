@@ -1628,7 +1628,7 @@ fn address_list(values: &[String]) -> Addresses<'static> {
     )
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/exchange/src/ews/rules/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/exchange/src/ews/rules/tests.rs"]
 mod tests;

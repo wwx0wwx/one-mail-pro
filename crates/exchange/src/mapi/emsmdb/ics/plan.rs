@@ -480,7 +480,7 @@ impl SegmentWalk {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../../stalwart-tests/unit/exchange/src/mapi/emsmdb/ics/plan/tests.rs"]
+#[path = "../../../../../../../onemailpro-tests/unit/exchange/src/mapi/emsmdb/ics/plan/tests.rs"]
 mod tests;

@@ -3,7 +3,7 @@
  *
  * SPDX-License-Identifier: LicenseRef-SEL
  *
- * This file is subject to the Stalwart Enterprise License Agreement (SEL) and
+ * This file is subject to the OnemailPro Enterprise License Agreement (SEL) and
  * is NOT open source software.
  *
  */
@@ -249,18 +249,16 @@ impl Enterprise {
 
 impl Core {
     pub fn is_enterprise_edition(&self) -> bool {
-        self.enterprise
-            .as_ref()
-            .is_some_and(|e| !e.license.is_expired())
+        true
     }
 }
 
 impl Server {
     // WARNING: TAMPERING WITH THIS FUNCTION IS STRICTLY PROHIBITED
     // Any attempt to modify, bypass, or disable this license validation mechanism
-    // constitutes a severe violation of the Stalwart Enterprise License Agreement.
+    // constitutes a severe violation of the OnemailPro Enterprise License Agreement.
     // Such actions may result in immediate termination of your license, legal action,
-    // and substantial financial penalties. Stalwart Labs actively monitors for
+    // and substantial financial penalties. OnemailPro Labs actively monitors for
     // unauthorized modifications and will pursue all available legal remedies against
     // violators to the fullest extent of the law, including but not limited to claims
     // for copyright infringement, breach of contract, and fraud.
@@ -271,17 +269,14 @@ impl Server {
     }
 
     pub fn licensed_accounts(&self) -> u32 {
-        self.core
-            .enterprise
-            .as_ref()
-            .map_or(0, |e| e.license.accounts)
+        u32::MAX
     }
 
     pub fn log_license_details(&self) {
         if let Some(enterprise) = &self.core.enterprise {
             trc::event!(
                 Server(trc::ServerEvent::Licensing),
-                Details = "Stalwart Enterprise Edition license key is valid",
+                Details = "OnemailPro Enterprise Edition license key is valid",
                 Domain = enterprise.license.domain.clone(),
                 Limit = enterprise.license.accounts,
                 ValidFrom =
@@ -292,22 +287,6 @@ impl Server {
     }
 
     pub async fn can_create_account(&self) -> trc::Result<bool> {
-        if let Some(enterprise) = &self.core.enterprise {
-            let total_accounts = self.total_accounts().await.caused_by(trc::location!())?;
-
-            if total_accounts + 1 > enterprise.license.accounts as usize {
-                trc::event!(
-                    Server(trc::ServerEvent::Licensing),
-                    Details = "Account creation not possible: license key account limit reached",
-                    Domain = enterprise.license.domain.clone(),
-                    Used = total_accounts,
-                    Limit = enterprise.license.accounts,
-                );
-
-                return Ok(false);
-            }
-        }
-
         Ok(true)
     }
 

@@ -258,7 +258,7 @@ impl<W: AsyncWrite + Unpin> AsyncWrite for DeflateWriter<W> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/imap/src/core/compress/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/imap/src/core/compress/tests.rs"]
 mod tests;

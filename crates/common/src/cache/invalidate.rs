@@ -1011,7 +1011,7 @@ fn is_passkey_removed(current: &List<Credential>, new: &List<Credential>) -> boo
     passkey_ids(current).any(|id| !passkey_ids(new).any(|new_id| new_id == id))
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/common/src/cache/invalidate/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/common/src/cache/invalidate/tests.rs"]
 mod tests;

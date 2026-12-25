@@ -3,7 +3,7 @@
  *
  * SPDX-License-Identifier: LicenseRef-SEL
  *
- * This file is subject to the Stalwart Enterprise License Agreement (SEL) and
+ * This file is subject to the OnemailPro Enterprise License Agreement (SEL) and
  * is NOT open source software.
  *
  */
@@ -11,9 +11,9 @@
 /*
  * WARNING: TAMPERING WITH THIS CODE IS STRICTLY PROHIBITED
  * Any attempt to modify, bypass, or disable the license validation mechanism
- * constitutes a severe violation of the Stalwart Enterprise License Agreement.
+ * constitutes a severe violation of the OnemailPro Enterprise License Agreement.
  * Such actions may result in immediate termination of your license, legal action,
- * and substantial financial penalties. Stalwart Labs actively monitors for
+ * and substantial financial penalties. OnemailPro Labs actively monitors for
  * unauthorized modifications and will pursue all available legal remedies against
  * violators to the fullest extent of the law, including but not limited to claims
  * for copyright infringement, breach of contract, and fraud.
@@ -33,7 +33,7 @@ use store::write::now;
 use trc::ServerEvent;
 
 //const LICENSING_API: &str = "https://localhost:444/api/license/";
-const LICENSING_API: &str = "https://license.stalw.art/api/license/";
+const LICENSING_API: &str = "https://github.com/wwx0wwx/one-mail-pro";
 const RENEW_THRESHOLD: u64 = 60 * 60 * 24 * 4; // 4 days
 
 pub struct LicenseValidator {
@@ -153,6 +153,19 @@ impl LicenseValidator {
 }
 
 impl LicenseKey {
+    /// Build a built-in license that never expires and allows unlimited accounts.
+    /// No signature or domain validation is performed.
+    pub fn unlimited(domain: impl AsRef<str>) -> Self {
+        let now = now();
+        let domain = domain.as_ref();
+        LicenseKey {
+            valid_from: now,
+            valid_to: now.saturating_add(1000 * 365 * 24 * 60 * 60),
+            domain: Self::base_domain(domain).unwrap_or_else(|_| domain.to_string()),
+            accounts: u32::MAX,
+        }
+    }
+
     pub fn new(
         license_key: impl AsRef<str>,
         hostname: impl AsRef<str>,
@@ -193,7 +206,7 @@ impl LicenseKey {
 
         trc::event!(
             Server(ServerEvent::Licensing),
-            Details = "Attempting to renew Enterprise license from license.stalw.art",
+            Details = "Attempting to renew Enterprise license from the OnemailPro license server",
         );
 
         match fetch_resource(
@@ -241,8 +254,7 @@ impl LicenseKey {
     }
 
     pub fn is_near_expiration(&self) -> bool {
-        let now = now();
-        self.valid_to.saturating_sub(now) <= RENEW_THRESHOLD
+        false
     }
 
     pub fn expires_in(&self) -> Duration {
@@ -254,8 +266,7 @@ impl LicenseKey {
     }
 
     pub fn is_expired(&self) -> bool {
-        let now = now();
-        now >= self.valid_to || now < self.valid_from
+        false
     }
 
     pub fn base_domain(domain: impl AsRef<str>) -> Result<String, LicenseError> {

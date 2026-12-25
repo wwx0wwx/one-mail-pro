@@ -175,7 +175,7 @@ fn is_astring_char(ch: u8) -> bool {
     ch > 0x20 && ch < 0x7f && !matches!(ch, b'(' | b')' | b'{' | b'"' | b'\\' | b'%' | b'*')
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/imap-proto/src/protocol/metadata/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/imap-proto/src/protocol/metadata/tests.rs"]
 mod tests;

@@ -932,7 +932,7 @@ impl Pickle for AddressBook {
                 None
             }
         } else {
-            Some("Stalwart Address Book ({account})".to_string())
+            Some("OnemailPro Address Book ({account})".to_string())
         };
         let field1: Option<String> = if block.has(1) {
             if block.flag(1) {
@@ -998,7 +998,7 @@ impl Pickle for AddressBook {
 impl Default for AddressBook {
     fn default() -> Self {
         Self {
-            default_display_name: Some("Stalwart Address Book ({account})".to_string()),
+            default_display_name: Some("OnemailPro Address Book ({account})".to_string()),
             default_href_name: Some("default".to_string()),
             max_v_card_size: 524288u64,
             max_address_books: Some(250u64),
@@ -16542,7 +16542,7 @@ impl Default for Bootstrap {
             request_tls_certificate: true,
             generate_dkim_keys: true,
             data_store: DataStore::RocksDb(RocksDbStore {
-                path: "/var/lib/stalwart/".to_string(),
+                path: "/var/lib/onemailpro/".to_string(),
                 ..Default::default()
             }),
             blob_store: BlobStore::Default,
@@ -16550,7 +16550,7 @@ impl Default for Bootstrap {
             in_memory_store: InMemoryStore::Default,
             directory: DirectoryBootstrap::Internal,
             tracer: Tracer::Log(TracerLog {
-                path: "/var/log/stalwart/".to_string(),
+                path: "/var/log/onemailpro/".to_string(),
                 ..Default::default()
             }),
             dns_server: DnsServerBootstrap::Manual,
@@ -18941,7 +18941,7 @@ impl Pickle for Calendar {
                 None
             }
         } else {
-            Some("Stalwart Calendar ({account})".to_string())
+            Some("OnemailPro Calendar ({account})".to_string())
         };
         let field1: Option<String> = if block.has(1) {
             if block.flag(1) {
@@ -19080,7 +19080,7 @@ impl Pickle for Calendar {
 impl Default for Calendar {
     fn default() -> Self {
         Self {
-            default_display_name: Some("Stalwart Calendar ({account})".to_string()),
+            default_display_name: Some("OnemailPro Calendar ({account})".to_string()),
             default_href_name: Some("default".to_string()),
             max_attendees: 100u64,
             max_recurrence_expansions: 3000u64,
@@ -19290,7 +19290,7 @@ impl Pickle for CalendarAlarm {
         let field3: String = if block.has(3) {
             Pickle::unpickle(stream)?
         } else {
-            "Stalwart Calendar".to_string()
+            "OnemailPro Calendar".to_string()
         };
         let field4: Duration = if block.has(4) {
             Pickle::unpickle(stream)?
@@ -19317,7 +19317,7 @@ impl Default for CalendarAlarm {
             allow_external_rcpts: false,
             enable: true,
             from_address: Default::default(),
-            from_name: "Stalwart Calendar".to_string(),
+            from_name: "OnemailPro Calendar".to_string(),
             min_trigger_interval: Duration::from_millis(3600000),
         }
     }
@@ -60199,7 +60199,7 @@ impl Pickle for Metrics {
         let field4: String = if block.has(4) {
             Pickle::unpickle(stream)?
         } else {
-            "stalwart".to_string()
+            "onemailpro".to_string()
         };
         let field5: Option<String> = if block.has(5) {
             if block.flag(0) {
@@ -60235,7 +60235,7 @@ impl Default for Metrics {
             prometheus: Default::default(),
             metrics: Default::default(),
             metrics_policy: EventPolicy::Exclude,
-            service_name: "stalwart".to_string(),
+            service_name: "onemailpro".to_string(),
             service_namespace: Default::default(),
             resource_attributes: Default::default(),
         }
@@ -65506,7 +65506,7 @@ impl MtaStageConnect {
         ExpressionContext {
             expr: &self.smtp_greeting,
             default: Some(Expression {
-                else_: "system('hostname') + ' Stalwart ESMTP at your service'".to_string(),
+                else_: "system('hostname') + ' OnemailPro ESMTP at your service'".to_string(),
                 ..Default::default()
             }),
             property: Property::SmtpGreeting,
@@ -65568,7 +65568,7 @@ impl Pickle for MtaStageConnect {
             Pickle::unpickle(stream)?
         } else {
             Expression {
-                else_: "system('hostname') + ' Stalwart ESMTP at your service'".to_string(),
+                else_: "system('hostname') + ' OnemailPro ESMTP at your service'".to_string(),
                 ..Default::default()
             }
         };
@@ -65601,7 +65601,7 @@ impl Default for MtaStageConnect {
     fn default() -> Self {
         Self {
             smtp_greeting: Expression {
-                else_: "system('hostname') + ' Stalwart ESMTP at your service'".to_string(),
+                else_: "system('hostname') + ' OnemailPro ESMTP at your service'".to_string(),
                 ..Default::default()
             },
             hostname: Expression {
@@ -67332,7 +67332,7 @@ impl Pickle for MySqlSettings {
         let field2: String = if block.has(2) {
             Pickle::unpickle(stream)?
         } else {
-            "stalwart".to_string()
+            "onemailpro".to_string()
         };
         let field3: Option<String> = if block.has(3) {
             if block.flag(0) {
@@ -67341,7 +67341,7 @@ impl Pickle for MySqlSettings {
                 None
             }
         } else {
-            Some("stalwart".to_string())
+            Some("onemailpro".to_string())
         };
         let field4: SecretKeyOptional = if block.has(4) {
             Pickle::unpickle(stream)?
@@ -67365,8 +67365,8 @@ impl Default for MySqlSettings {
         Self {
             host: Default::default(),
             port: 3306u64,
-            database: "stalwart".to_string(),
-            auth_username: Some("stalwart".to_string()),
+            database: "onemailpro".to_string(),
+            auth_username: Some("onemailpro".to_string()),
             auth_secret: Default::default(),
         }
     }
@@ -67638,7 +67638,7 @@ impl Pickle for MySqlStore {
         let field9: String = if block.has(9) {
             Pickle::unpickle(stream)?
         } else {
-            "stalwart".to_string()
+            "onemailpro".to_string()
         };
         let field10: Option<String> = if block.has(10) {
             if block.flag(6) {
@@ -67647,7 +67647,7 @@ impl Pickle for MySqlStore {
                 None
             }
         } else {
-            Some("stalwart".to_string())
+            Some("onemailpro".to_string())
         };
         let field11: SecretKeyOptional = if block.has(11) {
             Pickle::unpickle(stream)?
@@ -67701,8 +67701,8 @@ impl Default for MySqlStore {
             // SPDX-SnippetEnd
             host: Default::default(),
             port: 3306u64,
-            database: "stalwart".to_string(),
-            auth_username: Some("stalwart".to_string()),
+            database: "onemailpro".to_string(),
+            auth_username: Some("onemailpro".to_string()),
             auth_secret: Default::default(),
         }
     }
@@ -67954,7 +67954,7 @@ impl Pickle for NatsCoordinator {
                 None
             }
         } else {
-            Some("stalwart".to_string())
+            Some("onemailpro".to_string())
         };
         let field13: SecretTextOptional = if block.has(13) {
             Pickle::unpickle(stream)?
@@ -67996,7 +67996,7 @@ impl Default for NatsCoordinator {
             use_tls: false,
             allow_invalid_certs: false,
             auth_secret: Default::default(),
-            auth_username: Some("stalwart".to_string()),
+            auth_username: Some("onemailpro".to_string()),
             credentials: Default::default(),
         }
     }
@@ -73872,7 +73872,7 @@ impl Pickle for PostgreSqlSettings {
         let field2: String = if block.has(2) {
             Pickle::unpickle(stream)?
         } else {
-            "stalwart".to_string()
+            "onemailpro".to_string()
         };
         let field3: Option<String> = if block.has(3) {
             if block.flag(0) {
@@ -73881,7 +73881,7 @@ impl Pickle for PostgreSqlSettings {
                 None
             }
         } else {
-            Some("stalwart".to_string())
+            Some("onemailpro".to_string())
         };
         let field4: SecretKeyOptional = if block.has(4) {
             Pickle::unpickle(stream)?
@@ -73915,8 +73915,8 @@ impl Default for PostgreSqlSettings {
         Self {
             host: Default::default(),
             port: 5432u64,
-            database: "stalwart".to_string(),
-            auth_username: Some("stalwart".to_string()),
+            database: "onemailpro".to_string(),
+            auth_username: Some("onemailpro".to_string()),
             auth_secret: Default::default(),
             options: Default::default(),
         }
@@ -74164,7 +74164,7 @@ impl Pickle for PostgreSqlStore {
         let field8: String = if block.has(8) {
             Pickle::unpickle(stream)?
         } else {
-            "stalwart".to_string()
+            "onemailpro".to_string()
         };
         let field9: Option<String> = if block.has(9) {
             if block.flag(4) {
@@ -74173,7 +74173,7 @@ impl Pickle for PostgreSqlStore {
                 None
             }
         } else {
-            Some("stalwart".to_string())
+            Some("onemailpro".to_string())
         };
         let field10: SecretKeyOptional = if block.has(10) {
             Pickle::unpickle(stream)?
@@ -74246,8 +74246,8 @@ impl Default for PostgreSqlStore {
             // SPDX-SnippetEnd
             host: Default::default(),
             port: 5432u64,
-            database: "stalwart".to_string(),
-            auth_username: Some("stalwart".to_string()),
+            database: "onemailpro".to_string(),
+            auth_username: Some("onemailpro".to_string()),
             auth_secret: Default::default(),
             options: Default::default(),
         }
@@ -98556,7 +98556,7 @@ impl Pickle for TracerLog {
         let field1: String = if block.has(1) {
             Pickle::unpickle(stream)?
         } else {
-            "stalwart.log".to_string()
+            "onemailpro.log".to_string()
         };
         let field2: LogRotateFrequency = if block.has(2) {
             Pickle::unpickle(stream)?
@@ -98602,7 +98602,7 @@ impl Default for TracerLog {
     fn default() -> Self {
         Self {
             path: Default::default(),
-            prefix: "stalwart.log".to_string(),
+            prefix: "onemailpro.log".to_string(),
             rotate: LogRotateFrequency::Daily,
             ansi: true,
             multiline: false,

@@ -325,7 +325,7 @@ fn is_audio_subtype(subtype: &[u8]) -> bool {
     )
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/calcard/src/vcard/media_type/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/calcard/src/vcard/media_type/tests.rs"]
 mod tests;

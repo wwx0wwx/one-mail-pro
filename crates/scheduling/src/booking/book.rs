@@ -53,7 +53,7 @@ use trc::AddContext;
 use types::id::Id;
 use utils::{sanitize_envelope_address, text::substring};
 
-#[cfg(stalwart_tests)]
+#[cfg(onemailpro_tests)]
 use std::{
     sync::atomic::{AtomicBool, Ordering},
     time::Duration,
@@ -63,9 +63,9 @@ const TAG_HOLD_USED: u8 = b'x';
 const MAX_KEY_LEN: usize = 64;
 const MAX_ANSWER_VALUES: usize = 64;
 const REPLACE_ATTEMPTS: usize = 3;
-#[cfg(stalwart_tests)]
+#[cfg(onemailpro_tests)]
 pub static PAUSE_NEXT_BOOK: AtomicBool = AtomicBool::new(false);
-#[cfg(stalwart_tests)]
+#[cfg(onemailpro_tests)]
 pub static BOOK_PAUSED: AtomicBool = AtomicBool::new(false);
 
 #[derive(Debug, Deserialize)]
@@ -253,7 +253,7 @@ impl Scheduler<'_> {
 
         let accounts = booking_accounts(&page.object, &plan, claim.assignee);
         let event_account = event_account(&page.object, &accounts.0, &accounts.1);
-        #[cfg(stalwart_tests)]
+        #[cfg(onemailpro_tests)]
         if PAUSE_NEXT_BOOK.swap(false, Ordering::Relaxed) {
             BOOK_PAUSED.store(true, Ordering::Relaxed);
             while BOOK_PAUSED.load(Ordering::Relaxed) {

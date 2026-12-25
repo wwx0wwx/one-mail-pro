@@ -908,7 +908,7 @@ impl ArchiveCompression for CalendarEventNotificationContent {
     const COMPRESSION: Compression = Compression::Zstd(Some(Dictionary::Calendar));
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/groupware/src/calendar/index/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/groupware/src/calendar/index/tests.rs"]
 mod tests;

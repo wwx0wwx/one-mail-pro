@@ -660,7 +660,7 @@ const fn device_folder(slot: u16, kind: u8, id: u32) -> ExchangeClass {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/exchange/src/store/eas/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/exchange/src/store/eas/tests.rs"]
 mod tests;

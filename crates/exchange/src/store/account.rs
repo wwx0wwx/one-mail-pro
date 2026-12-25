@@ -479,7 +479,7 @@ impl ExchangeAccountStore for Server {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/exchange/src/store/account/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/exchange/src/store/account/tests.rs"]
 mod tests;

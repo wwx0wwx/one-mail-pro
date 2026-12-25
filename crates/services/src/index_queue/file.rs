@@ -209,7 +209,7 @@ fn lossy_prefix(contents: &[u8], max_len: usize) -> Cow<'_, str> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/services/src/index_queue/file/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/services/src/index_queue/file/tests.rs"]
 mod tests;

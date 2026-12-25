@@ -545,7 +545,7 @@ fn participant_key(id: String) -> EventKey<'static> {
     ])))
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/groupware/src/calendar/hidden/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/groupware/src/calendar/hidden/tests.rs"]
 mod tests;

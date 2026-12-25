@@ -41,9 +41,9 @@ use utils::map::bitmap::Bitmap;
 
 const MAX_STREAM_SUBSCRIPTIONS: usize = 200;
 const NO_BUFFERING: &str = "X-NoBuffering";
-#[cfg(not(stalwart_tests))]
+#[cfg(not(onemailpro_tests))]
 const KEEPALIVE: Duration = Duration::from_secs(45);
-#[cfg(stalwart_tests)]
+#[cfg(onemailpro_tests)]
 const KEEPALIVE: Duration = Duration::from_secs(2);
 const TOO_MANY: &str = "A stream can carry at most 200 subscriptions.";
 const INVALID: &str = "Subscription is invalid.";

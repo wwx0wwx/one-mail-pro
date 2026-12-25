@@ -80,7 +80,7 @@ impl FromStr for Hash128 {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/utils/src/hash128/tests.rs"]
+#[path = "../../../../onemailpro-tests/unit/utils/src/hash128/tests.rs"]
 mod tests;

@@ -18,17 +18,17 @@ mod names;
 mod normalize;
 mod presentation_data;
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/text-extract/src/pdf/tables/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/text-extract/src/pdf/tables/tests.rs"]
 mod tests;
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/text-extract/src/pdf/tables/tests_cjk.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/text-extract/src/pdf/tables/tests_cjk.rs"]
 mod tests_cjk;
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/text-extract/src/pdf/tables/tests_normalize.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/text-extract/src/pdf/tables/tests_normalize.rs"]
 mod tests_normalize;
 
 pub(crate) use self::cid::CidCollection;

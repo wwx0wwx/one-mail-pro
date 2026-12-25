@@ -42,7 +42,7 @@ fn split_list(header: &str) -> impl Iterator<Item = &str> {
         .filter(|candidate| !candidate.is_empty())
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/scim-proto/src/etag/tests.rs"]
+#[path = "../../../../onemailpro-tests/unit/scim-proto/src/etag/tests.rs"]
 mod tests;

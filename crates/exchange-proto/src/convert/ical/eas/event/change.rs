@@ -1548,7 +1548,7 @@ fn remove_all(component: &mut ICalendarComponent, name: &ICalendarProperty) {
     component.entries.retain(|entry| &entry.name != name);
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../../../stalwart-tests/unit/exchange-proto/src/convert/ical/eas/event/change/tests.rs"]
+#[path = "../../../../../../../../onemailpro-tests/unit/exchange-proto/src/convert/ical/eas/event/change/tests.rs"]
 mod tests;

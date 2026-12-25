@@ -39,24 +39,24 @@ use utils::{failed, snowflake::SnowflakeIdGenerator, tls::client_cert_verifier};
 const DEFAULT_RECOVERY_MODE_PORT: u16 = 8080;
 
 pub fn recovery_mode_addr() -> StdSocketAddr {
-    let ip = match std::env::var("STALWART_RECOVERY_MODE_BIND")
+    let ip = match std::env::var("ONEMAILPRO_RECOVERY_MODE_BIND")
         .ok()
         .filter(|value| !value.trim().is_empty())
     {
         Some(ip) => ip.trim().parse().unwrap_or_else(|_| {
             failed(&format!(
-                "Invalid STALWART_RECOVERY_MODE_BIND value {ip:?}: expected an IP address."
+                "Invalid ONEMAILPRO_RECOVERY_MODE_BIND value {ip:?}: expected an IP address."
             ))
         }),
         None => IpAddr::V6(Ipv6Addr::UNSPECIFIED),
     };
-    let port = match std::env::var("STALWART_RECOVERY_MODE_PORT")
+    let port = match std::env::var("ONEMAILPRO_RECOVERY_MODE_PORT")
         .ok()
         .filter(|value| !value.trim().is_empty())
     {
         Some(port) => port.trim().parse().unwrap_or_else(|_| {
             failed(&format!(
-                "Invalid STALWART_RECOVERY_MODE_PORT value {port:?}: expected a port number."
+                "Invalid ONEMAILPRO_RECOVERY_MODE_PORT value {port:?}: expected a port number."
             ))
         }),
         None => DEFAULT_RECOVERY_MODE_PORT,
@@ -437,7 +437,7 @@ fn is_ipv6_unsupported(err: &std::io::Error) -> bool {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/common/src/config/server/listener/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/common/src/config/server/listener/tests.rs"]
 mod tests;

@@ -692,7 +692,7 @@ impl Tracers {
             }
         } else {
             // Add default tracer if none were found
-            let level = std::env::var("STALWART_RECOVERY_MODE_LOG_LEVEL")
+            let level = std::env::var("ONEMAILPRO_RECOVERY_MODE_LOG_LEVEL")
                 .ok()
                 .and_then(|level| Level::from_str(&level).ok())
                 .unwrap_or(Level::Info);
@@ -885,7 +885,7 @@ impl std::fmt::Debug for OtelMetrics {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/common/src/config/telemetry/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/common/src/config/telemetry/tests.rs"]
 mod tests;

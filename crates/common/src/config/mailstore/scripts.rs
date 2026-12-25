@@ -108,7 +108,7 @@ impl Scripting {
             .with_protected_headers(untrusted.protected_headers)
             .with_vacation_default_subject(untrusted.default_subject)
             .with_vacation_subject_prefix(untrusted.default_subject_prefix)
-            .with_env_variable("name", "Stalwart Server")
+            .with_env_variable("name", "OnemailPro Server")
             .with_env_variable("version", VERSION_PUBLIC)
             .with_env_variable("location", "MS")
             .with_env_variable("phase", "during");
@@ -231,7 +231,7 @@ impl Scripting {
             trusted_compiler,
             untrusted_scripts,
             trusted_scripts,
-            http_client: utils::http::http_client_builder(cfg!(stalwart_tests))
+            http_client: utils::http::http_client_builder(cfg!(onemailpro_tests))
                 .pool_max_idle_per_host(0)
                 .redirect(reqwest::redirect::Policy::none())
                 .build()

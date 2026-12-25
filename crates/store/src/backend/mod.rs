@@ -24,9 +24,9 @@ pub mod fs;
 pub mod http;
 #[cfg(feature = "keep")]
 pub mod keep;
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/store/src/backend/iterate_tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/store/src/backend/iterate_tests.rs"]
 mod iterate_tests;
 pub mod local;
 pub mod meili;
@@ -43,9 +43,9 @@ pub mod redis;
 pub mod rocksdb;
 #[cfg(feature = "s3")]
 pub mod s3;
-#[cfg(all(stalwart_tests, any(feature = "postgres", feature = "mysql")))]
+#[cfg(all(onemailpro_tests, any(feature = "postgres", feature = "mysql")))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/store/src/backend/sql_fault.rs"]
+#[path = "../../../../../onemailpro-tests/unit/store/src/backend/sql_fault.rs"]
 pub mod sql_fault;
 #[cfg(feature = "sqlite")]
 pub mod sqlite;
@@ -176,7 +176,7 @@ pub(crate) mod worker {
         U: FnMut() -> trc::Result<V> + Send,
         V: Send,
     {
-        #[cfg(stalwart_tests)]
+        #[cfg(onemailpro_tests)]
         let mut f = super::block_hook::wrap(&mut f);
         match Handle::try_current().map(|handle| handle.runtime_flavor()) {
             Ok(RuntimeFlavor::MultiThread) => tokio::task::block_in_place(&mut f),
@@ -185,9 +185,9 @@ pub(crate) mod worker {
     }
 }
 
-#[cfg(all(stalwart_tests, any(feature = "rocks", feature = "sqlite")))]
+#[cfg(all(onemailpro_tests, any(feature = "rocks", feature = "sqlite")))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/store/src/backend/block_hook.rs"]
+#[path = "../../../../../onemailpro-tests/unit/store/src/backend/block_hook.rs"]
 pub mod block_hook;
 
 #[allow(dead_code)]

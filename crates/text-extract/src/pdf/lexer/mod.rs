@@ -6,9 +6,9 @@
 
 mod number;
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/text-extract/src/pdf/lexer/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/text-extract/src/pdf/lexer/tests.rs"]
 mod tests;
 
 use memchr::{memchr, memchr2, memchr3};

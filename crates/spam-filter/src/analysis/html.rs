@@ -471,7 +471,7 @@ fn can_contain_url(text: &str) -> bool {
         .any(|byte| matches!(byte, b'.' | b'['))
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/spam-filter/src/analysis/html/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/spam-filter/src/analysis/html/tests.rs"]
 mod tests;

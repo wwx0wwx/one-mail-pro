@@ -87,7 +87,7 @@ fn is_domain(value: &str) -> bool {
             .all(|ch| is_atext_byte(ch) || matches!(ch, b'.' | b'[' | b']' | b':'))
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/smtp-proto/src/address/tests.rs"]
+#[path = "../../../../onemailpro-tests/unit/smtp-proto/src/address/tests.rs"]
 mod tests;

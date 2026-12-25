@@ -29,7 +29,7 @@ use trc::AddContext;
 use types::id::Id;
 
 const MAX_HOLDS: usize = 100;
-const HOLD_UID_PREFIX: &str = "stalwart-poll-hold-";
+const HOLD_UID_PREFIX: &str = "onemailpro-poll-hold-";
 
 struct Wanted<'x> {
     key: &'x str,

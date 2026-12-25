@@ -424,7 +424,7 @@ fn as_bool(value: &Value) -> Option<bool> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/scim/src/users/patch/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/scim/src/users/patch/tests.rs"]
 mod tests;

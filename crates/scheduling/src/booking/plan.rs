@@ -1228,7 +1228,7 @@ fn status_blocks(status: BookingStatus, created_at: i64, code_expiry: i64, now: 
 }
 
 pub(crate) fn session_uid_prefix(page_id: Id) -> String {
-    format!("stalwart-booking-g{}-", page_id.id())
+    format!("onemailpro-booking-g{}-", page_id.id())
 }
 
 fn exceeds(days: &[i32], from: i32, to: i32, cap: Option<u64>) -> bool {
@@ -1258,7 +1258,7 @@ pub(crate) fn secs(value: u64) -> i64 {
     i64::try_from(value).unwrap_or(i64::MAX / 4)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/scheduling/src/booking/plan/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/scheduling/src/booking/plan/tests.rs"]
 mod tests;

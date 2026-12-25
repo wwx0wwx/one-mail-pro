@@ -353,7 +353,7 @@ impl From<AttrError> for Error {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/dav-proto/src/parser/tokenizer/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/dav-proto/src/parser/tokenizer/tests.rs"]
 mod tests;

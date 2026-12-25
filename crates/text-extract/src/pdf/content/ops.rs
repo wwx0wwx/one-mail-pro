@@ -178,7 +178,7 @@ impl<'a> Operands<'a> {
         self.len = 0;
     }
 
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, onemailpro_tests))]
     pub(crate) fn len(&self) -> usize {
         self.len
     }
@@ -211,7 +211,7 @@ impl<'a> Operands<'a> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/text-extract/src/pdf/content/ops/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/text-extract/src/pdf/content/ops/tests.rs"]
 mod tests;

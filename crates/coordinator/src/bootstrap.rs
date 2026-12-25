@@ -91,7 +91,7 @@ impl Coordinator {
 
 #[cfg(any(feature = "redis", feature = "keep"))]
 fn default_coordinator_error() -> String {
-    "Default coordinator requires a Stalwart Keep, Redis, Redis Cluster, Redis Sentinel or sharded Redis in-memory store".to_string()
+    "Default coordinator requires a OnemailPro Keep, Redis, Redis Cluster, Redis Sentinel or sharded Redis in-memory store".to_string()
 }
 
 #[cfg(feature = "redis")]

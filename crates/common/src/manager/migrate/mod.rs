@@ -381,7 +381,7 @@ fn describe(errors: &[ValidationError]) -> String {
 
 fn newer_version_error(version: u32) -> trc::Error {
     migration_error(format!(
-        "The configuration was written by a newer Stalwart version (config version {version}, expected {CONFIG_VERSION})."
+        "The configuration was written by a newer OnemailPro version (config version {version}, expected {CONFIG_VERSION})."
     ))
 }
 

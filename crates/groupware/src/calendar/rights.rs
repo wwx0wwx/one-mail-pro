@@ -999,7 +999,7 @@ impl PropertyClass for JSCalendarProperty<Id> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/groupware/src/calendar/rights/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/groupware/src/calendar/rights/tests.rs"]
 mod tests;

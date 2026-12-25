@@ -86,7 +86,7 @@ default-members = [
 rkyv = { version = "0.8.18", features = ["little_endian", "unaligned"] }
 
 [workspace.lints.rust]
-unexpected_cfgs = { level = "warn", check-cfg = ['cfg(stalwart_tests)'] }
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(onemailpro_tests)'] }
 
 [workspace.lints.clippy]
 result_unit_err = "allow"

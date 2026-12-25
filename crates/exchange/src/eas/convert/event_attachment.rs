@@ -297,7 +297,7 @@ fn stored_add<'x>(
     Ok(regular.then_some((client_id, content.0.as_ref())))
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/exchange/src/eas/convert/event_attachment/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/exchange/src/eas/convert/event_attachment/tests.rs"]
 mod tests;

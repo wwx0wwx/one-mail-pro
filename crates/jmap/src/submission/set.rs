@@ -54,7 +54,7 @@ use types::{
 };
 use utils::{map::vec_map::VecMap, sanitize_envelope_address};
 
-#[cfg(stalwart_tests)]
+#[cfg(onemailpro_tests)]
 pub static FAIL_NEXT_SUBMISSION_COMMIT: std::sync::atomic::AtomicBool =
     std::sync::atomic::AtomicBool::new(false);
 
@@ -333,7 +333,7 @@ impl EmailSubmissionSet for Server {
 
         // Write changes
         if !batch.is_empty() {
-            #[cfg(stalwart_tests)]
+            #[cfg(onemailpro_tests)]
             let _failure = FAIL_NEXT_SUBMISSION_COMMIT
                 .swap(false, std::sync::atomic::Ordering::Relaxed)
                 .then(|| store::dispatch::StoreOps::fail_commits(0, 1));

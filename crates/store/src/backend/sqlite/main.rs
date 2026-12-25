@@ -22,7 +22,7 @@ const BUSY_TIMEOUT_MS: u32 = 30000;
 const STATEMENT_CACHE_CAPACITY: usize = 256;
 const MIN_POOL_CONNECTIONS: u32 = 4;
 const MAX_POOL_CONNECTIONS: u32 = 16;
-pub(crate) const DEFAULT_DATABASE_FILE: &str = "stalwart.db";
+pub(crate) const DEFAULT_DATABASE_FILE: &str = "onemailpro.db";
 
 impl SqliteStore {
     pub fn open(config: structs::SqliteStore) -> Result<Store, String> {
@@ -138,12 +138,12 @@ fn init_connection(conn: &mut Connection) -> Result<(), rusqlite::Error> {
     Ok(())
 }
 
-#[cfg(stalwart_tests)]
+#[cfg(onemailpro_tests)]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/store/src/backend/sqlite/main/test_support.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/store/src/backend/sqlite/main/test_support.rs"]
 mod test_support;
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/store/src/backend/sqlite/main/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/store/src/backend/sqlite/main/tests.rs"]
 mod tests;

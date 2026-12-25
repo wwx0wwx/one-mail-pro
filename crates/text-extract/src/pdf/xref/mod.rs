@@ -383,7 +383,7 @@ fn read_section<'a>(
     Some(trailer)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/text-extract/src/pdf/xref/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/text-extract/src/pdf/xref/tests.rs"]
 mod tests;

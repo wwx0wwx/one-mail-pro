@@ -194,7 +194,7 @@ fn single(values: Values<'_>) -> Option<Value<'_>> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/exchange/src/vacation/window/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/exchange/src/vacation/window/tests.rs"]
 mod tests;

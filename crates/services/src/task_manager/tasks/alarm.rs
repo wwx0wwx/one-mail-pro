@@ -75,7 +75,7 @@ use crate::task_manager::{
 
 const ALARM_GRACE: i64 = 86400;
 const ALARM_EXPIRED: &str = "Alarm expired before it could be delivered";
-const DEFAULT_ALARM_SENDER_NAME: &str = "Stalwart Calendar";
+const DEFAULT_ALARM_SENDER_NAME: &str = "OnemailPro Calendar";
 
 pub(crate) trait SendAlarmTask: Sync + Send {
     fn send_display_alarm(

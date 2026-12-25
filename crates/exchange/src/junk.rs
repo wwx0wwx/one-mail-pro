@@ -393,7 +393,7 @@ fn invalid(account_id: u32, err: RuleError) -> trc::Error {
         .caused_by(trc::location!())
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/exchange/src/junk/tests.rs"]
+#[path = "../../../../onemailpro-tests/unit/exchange/src/junk/tests.rs"]
 mod tests;

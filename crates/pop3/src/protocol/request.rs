@@ -321,7 +321,7 @@ impl Mechanism {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/pop3/src/protocol/request/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/pop3/src/protocol/request/tests.rs"]
 mod tests;

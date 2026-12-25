@@ -487,7 +487,7 @@ impl RawElement<'_> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/dav-proto/src/requests/filter/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/dav-proto/src/requests/filter/tests.rs"]
 mod tests;

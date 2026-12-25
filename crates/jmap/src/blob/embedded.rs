@@ -607,7 +607,7 @@ fn assert_embedded_size<T, P: Property>(
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/jmap/src/blob/embedded/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/jmap/src/blob/embedded/tests.rs"]
 mod tests;

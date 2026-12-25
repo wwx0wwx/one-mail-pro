@@ -33,7 +33,7 @@ pub mod managed;
 
 pub const MANAGED_SCRIPT_NAME: &str = "managed";
 pub const MANAGED_SCRIPT_ID: u32 = 0;
-pub const SENDER_AUTHENTICATED_ENV: &str = "vnd.stalwart.sender-authenticated";
+pub const SENDER_AUTHENTICATED_ENV: &str = "vnd.onemailpro.sender-authenticated";
 pub const NOT_JUNK_FLAG: &str = "$notjunk";
 pub const FLAGGED_FLAG: &str = "\\Flagged";
 pub const MAX_SIZE_KB: u64 = 1 << 32;
@@ -50,7 +50,7 @@ pub(crate) const HEADER_VAR: &str = "rule";
 pub(crate) const DOLLAR_VAR: &str = "d";
 pub const SENDERS_HEADER: &str = "senders";
 pub(crate) const FORWARDED_BY_HEADER: &str = "X-Forwarded-By";
-const FORWARDER_ID_CONTEXT: &str = "Stalwart mail rules X-Forwarded-By";
+const FORWARDER_ID_CONTEXT: &str = "OnemailPro mail rules X-Forwarded-By";
 pub(crate) const DEFAULT_VACATION_TEXT: &str = "I am away.";
 pub(crate) const AUTO_SUBMITTED_HEADER: &str = "auto-submitted";
 pub(crate) const AUTO_SUBMITTED_PATTERN: &str = "auto-*";
@@ -877,7 +877,7 @@ impl Display for RuleError {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/email/src/sieve/rules/tests/mod.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/email/src/sieve/rules/tests/mod.rs"]
 mod tests;

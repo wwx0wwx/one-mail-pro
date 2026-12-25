@@ -18,10 +18,10 @@ use registry::schema::structs;
 use rocksdb::checkpoint::Checkpoint;
 use std::{fs::DirEntry, io, path::Path};
 
-const CHECKPOINT_DIR: &str = ".stalwart-backup-checkpoint";
-const BACKUP_STAGING_DIR: &str = ".stalwart-backup-staging";
-const STAGING_DIR: &str = ".stalwart-restore";
-const PREVIOUS_DIR: &str = ".stalwart-previous";
+const CHECKPOINT_DIR: &str = ".onemailpro-backup-checkpoint";
+const BACKUP_STAGING_DIR: &str = ".onemailpro-backup-staging";
+const STAGING_DIR: &str = ".onemailpro-restore";
+const PREVIOUS_DIR: &str = ".onemailpro-previous";
 const RESERVED_DIRS: [&str; 4] = [
     CHECKPOINT_DIR,
     BACKUP_STAGING_DIR,
@@ -249,7 +249,7 @@ fn is_empty_dir(path: &Path) -> Result<bool, String> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/store/src/backend/rocksdb/backup/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/store/src/backend/rocksdb/backup/tests.rs"]
 mod tests;

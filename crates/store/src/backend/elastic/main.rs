@@ -131,7 +131,7 @@ pub(crate) async fn assert_success(response: Result<Response, Error>) -> trc::Re
     }
 }
 
-#[cfg(stalwart_tests)]
+#[cfg(onemailpro_tests)]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/store/src/backend/elastic/main/test_support.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/store/src/backend/elastic/main/test_support.rs"]
 mod test_support;

@@ -18037,8 +18037,8 @@ impl EnumImpl for SieveCapability {
             b"spamtest" => SieveCapability::Spamtest,
             b"spamtestplus" => SieveCapability::Spamtestplus,
             b"virustest" => SieveCapability::Virustest,
-            b"vnd.stalwart.while" => SieveCapability::VndStalwartWhile,
-            b"vnd.stalwart.expressions" => SieveCapability::VndStalwartExpressions,
+            b"vnd.onemailpro.while" => SieveCapability::VndOnemailProWhile,
+            b"vnd.onemailpro.expressions" => SieveCapability::VndOnemailProExpressions,
         }
         .copied()
     }
@@ -18092,8 +18092,8 @@ impl EnumImpl for SieveCapability {
             SieveCapability::Spamtest => "spamtest",
             SieveCapability::Spamtestplus => "spamtestplus",
             SieveCapability::Virustest => "virustest",
-            SieveCapability::VndStalwartWhile => "vnd.stalwart.while",
-            SieveCapability::VndStalwartExpressions => "vnd.stalwart.expressions",
+            SieveCapability::VndOnemailProWhile => "vnd.onemailpro.while",
+            SieveCapability::VndOnemailProExpressions => "vnd.onemailpro.expressions",
         }
     }
 
@@ -18150,8 +18150,8 @@ impl EnumImpl for SieveCapability {
             44 => Some(SieveCapability::Spamtest),
             45 => Some(SieveCapability::Spamtestplus),
             46 => Some(SieveCapability::Virustest),
-            47 => Some(SieveCapability::VndStalwartWhile),
-            48 => Some(SieveCapability::VndStalwartExpressions),
+            47 => Some(SieveCapability::VndOnemailProWhile),
+            48 => Some(SieveCapability::VndOnemailProExpressions),
             _ => None,
         }
     }

@@ -21,7 +21,7 @@ impl RegistryStore {
             RegistryInit::Ok(data_store) => {
                 if inner.env_recovery_admin.is_some() && !inner.env_recovery_mode {
                     eprintln!(
-                        "⚠️  STALWART_RECOVERY_ADMIN is set outside recovery mode: this account \
+                        "⚠️  ONEMAILPRO_RECOVERY_ADMIN is set outside recovery mode: this account \
                          has full administrator access and bypasses two-factor authentication. \
                          Unset it once it is no longer needed."
                     );
@@ -40,18 +40,18 @@ impl RegistryStore {
                         .collect::<String>();
                     eprintln!();
                     eprintln!("════════════════════════════════════════════════════════════");
-                    eprintln!("🔑 Stalwart bootstrap mode - temporary administrator account");
+                    eprintln!("🔑 OnemailPro bootstrap mode - temporary administrator account");
                     eprintln!();
                     eprintln!("   username: admin");
                     eprintln!("   password: {password}");
                     eprintln!();
                     eprintln!("Use these credentials to complete the initial setup at the");
-                    eprintln!("/admin web UI. Once setup is done, Stalwart will provision a");
+                    eprintln!("/admin web UI. Once setup is done, OnemailPro will provision a");
                     eprintln!("permanent administrator and this temporary account will no");
                     eprintln!("longer apply.");
                     eprintln!();
                     eprintln!("This password is shown only once. To pin a credential");
-                    eprintln!("instead, set STALWART_RECOVERY_ADMIN=admin:<password> in the");
+                    eprintln!("instead, set ONEMAILPRO_RECOVERY_ADMIN=admin:<password> in the");
                     eprintln!("env file.");
                     eprintln!("════════════════════════════════════════════════════════════");
                     eprintln!();
@@ -149,7 +149,7 @@ impl RegistryStore {
     }
 }
 
-#[cfg(stalwart_tests)]
+#[cfg(onemailpro_tests)]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/store/src/build/registry/test_support.rs"]
+#[path = "../../../../../onemailpro-tests/unit/store/src/build/registry/test_support.rs"]
 mod test_support;

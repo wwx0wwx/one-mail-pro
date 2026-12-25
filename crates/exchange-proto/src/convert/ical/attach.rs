@@ -277,7 +277,7 @@ fn fingerprint(name: Option<&str>, content_type: Option<&str>, len: usize) -> u3
     feed(hash, &u64::try_from(len).unwrap_or(u64::MAX).to_le_bytes())
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/exchange-proto/src/convert/ical/attach/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/exchange-proto/src/convert/ical/attach/tests.rs"]
 mod tests;

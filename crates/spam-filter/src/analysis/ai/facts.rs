@@ -3,7 +3,7 @@
  *
  * SPDX-License-Identifier: LicenseRef-SEL
  *
- * This file is subject to the Stalwart Enterprise License Agreement (SEL) and
+ * This file is subject to the OnemailPro Enterprise License Agreement (SEL) and
  * is NOT open source software.
  *
  */
@@ -521,7 +521,7 @@ pub(crate) fn truncate_chars(text: &str, max_chars: usize) -> (&str, bool) {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/spam-filter/src/analysis/ai/facts/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/spam-filter/src/analysis/ai/facts/tests.rs"]
 mod tests;

@@ -351,7 +351,7 @@ impl Candidates {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/dav/src/common/search/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/dav/src/common/search/tests.rs"]
 mod tests;

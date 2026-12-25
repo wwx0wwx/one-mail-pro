@@ -281,7 +281,7 @@ fn is_pchar(byte: u8) -> bool {
             | b'@')
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/common/src/storage/dav/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/common/src/storage/dav/tests.rs"]
 mod tests;

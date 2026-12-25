@@ -181,7 +181,7 @@ async fn dkim_management(
     let mut temporary_errors = String::new();
 
     for algorithm in create_signatures {
-        #[cfg(stalwart_tests)]
+        #[cfg(onemailpro_tests)]
         let secret = {
             if dkim.selector_template.contains("dummy") {
                 match algorithm {
@@ -208,7 +208,7 @@ async fn dkim_management(
         };
 
         // Generate new key and selector
-        #[cfg(not(stalwart_tests))]
+        #[cfg(not(onemailpro_tests))]
         let secret = match generate_dkim_private_key(algorithm, dkim.rsa_key_size).await? {
             Ok(secret) => secret,
             Err(err) => {
@@ -747,7 +747,7 @@ async fn update_signature(
     }
 }
 
-#[cfg(stalwart_tests)]
+#[cfg(onemailpro_tests)]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/services/src/task_manager/tasks/dkim/test_support.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/services/src/task_manager/tasks/dkim/test_support.rs"]
 mod test_support;

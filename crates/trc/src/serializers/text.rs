@@ -357,7 +357,7 @@ impl Display for Error {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/trc/src/serializers/text/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/trc/src/serializers/text/tests.rs"]
 mod tests;

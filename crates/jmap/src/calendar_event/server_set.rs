@@ -343,7 +343,7 @@ impl BlobIdValues for Value<'_, JSCalendarProperty<Id>, JSCalendarValue<Id, Blob
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/jmap/src/calendar_event/server_set/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/jmap/src/calendar_event/server_set/tests.rs"]
 mod tests;

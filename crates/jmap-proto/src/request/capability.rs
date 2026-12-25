@@ -97,8 +97,8 @@ pub enum Capability {
     FileNode = 1 << 15,
     #[serde(rename(serialize = "urn:ietf:params:jmap:mail:share"))]
     MailShare = 1 << 16,
-    #[serde(rename(serialize = "urn:stalwart:jmap"))]
-    Stalwart = 1 << 17,
+    #[serde(rename(serialize = "urn:onemailpro:jmap"))]
+    OnemailPro = 1 << 17,
     #[serde(rename(serialize = "urn:ietf:params:jmap:webpush-vapid"))]
     WebPushVapid = 1 << 18,
     #[serde(rename(serialize = "urn:ietf:params:jmap:emailpush"))]
@@ -361,7 +361,7 @@ impl Capability {
             Capability::PrincipalsAvailability => "urn:ietf:params:jmap:principals:availability",
             Capability::FileNode => "urn:ietf:params:jmap:filenode",
             Capability::MailShare => "urn:ietf:params:jmap:mail:share",
-            Capability::Stalwart => "urn:stalwart:jmap",
+            Capability::OnemailPro => "urn:onemailpro:jmap",
             Capability::WebPushVapid => "urn:ietf:params:jmap:webpush-vapid",
             Capability::EmailPush => "urn:ietf:params:jmap:emailpush",
             Capability::Metadata => "urn:ietf:params:jmap:metadata",
@@ -398,7 +398,7 @@ impl Capability {
             Capability::PrincipalsAvailability,
             Capability::FileNode,
             Capability::MailShare,
-            Capability::Stalwart,
+            Capability::OnemailPro,
             Capability::WebPushVapid,
             Capability::EmailPush,
             Capability::Metadata,
@@ -452,7 +452,7 @@ impl Session {
 impl Default for SieveSessionCapabilities {
     fn default() -> Self {
         Self {
-            implementation: "Stalwart v1.0.0",
+            implementation: "OnemailPro v1.0.0",
         }
     }
 }
@@ -576,7 +576,7 @@ impl Capability {
             "urn:ietf:params:jmap:contacts:parse" => Capability::ContactsParse,
             "urn:ietf:params:jmap:calendars:parse" => Capability::CalendarsParse,
             "urn:ietf:params:jmap:mail:share" => Capability::MailShare,
-            "urn:stalwart:jmap" => Capability::Stalwart,
+            "urn:onemailpro:jmap" => Capability::OnemailPro,
             "urn:ietf:params:jmap:webpush-vapid" => Capability::WebPushVapid,
             "urn:ietf:params:jmap:emailpush" => Capability::EmailPush,
             "urn:ietf:params:jmap:metadata" => Capability::Metadata,
@@ -631,7 +631,7 @@ impl<'de> Deserialize<'de> for RequestedCapabilities {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/jmap-proto/src/request/capability/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/jmap-proto/src/request/capability/tests.rs"]
 mod tests;

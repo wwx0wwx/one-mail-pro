@@ -354,7 +354,7 @@ pub fn display_name(user: &User<'_>) -> Option<String> {
         .or_else(|| user.name.as_ref().and_then(Name::composed))
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/scim/src/users/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/scim/src/users/tests.rs"]
 mod tests;

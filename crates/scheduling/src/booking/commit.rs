@@ -344,7 +344,7 @@ impl Scheduler<'_> {
             Some(existing) => existing.uid.to_string(),
             None if session => format!("{}{start}", session_uid_prefix(page_id)),
             None => format!(
-                "stalwart-booking-{:016x}@{}",
+                "onemailpro-booking-{:016x}@{}",
                 rng().random::<u64>(),
                 email_site.site.domain_name
             ),

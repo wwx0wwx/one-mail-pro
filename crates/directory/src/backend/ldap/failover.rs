@@ -121,7 +121,7 @@ impl LdapServers {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/directory/src/backend/ldap/failover/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/directory/src/backend/ldap/failover/tests.rs"]
 mod tests;

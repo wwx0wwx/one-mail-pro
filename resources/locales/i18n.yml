@@ -2615,43 +2615,43 @@ brand.link_other:
   fa-IR: اطلاعات بیشتر
 
 brand.powered_by:
-  en-US: Powered by Stalwart
-  es-ES: Con la tecnología de Stalwart
-  fr-FR: Propulsé par Stalwart
-  de-DE: Bereitgestellt von Stalwart
-  it-IT: Basato su Stalwart
-  pt-PT: Com tecnologia Stalwart
-  nl-NL: Mogelijk gemaakt door Stalwart
-  da-DK: Drevet af Stalwart
-  ca-ES: Funciona amb Stalwart
-  el-GR: Με την υποστήριξη του Stalwart
-  sv-SE: Drivs av Stalwart
-  pl-PL: Obsługiwane przez Stalwart
-  pt-BR: Com tecnologia Stalwart
-  ru-RU: Работает на Stalwart
-  uk-UA: Працює на Stalwart
-  bg-BG: Задвижвано от Stalwart
-  cs-CZ: Využívá Stalwart
-  sk-SK: Využíva Stalwart
-  sl-SI: Poganja Stalwart
-  hr-HR: Pokreće Stalwart
-  lt-LT: Veikia su Stalwart
-  hu-HU: A Stalwart működteti
-  ro-RO: Oferit de Stalwart
-  fi-FI: "Toteutus: Stalwart"
-  nb-NO: Drevet av Stalwart
-  tr-TR: Stalwart tarafından desteklenmektedir
-  zh-CN: 由 Stalwart 提供支持
-  zh-TW: 由 Stalwart 提供技術支援
-  ja-JP: Stalwart で稼働
-  ko-KR: Stalwart 기반
-  th-TH: ขับเคลื่อนโดย Stalwart
-  vi-VN: Được hỗ trợ bởi Stalwart
-  id-ID: Didukung oleh Stalwart
-  hi-IN: Stalwart द्वारा संचालित
-  ar-SA: مدعوم من Stalwart
-  he-IL: מופעל על ידי Stalwart
-  fa-IR: قدرت‌گرفته از Stalwart
+  en-US: Powered by OnemailPro
+  es-ES: Con la tecnología de OnemailPro
+  fr-FR: Propulsé par OnemailPro
+  de-DE: Bereitgestellt von OnemailPro
+  it-IT: Basato su OnemailPro
+  pt-PT: Com tecnologia OnemailPro
+  nl-NL: Mogelijk gemaakt door OnemailPro
+  da-DK: Drevet af OnemailPro
+  ca-ES: Funciona amb OnemailPro
+  el-GR: Με την υποστήριξη του OnemailPro
+  sv-SE: Drivs av OnemailPro
+  pl-PL: Obsługiwane przez OnemailPro
+  pt-BR: Com tecnologia OnemailPro
+  ru-RU: Работает на OnemailPro
+  uk-UA: Працює на OnemailPro
+  bg-BG: Задвижвано от OnemailPro
+  cs-CZ: Využívá OnemailPro
+  sk-SK: Využíva OnemailPro
+  sl-SI: Poganja OnemailPro
+  hr-HR: Pokreće OnemailPro
+  lt-LT: Veikia su OnemailPro
+  hu-HU: A OnemailPro működteti
+  ro-RO: Oferit de OnemailPro
+  fi-FI: "Toteutus: OnemailPro"
+  nb-NO: Drevet av OnemailPro
+  tr-TR: OnemailPro tarafından desteklenmektedir
+  zh-CN: 由 OnemailPro 提供支持
+  zh-TW: 由 OnemailPro 提供技術支援
+  ja-JP: OnemailPro で稼働
+  ko-KR: OnemailPro 기반
+  th-TH: ขับเคลื่อนโดย OnemailPro
+  vi-VN: Được hỗ trợ bởi OnemailPro
+  id-ID: Didukung oleh OnemailPro
+  hi-IN: OnemailPro द्वारा संचालित
+  ar-SA: مدعوم من OnemailPro
+  he-IL: מופעל על ידי OnemailPro
+  fa-IR: قدرت‌گرفته از OnemailPro
 
 # BEGIN web strings (generated from .ignore/cal-new/scratch/st-cal-ui/i18n)
 web.book_12h:

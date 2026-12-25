@@ -443,7 +443,7 @@ pub(super) fn class_has_prefix(message_class: &[u8], prefix: &[u8]) -> bool {
         })
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/exchange/src/mapi/emsmdb/store/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/exchange/src/mapi/emsmdb/store/tests.rs"]
 mod tests;

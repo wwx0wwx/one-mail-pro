@@ -31,7 +31,7 @@ use store::{
 use trc::AddContext;
 use types::id::Id;
 
-#[cfg(stalwart_tests)]
+#[cfg(onemailpro_tests)]
 pub static SESSION_TOKEN_RENEWALS: std::sync::atomic::AtomicUsize =
     std::sync::atomic::AtomicUsize::new(0);
 
@@ -243,7 +243,7 @@ impl Server {
         remote_ip: StdIpAddr,
     ) -> trc::Result<Option<AccessToken>> {
         if access_token.is_grant_revocation_pending(&self.inner.cache.grant_revocations) {
-            #[cfg(stalwart_tests)]
+            #[cfg(onemailpro_tests)]
             SESSION_TOKEN_RENEWALS.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
             return self
                 .renew_access_token(access_token, remote_ip)
@@ -254,7 +254,7 @@ impl Server {
         if access_token.is_built_from(&inner) && !access_token.has_expired() {
             Ok(None)
         } else {
-            #[cfg(stalwart_tests)]
+            #[cfg(onemailpro_tests)]
             SESSION_TOKEN_RENEWALS.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
             access_token
                 .renew_session(inner, access_token.token_scope(), remote_ip)
@@ -567,7 +567,7 @@ impl Server {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/common/src/auth/oauth/grant/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/common/src/auth/oauth/grant/tests.rs"]
 mod tests;

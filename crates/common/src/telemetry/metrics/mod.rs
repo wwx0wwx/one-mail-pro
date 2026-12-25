@@ -17,7 +17,7 @@ pub mod prometheus;
 pub mod store;
 // SPDX-SnippetEnd
 
-#[cfg(all(feature = "enterprise", any(feature = "dev_mode", stalwart_tests)))]
+#[cfg(all(feature = "enterprise", any(feature = "dev_mode", onemailpro_tests)))]
 pub mod test_data;
 
 impl Inner {

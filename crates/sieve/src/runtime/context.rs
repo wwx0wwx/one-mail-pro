@@ -766,7 +766,7 @@ impl<'x> Context<'x> {
                     line_pos: invalid.line_pos,
                 });
             }
-            #[cfg(all(test, stalwart_tests))]
+            #[cfg(all(test, onemailpro_tests))]
             ops::TestCmd::OP => {
                 let cmd = ops::TestCmd::decode(cur)?;
                 self.pos = cur.pos;
@@ -775,7 +775,7 @@ impl<'x> Context<'x> {
                     self.test_outcome(result)
                 }
             }
-            #[cfg(all(test, stalwart_tests))]
+            #[cfg(all(test, onemailpro_tests))]
             ops::TestCmdTest::OP => {
                 let cmd = ops::TestCmdTest::decode(cur)?;
                 self.pos = cur.pos;
@@ -1261,7 +1261,7 @@ impl Capability {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 impl<'x> Context<'x> {
     pub(crate) fn with_runtime(self, runtime: &'x Runtime) -> Context<'x> {
         Context { runtime, ..self }

@@ -410,9 +410,9 @@ fn scope_code(scope: &str) -> Option<&'static str> {
         "urn:ietf:params:oauth:scope:contacts" => "contacts",
         "urn:ietf:params:oauth:scope:calendars" => "calendars",
         "urn:ietf:params:oauth:scope:files" => "files",
-        "urn:stalwart:oauth:scope:security" => "security",
-        "urn:stalwart:oauth:scope:settings" => "settings",
-        "urn:stalwart:oauth:scope:full" => SCOPE_FULL_ACCESS,
+        "urn:onemailpro:oauth:scope:security" => "security",
+        "urn:onemailpro:oauth:scope:settings" => "settings",
+        "urn:onemailpro:oauth:scope:full" => SCOPE_FULL_ACCESS,
     )
     .copied()
 }
@@ -543,7 +543,7 @@ pub(super) fn redirect_location<'x>(
         .finish()
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/http/src/auth/oauth/authorize/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/http/src/auth/oauth/authorize/tests.rs"]
 mod tests;

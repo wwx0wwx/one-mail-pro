@@ -58,7 +58,7 @@ use trc::AddContext;
 use types::{collection::Collection, id::Id};
 use utils::{map::vec_map::VecMap, sanitize_envelope_address};
 
-#[cfg(stalwart_tests)]
+#[cfg(onemailpro_tests)]
 use std::sync::atomic::{AtomicU64, Ordering};
 
 pub const UNAVAILABLE_PROVIDER: &str =
@@ -71,11 +71,11 @@ const INVALID_EMAIL: &str = "Invalid email address";
 pub(crate) const UNKNOWN_SCHEDULE: &str = "No schedule with this name in the booking profile";
 pub const UNKNOWN_CALENDAR: &str = "No calendar with this id in the account";
 const MAX_PRIVATE_LINK_NAME: usize = 64;
-#[cfg(not(stalwart_tests))]
+#[cfg(not(onemailpro_tests))]
 const PURGE_BATCH: usize = 256;
-#[cfg(stalwart_tests)]
+#[cfg(onemailpro_tests)]
 const PURGE_BATCH: usize = 4;
-#[cfg(stalwart_tests)]
+#[cfg(onemailpro_tests)]
 pub static PURGE_REFUSED: AtomicU64 = AtomicU64::new(u64::MAX);
 
 #[derive(Debug)]
@@ -1593,7 +1593,7 @@ fn strip_account(inner: &mut ObjectInner, account: Id) -> bool {
 }
 
 async fn purge_object(server: &Server, object_id: ObjectId) -> trc::Result<bool> {
-    #[cfg(stalwart_tests)]
+    #[cfg(onemailpro_tests)]
     if object_id.id().id() == PURGE_REFUSED.load(Ordering::Relaxed) {
         return Ok(false);
     }

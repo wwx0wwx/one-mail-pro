@@ -37,7 +37,7 @@ use types::{
 };
 
 pub(crate) const MAX_SEQUENCE: u64 = i64::MAX as u64;
-const PRODID: &str = "-//Stalwart Labs//Booking//EN";
+const PRODID: &str = "-//OnemailPro Labs//Booking//EN";
 const EVENT_PROPERTIES: usize = 14;
 
 pub(crate) struct EventSpec<'x> {
@@ -562,7 +562,7 @@ fn is_safe_uri(url: &str) -> bool {
             .any(|ch| ch.is_ascii_control() || ch == b' ' || ch == b'"')
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/scheduling/src/event/tests.rs"]
+#[path = "../../../../onemailpro-tests/unit/scheduling/src/event/tests.rs"]
 mod tests;

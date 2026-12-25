@@ -399,10 +399,10 @@
         select.value = current;
     }
 
-    var BEARER_KEY = 'stalwart.bearer';
-    var PKCE_KEY = 'stalwart.pkce';
-    var SIGNIN_ERROR_KEY = 'stalwart.signin-error';
-    var SIGNIN_EMAIL_KEY = 'stalwart.signin-email';
+    var BEARER_KEY = 'onemailpro.bearer';
+    var PKCE_KEY = 'onemailpro.pkce';
+    var SIGNIN_ERROR_KEY = 'onemailpro.signin-error';
+    var SIGNIN_EMAIL_KEY = 'onemailpro.signin-email';
     var SIGNIN_PATH = '/book/_signin';
     var CLIENT_PATH = '/book/oauth-client.json';
     var DEFAULT_TOKEN_SECS = 3600;
@@ -428,7 +428,7 @@
         return stored && typeof stored.token === 'string' && stored.expires > Date.now() ? stored.token : null;
     }
 
-    var SIGNOUT_EVENT = 'stalwart-signout';
+    var SIGNOUT_EVENT = 'onemailpro-signout';
 
     function signOut() {
         sessionSet(BEARER_KEY, null);
@@ -1278,7 +1278,7 @@
         var name = str(brand.displayName);
         var home = brandHome();
         var holder = home
-            ? link(home, { 'class': cls, id: 'brand-home', 'aria-label': t('common_home', { name: name || 'Stalwart' }) })
+            ? link(home, { 'class': cls, id: 'brand-home', 'aria-label': t('common_home', { name: name || 'OnemailPro' }) })
             : h('span', { 'class': cls });
         if (brand.logo || brand.logoDark) {
             UI.renderBrandLogo(holder, brand, S.base);
@@ -1337,7 +1337,7 @@
     function poweredLink() {
         var brand = obj(S.brand);
         if (brand.hidePoweredBy) return null;
-        var powered = h('a', { 'class': 'powered', href: 'https://stalw.art', target: '_blank', rel: 'noopener noreferrer' });
+        var powered = h('a', { 'class': 'powered', href: 'https://github.com/wwx0wwx/one-mail-pro', target: '_blank', rel: 'noopener noreferrer' });
         UI.renderPoweredBy(powered, t('brand_powered_by'));
         return powered;
     }
@@ -1629,7 +1629,7 @@
         a.href = '#';
         a.addEventListener('click', function () {
             if (a.getAttribute('href') !== '#') return;
-            var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Stalwart//Scheduling//EN', 'METHOD:PUBLISH', 'BEGIN:VEVENT',
+            var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//OnemailPro//Scheduling//EN', 'METHOD:PUBLISH', 'BEGIN:VEVENT',
                 'UID:' + icsText(ev.uid), 'DTSTAMP:' + icsDate(now()),
                 ev.day ? 'DTSTART;VALUE=DATE:' + icsDay(ev.day, 0) : 'DTSTART:' + icsDate(ev.start),
                 ev.day ? 'DTEND;VALUE=DATE:' + icsDay(ev.day, 1) : 'DTEND:' + icsDate(ev.end), 'SUMMARY:' + icsText(ev.title)];

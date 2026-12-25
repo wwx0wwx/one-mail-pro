@@ -121,10 +121,10 @@ impl<T, E: std::fmt::Display> UnwrapFailure<T> for Result<T, E> {
                     Reason = err.to_compact_string()
                 );
 
-                #[cfg(stalwart_tests)]
+                #[cfg(onemailpro_tests)]
                 panic!("{message}: {err}");
 
-                #[cfg(not(stalwart_tests))]
+                #[cfg(not(onemailpro_tests))]
                 {
                     eprintln!("{message}: {err}");
                     exit_failed();
@@ -503,7 +503,7 @@ pub fn error_chain(err: &(dyn std::error::Error + 'static)) -> String {
     message
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/utils/src/tests.rs"]
+#[path = "../../../../onemailpro-tests/unit/utils/src/tests.rs"]
 mod tests;

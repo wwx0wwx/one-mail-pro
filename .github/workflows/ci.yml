@@ -358,9 +358,9 @@ jobs:
       - name: Build
         run: |
           rustup target add ${{matrix.target}}
-          cargo build --release --target ${{matrix.target}} -p stalwart --no-default-features --features "sqlite postgres mysql rocks foundationdb s3 redis keep azure nats enterprise exchange"
+          cargo build --release --target ${{matrix.target}} -p onemailpro --no-default-features --features "sqlite postgres mysql rocks foundationdb s3 redis keep azure nats enterprise exchange"
           mkdir -p artifacts
-          mv ./target/${{matrix.target}}/release/stalwart.exe ./artifacts/stalwart.exe
+          mv ./target/${{matrix.target}}/release/onemailpro.exe ./artifacts/onemailpro.exe
 
       - name: Upload Artifacts
         uses: actions/upload-artifact@v7.0.2
@@ -462,11 +462,11 @@ jobs:
             export CARGO_TERM_COLOR=always
             export CARGO_NET_RETRY=10
             export ROCKSDB_COMPILE=1
-            cargo build --release -p stalwart --no-default-features --features "sqlite postgres mysql rocks foundationdb s3 redis keep azure nats enterprise exchange"
+            cargo build --release -p onemailpro --no-default-features --features "sqlite postgres mysql rocks foundationdb s3 redis keep azure nats enterprise exchange"
             mkdir -p artifacts
-            cp /tmp/target/release/stalwart artifacts/stalwart
-            if readelf -d artifacts/stalwart | grep -q librocksdb; then echo "stalwart links the system librocksdb"; exit 1; fi
-            ./artifacts/stalwart --version
+            cp /tmp/target/release/onemailpro artifacts/onemailpro
+            if readelf -d artifacts/onemailpro | grep -q librocksdb; then echo "onemailpro links the system librocksdb"; exit 1; fi
+            ./artifacts/onemailpro --version
 
       - name: Upload Artifacts
         uses: actions/upload-artifact@v7.0.2

@@ -626,7 +626,7 @@ impl Display for CalendarProperty {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/jmap-proto/src/object/calendar/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/jmap-proto/src/object/calendar/tests.rs"]
 mod tests;

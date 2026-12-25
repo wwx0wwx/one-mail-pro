@@ -236,7 +236,7 @@ impl AsyncWrite for ResponseDeadline {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/store/src/backend/postgres/connect/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/store/src/backend/postgres/connect/tests.rs"]
 mod tests;

@@ -311,9 +311,9 @@ impl Resolvers {
         let negative_ttl = bp.setting_infallible::<Cache>().await.negative_ttl;
 
         Resolvers {
-            #[cfg(not(stalwart_tests))]
+            #[cfg(not(onemailpro_tests))]
             dnssec_available: ensure_dnssec(&resolver_config, &dnssec.resolver).await,
-            #[cfg(stalwart_tests)]
+            #[cfg(onemailpro_tests)]
             dnssec_available: true,
             dns: MessageAuthenticator::new(resolver_config, opts)
                 .unwrap()
@@ -323,7 +323,7 @@ impl Resolvers {
     }
 }
 
-#[cfg(not(stalwart_tests))]
+#[cfg(not(onemailpro_tests))]
 async fn ensure_dnssec(config: &ResolverConfig, resolver: &TokioResolver) -> bool {
     config.name_servers().iter().any(|name_server| {
         name_server
@@ -492,7 +492,7 @@ impl Clone for Resolvers {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/common/src/config/smtp/resolver/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/common/src/config/smtp/resolver/tests.rs"]
 mod tests;

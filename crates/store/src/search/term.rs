@@ -765,7 +765,7 @@ fn account_term_key_order(
     )
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/store/src/search/term_differential.rs"]
+#[path = "../../../../../onemailpro-tests/unit/store/src/search/term_differential.rs"]
 mod differential;

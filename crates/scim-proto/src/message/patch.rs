@@ -254,7 +254,7 @@ impl<T: std::fmt::Display> Serialize for Displayed<'_, T> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/scim-proto/src/message/patch/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/scim-proto/src/message/patch/tests.rs"]
 mod tests;

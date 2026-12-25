@@ -254,7 +254,7 @@ impl Language {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/nlp/src/language/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/nlp/src/language/tests.rs"]
 mod tests;

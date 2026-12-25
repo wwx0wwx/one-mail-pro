@@ -143,7 +143,7 @@ impl fmt::Display for PatchPath<'_> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/scim-proto/src/path/tests.rs"]
+#[path = "../../../../onemailpro-tests/unit/scim-proto/src/path/tests.rs"]
 mod tests;

@@ -13,7 +13,7 @@ use scim_proto::{CONTENT_TYPE, ResourceType, message::error::Error as ScimError}
 use std::fmt::Write;
 use store::registry::write::RegistryWriteResult;
 
-pub const REALM: &str = "Bearer realm=\"Stalwart SCIM\"";
+pub const REALM: &str = "Bearer realm=\"OnemailPro SCIM\"";
 
 pub type Result<T> = std::result::Result<T, Error>;
 
@@ -333,7 +333,7 @@ fn scim_name(property: Property) -> &'static str {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/scim/src/error/tests.rs"]
+#[path = "../../../../onemailpro-tests/unit/scim/src/error/tests.rs"]
 mod tests;

@@ -916,7 +916,7 @@ fn instant_from_seconds(seconds: i64) -> Result<Timestamp, ConvertError> {
     Timestamp::from_second(seconds).map_err(|_| ConvertError::Unsupported)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../../stalwart-tests/unit/exchange-proto/src/convert/ical/eas/event/tests.rs"]
+#[path = "../../../../../../../onemailpro-tests/unit/exchange-proto/src/convert/ical/eas/event/tests.rs"]
 mod tests;

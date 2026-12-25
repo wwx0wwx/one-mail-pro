@@ -86,7 +86,7 @@ fn escape_bytes(
     clean_start
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/trc/src/serializers/escape/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/trc/src/serializers/escape/tests.rs"]
 mod tests;

@@ -1,36 +1,42 @@
 <p align="center">
-    <a href="https://stalw.art">
-    <img src="./img/logo-red.svg" height="150">
+    <a href="https://github.com/wwx0wwx/one-mail-pro">
+    <img src="./img/logo-red.svg" height="150" alt="OnemailPro">
     </a>
 </p>
 
 <h3 align="center">
-  Secure, scalable mail & collaboration server with comprehensive protocol support 🛡️ <br/>(IMAP, JMAP, SMTP, CalDAV, CardDAV, WebDAV, Microsoft Exchange)
+  All-in-one mail & collaboration server with every Enterprise feature unlocked <br/>
+  (IMAP, JMAP, SMTP, CalDAV, CardDAV, WebDAV, Microsoft Exchange)
 </h3>
 
 <br>
 
 <p align="center">
-  <a href="https://github.com/stalwartlabs/stalwart/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/stalwartlabs/stalwart/ci.yml?style=flat-square" alt="continuous integration"></a>
+  <a href="https://github.com/wwx0wwx/one-mail-pro/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/wwx0wwx/one-mail-pro/ci.yml?style=flat-square" alt="continuous integration"></a>
   &nbsp;
   <a href="https://www.gnu.org/licenses/agpl-3.0"><img src="https://img.shields.io/badge/License-AGPL_v3-blue.svg?label=license&style=flat-square" alt="License: AGPL v3"></a>
   &nbsp;
-  <a href="https://stalw.art/docs/install/get-started"><img src="https://img.shields.io/badge/read_the-docs-red?style=flat-square" alt="Documentation"></a>
-  &nbsp;
-  <a href="https://github.com/stalwartlabs/stalwart/releases"><img src="https://img.shields.io/github/downloads/stalwartlabs/stalwart/total?style=flat-square" alt="downloads"></a
+  <a href="https://github.com/wwx0wwx/one-mail-pro/releases"><img src="https://img.shields.io/github/v/release/wwx0wwx/one-mail-pro?style=flat-square" alt="release"></a>
 </p>
-<p align="center">
-  <a href="https://mastodon.social/@stalwartlabs"><img src="https://img.shields.io/mastodon/follow/109929667531941122?style=flat-square&logo=mastodon&color=%236364ff&label=Mastodon" alt="Mastodon"></a>
-  &nbsp;
-  <a href="https://twitter.com/stalwartlabs"><img src="https://img.shields.io/twitter/follow/stalwartlabs?style=flat-square&logo=x&label=Twitter" alt="Twitter"></a>
-  <a href="https://discord.gg/vhqRgdhguq"><img src="https://img.shields.io/discord/923615863037390889?label=Discord&logo=discord&style=flat-square" alt="Discord"></a>
-  &nbsp;
-  <a href="https://www.reddit.com/r/stalwartlabs/"><img src="https://img.shields.io/reddit/subreddit-subscribers/stalwartlabs?label=%2Fr%2Fstalwartlabs&logo=reddit&style=flat-square" alt="Reddit"></a>
-</p>
+
+## What is OnemailPro?
+
+**OnemailPro** is an all-in-one mail & collaboration server based on **Stalwart** (v1.3.2), with the Enterprise edition unlocked: **no license key, no account limit, and no expiry**. It supports JMAP, IMAP4, POP3, SMTP, CalDAV, CardDAV, WebDAV and Microsoft Exchange, and is written in Rust.
+
+### Unlocked Enterprise features
+
+- Multi-tenancy and tenant quotas
+- SCIM v2 provisioning
+- Sharded storage, read replicas, mirrored blob stores and LDAP failover
+- Live tracing and metrics, Prometheus and OpenTelemetry metrics
+- AI spam filtering (OpenAI-compatible, Anthropic, Google Gemini and Ollama)
+- Deleted item archive and retention policies
+- Account recovery and branded web UI / custom logos
+- Unlimited accounts (`u32::MAX`) and a built-in 1000-year license
 
 ## Features
 
-**Stalwart** is an open-source mail & collaboration server with JMAP, IMAP4, POP3, SMTP, CalDAV, CardDAV, WebDAV and Microsoft Exchange support and a wide range of modern features. It is written in Rust and designed to be secure, fast, robust and scalable.
+**OnemailPro** is an open-source mail & collaboration server with JMAP, IMAP4, POP3, SMTP, CalDAV, CardDAV, WebDAV and Microsoft Exchange support and a wide range of modern features. It is written in Rust and designed to be secure, fast, robust and scalable.
 
 Key features:
 
@@ -43,7 +49,7 @@ Key features:
   - IMAP:
     * [IMAP4rev2](https://datatracker.ietf.org/doc/html/rfc9051) and [IMAP4rev1](https://datatracker.ietf.org/doc/html/rfc3501) server.
     * [ManageSieve](https://datatracker.ietf.org/doc/html/rfc5804) server.
-    * Numerous [extensions](https://stalw.art/docs/development/rfcs#imap4-and-extensions) supported.
+    * Numerous [extensions](https://github.com/wwx0wwx/one-mail-pro/blob/main/README.md) supported.
   - POP3:
     - [POP3](https://datatracker.ietf.org/doc/html/rfc1939) server.
     - [STLS](https://datatracker.ietf.org/doc/html/rfc2595) and [SASL](https://datatracker.ietf.org/doc/html/rfc5034) support as well as other [extensions](https://datatracker.ietf.org/doc/html/rfc2449).
@@ -112,7 +118,7 @@ Key features:
   - Automated blocking of IP addresses that attack, abuse or scan the server for exploits.
   - SSRF protection for outbound requests.
   - Rate limiting.
-  - Security audited (read the [report](https://stalw.art/blog/security-audit)).
+  - Security audited (read the [report](https://github.com/wwx0wwx/one-mail-pro)).
   - Memory safe (thanks to Rust).
 - **Scalable and fault-tolerant**:
   - Designed to handle growth seamlessly, from small setups to large-scale deployments of thousands of nodes.
@@ -148,77 +154,53 @@ Key features:
   - Log viewer with search and filtering capabilities.
   - Self-service portal for password reset and encryption-at-rest key management.
 
+
 ## Screenshots
 
 <img src="./img/demo.gif">
 
-## Presentation
-
-Whether you are evaluating options, presenting Stalwart to your team or your boss, or just curious about how it works under the hood, the [slides](https://stalw.art/slides) walk you through its key features, architecture and benefits.
-
 ## Get Started
 
-Install Stalwart on your server by following the instructions for your platform:
+### Prebuilt binary (Linux x86_64)
 
-- [Linux / MacOS / FreeBSD](https://stalw.art/docs/install/platform/linux)
-- [Windows](https://stalw.art/docs/install/platform/windows)
-- [Docker](https://stalw.art/docs/install/platform/docker)
+Download the latest release from the [releases page](https://github.com/wwx0wwx/one-mail-pro/releases/latest):
 
-All documentation is available at [stalw.art/docs](https://stalw.art/docs/install/get-started).
+```bash
+curl -LO https://github.com/wwx0wwx/one-mail-pro/releases/latest/download/onemailpro-x86_64-unknown-linux-gnu.tar.gz
+tar xzf onemailpro-x86_64-unknown-linux-gnu.tar.gz
+./onemailpro --config /etc/onemailpro/config.json
+```
 
-## Where do I get support?
+Or use the install script:
 
-If you run into a problem, find a bug or have a question, head to the [Stalwart Support Portal](https://support.stalw.art). It is free for everyone, and our team answers.
+```bash
+curl -fsSL https://raw.githubusercontent.com/wwx0wwx/one-mail-pro/main/install.sh | sudo sh
+```
 
-Organizations that need more can purchase an [Enterprise license](https://stalw.art/enterprise) for priority support from Stalwart Labs S.L., with response-time commitments and a private Priority Support area on the portal.
+### Build from source
 
-## Why isn't everything AGPL?
+```bash
+git clone https://github.com/wwx0wwx/one-mail-pro.git
+cd one-mail-pro
+cargo build --release -p onemailpro
+```
 
-About 85% of Stalwart's features are free and open source under the AGPL-3.0. The rest make up the [Enterprise edition](https://stalw.art/enterprise/), and are mostly features that matter to large organizations and hosting providers running Stalwart at scale, such as multi-tenancy, SCIM provisioning, sharded storage and live telemetry. The full breakdown is on the [comparison page](https://stalw.art/compare/).
+No license key is required. On first start with a missing configuration file, OnemailPro enters bootstrap mode on port `8080` and prints a temporary administrator password to the logs.
 
-Stalwart is built by a full-time professional team, not as a side project, and open source sponsorship covers only a small fraction of what that costs. Enterprise subscriptions pay for the work that every Stalwart user benefits from:
+## Support
 
-- The engineers who maintain and extend the Community edition, with a new release every week.
-- Security fixes within 24 hours of a report, and an independent security audit every time a large part of Stalwart is rewritten.
-- Free community support at [support.stalw.art](https://support.stalw.art).
-- Stress tests and benchmarks on dozens of cloud servers at a time across many regions.
-- Work on email standards at the IETF, where we are the authors of multiple Internet-Drafts in progress.
+If you run into a problem, find a bug or have a question, open an issue at [github.com/wwx0wwx/one-mail-pro/issues](https://github.com/wwx0wwx/one-mail-pro/issues).
 
-The Community edition is complete and open source, and it will stay that way:
+## License and credits
 
-- Stalwart remains licensed under the AGPL-3.0.
-- No existing open source feature will ever be moved to the Enterprise edition.
-- Most new features go to the Community edition.
+OnemailPro is based on [Stalwart](https://github.com/stalwartlabs/stalwart) by Stalwart Labs. Upstream copyright notices and license texts are retained in the [LICENSES](./LICENSES/) directory and in the SPDX headers of each file.
 
-If you find Stalwart useful, there are two ways to help keep it free. If your organization needs Enterprise features, [subscribe to the Enterprise edition](https://stalw.art/pricing/). Otherwise, you can [become a sponsor on OpenCollective](https://opencollective.com/stalwart): sponsors who contribute $5 per month or more automatically receive an Enterprise license, and those who contribute $30 per month or more also get access to [Premium Support](https://stalw.art/support) from Stalwart Labs. Thank you!
+This project is dual-licensed under the **GNU Affero General Public License v3.0** (AGPL-3.0) and the **Stalwart Enterprise License 3.0 (SELv3)**:
 
-## How can I contribute?
-
-Contributions are welcome, with a few rules that keep the project maintainable:
-
-- Small, self-contained fixes and contributions are accepted as pull requests.
-- New features are not accepted as pull requests. Submit them at [support.stalw.art](https://support.stalw.art) under the **Feature Ideas** category instead.
-- Contributors must sign the [Fiduciary Contributor License Agreement (FLA)](CONTRIBUTING.md#fiduciary-contributor-license-agreement).
-- LLM-generated code is not accepted. You must review and understand every line you submit.
-
-The full guidelines are in [CONTRIBUTING.md](CONTRIBUTING.md). You can also help without writing code: report bugs, answer questions on the support portal, or tell others about Stalwart.
-
-## Funding
-
-Part of the development of this project was funded through:
-
-- [NGI0 Entrust Fund](https://nlnet.nl/entrust), a fund established by [NLnet](https://nlnet.nl/) with financial support from the European Commission's [Next Generation Internet](https://ngi.eu/) programme, under the aegis of DG Communications Networks, Content and Technology under grant agreement No 101069594.
-- [NGI Zero Core](https://nlnet.nl/NGI0/), a fund established by [NLnet](https://nlnet.nl/) with financial support from the European Commission's programme, under the aegis of DG Communications Networks, Content and Technology under grant agreement No 101092990.
-
-## License
-
-This project is dual-licensed under the **GNU Affero General Public License v3.0** (AGPL-3.0; as published by the Free Software Foundation) and the **Stalwart Enterprise License 3.0 (SELv3)**:
-
-- The [GNU Affero General Public License v3.0](./LICENSES/AGPL-3.0-only.txt) is a free software license that ensures your freedom to use, modify, and distribute the software, with the condition that any modified versions of the software must also be distributed under the same license. 
-- The [Stalwart Enterprise License 3.0 (SELv3)](https://stalw.art/legal/license) is a proprietary license designed for commercial use. It offers additional features and greater flexibility for businesses that do not wish to comply with the AGPL-3.0 license requirements. 
-
-Each file in this project contains a license notice at the top, indicating the applicable license(s). The license notice follows the [REUSE guidelines](https://reuse.software/) to ensure clarity and consistency. The full text of each license is available in the [LICENSES](./LICENSES/) directory.
+- [GNU Affero General Public License v3.0](./LICENSES/AGPL-3.0-only.txt)
+- [Stalwart Enterprise License 3.0 (SELv3)](./LICENSES/LicenseRef-SEL.txt)
 
 ## Copyright
 
-Copyright (C) 2020, Stalwart Labs
+Copyright (C) 2020, Stalwart Labs Ltd.  
+Modifications Copyright (C) 2026, OnemailPro.

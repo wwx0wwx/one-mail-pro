@@ -486,7 +486,7 @@ pub(crate) fn is_shared_item_readable(
         .any(|name| resources.has_access_to_container(access_token, name.parent_id, Acl::ReadItems))
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/jmap/src/blob/download/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/jmap/src/blob/download/tests.rs"]
 mod tests;

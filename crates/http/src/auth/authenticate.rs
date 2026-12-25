@@ -235,7 +235,7 @@ fn without_domain(login: &str) -> Option<&str> {
     (!login.is_empty()).then_some(login)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/http/src/auth/authenticate/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/http/src/auth/authenticate/tests.rs"]
 mod tests;

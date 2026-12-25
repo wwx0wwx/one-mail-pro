@@ -4,9 +4,9 @@
  * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
  */
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/email/src/message/jmap/estimate/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/email/src/message/jmap/estimate/tests.rs"]
 mod tests;
 
 use super::{BodyValueOptions, JmapMap, JmapValue};

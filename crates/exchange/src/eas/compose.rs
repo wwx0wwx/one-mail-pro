@@ -600,7 +600,7 @@ fn is_transient(reply: &str) -> bool {
             .is_some_and(|code| code.ends_with(TOO_MANY_RECIPIENTS))
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/exchange/src/eas/compose/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/exchange/src/eas/compose/tests.rs"]
 mod tests;

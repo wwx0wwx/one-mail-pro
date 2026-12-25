@@ -19,9 +19,9 @@ mod violation;
 mod write;
 mod writer;
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/jmap/src/api/metadata/tests/mod.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/jmap/src/api/metadata/tests/mod.rs"]
 mod tests;
 
 pub use common::storage::metadata::MetadataContainers;

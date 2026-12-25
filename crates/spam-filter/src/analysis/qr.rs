@@ -44,7 +44,7 @@ const SCAN_WAIT: Duration = Duration::from_secs(5);
 const MAX_RECIPIENT_NEEDLES: usize = 16;
 const MAX_ENTITY_LEN: usize = 10;
 
-#[cfg(stalwart_tests)]
+#[cfg(onemailpro_tests)]
 pub static TEST_REMOTE_IMAGES: std::sync::Mutex<Vec<(String, Vec<u8>)>> =
     std::sync::Mutex::new(Vec::new());
 
@@ -465,7 +465,7 @@ impl RecipientNeedles {
 #[allow(unreachable_code)]
 #[allow(unused_variables)]
 async fn fetch_image(server: &Server, url: &str, max_size: usize) -> trc::Result<Option<Vec<u8>>> {
-    #[cfg(stalwart_tests)]
+    #[cfg(onemailpro_tests)]
     {
         return Ok(TEST_REMOTE_IMAGES.lock().ok().and_then(|images| {
             images

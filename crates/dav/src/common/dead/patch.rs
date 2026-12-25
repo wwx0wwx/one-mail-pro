@@ -26,9 +26,9 @@ use types::metadata::{
     XmlName, XmlNode, XmlValue,
 };
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/dav/src/common/dead/patch/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/dav/src/common/dead/patch/tests.rs"]
 mod tests;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

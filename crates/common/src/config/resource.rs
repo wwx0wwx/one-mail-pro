@@ -137,7 +137,7 @@ fn push_unique(list: &mut Vec<Box<str>>, value: Box<str>) {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/common/src/config/resource/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/common/src/config/resource/tests.rs"]
 mod tests;

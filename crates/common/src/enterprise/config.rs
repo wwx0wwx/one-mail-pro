@@ -3,7 +3,7 @@
  *
  * SPDX-License-Identifier: LicenseRef-SEL
  *
- * This file is subject to the Stalwart Enterprise License Agreement (SEL) and
+ * This file is subject to the OnemailPro Enterprise License Agreement (SEL) and
  * is NOT open source software.
  *
  */
@@ -26,16 +26,10 @@ use compact_str::CompactString;
 use registry::schema::{
     enums,
     prelude::ObjectType,
-    structs::{
-        self, Alert, DataRetention, SecretKeyOptional, SecretKeyValue, SpamAi, SpamAiProperties,
-        SystemSettings,
-    },
+    structs::{self, Alert, DataRetention, SpamAi, SpamAiProperties, SystemSettings},
 };
 use std::sync::Arc;
-use store::{
-    registry::{RegistryQuery, bootstrap::Bootstrap, write::RegistryWrite},
-    roaring::RoaringBitmap,
-};
+use store::registry::bootstrap::Bootstrap;
 use trc::MetricType;
 
 impl Enterprise {
@@ -44,124 +38,9 @@ impl Enterprise {
             .setting_infallible::<SystemSettings>()
             .await
             .default_hostname;
-        let mut update_license = None;
-        let mut enterprise = bp.setting_infallible::<structs::Enterprise>().await;
-
-        // WARNING: TAMPERING WITH THIS FUNCTION IS STRICTLY PROHIBITED
-        // Any attempt to modify, bypass, or disable this license validation mechanism
-        // constitutes a severe violation of the Stalwart Enterprise License Agreement.
-        // Such actions may result in immediate termination of your license, legal action,
-        // and substantial financial penalties. Stalwart Labs actively monitors for
-        // unauthorized modifications and will pursue all available legal remedies against
-        // violators to the fullest extent of the law, including but not limited to claims
-        // for copyright infringement, breach of contract, and fraud.
-
-        let license_result = match (
-            enterprise.license_key.secret().await,
-            enterprise.api_key.secret().await,
-        ) {
-            (Ok(Some(license_key)), Ok(maybe_api_key)) => {
-                match (
-                    LicenseKey::new(license_key, &server_hostname),
-                    maybe_api_key,
-                ) {
-                    (Ok(license), Some(api_key)) if license.is_near_expiration() => Ok(license
-                        .try_renew(api_key.as_ref())
-                        .await
-                        .map(|result| {
-                            update_license = Some(result.encoded_key);
-                            result.key
-                        })
-                        .unwrap_or(license)),
-                    (Ok(license), None) => Ok(license),
-                    (Err(_), Some(api_key)) => LicenseKey::invalid(&server_hostname)
-                        .try_renew(api_key.as_ref())
-                        .await
-                        .map(|result| {
-                            update_license = Some(result.encoded_key);
-                            result.key
-                        }),
-                    (maybe_license, _) => maybe_license,
-                }
-            }
-            (Ok(None), Ok(Some(api_key))) => LicenseKey::invalid(&server_hostname)
-                .try_renew(api_key.as_ref())
-                .await
-                .map(|result| {
-                    update_license = Some(result.encoded_key);
-                    result.key
-                }),
-            (Ok(None), Ok(None)) => {
-                #[cfg(not(stalwart_tests))]
-                return None;
-
-                #[cfg(stalwart_tests)]
-                Ok(LicenseKey {
-                    valid_to: store::write::now() + (86400 * 365),
-                    valid_from: store::write::now() - 3600,
-                    domain: server_hostname.to_string(),
-                    accounts: 100,
-                })
-            }
-            (Err(err), _) => {
-                bp.build_error(ObjectType::Enterprise.singleton(), err);
-                return None;
-            }
-            (_, Err(err)) => {
-                bp.build_error(ObjectType::Enterprise.singleton(), err);
-                return None;
-            }
-        };
-
-        // Report error
-        let license = match license_result {
-            Ok(license) => license,
-            Err(err) => {
-                bp.build_warning(ObjectType::Enterprise.singleton(), err.to_string());
-                return None;
-            }
-        };
-
-        // Update the license if a new one was obtained
-        if let Some(license) = update_license {
-            enterprise.license_key = SecretKeyOptional::Value(SecretKeyValue { secret: license });
-            if let Err(err) = bp
-                .registry
-                .write(RegistryWrite::insert(&enterprise.into()))
-                .await
-            {
-                trc::error!(
-                    err.caused_by(trc::location!())
-                        .details("Failed to update license key")
-                );
-            }
-        }
-
-        match bp
-            .registry
-            .query::<RoaringBitmap>(RegistryQuery::new(ObjectType::Account))
-            .await
-        {
-            Ok(total) if total.len() > license.accounts as u64 => {
-                bp.build_warning(
-                    ObjectType::Enterprise.singleton(),
-                    format!(
-                        "License key is valid but only allows {} accounts, found {}.",
-                        license.accounts,
-                        total.len()
-                    ),
-                );
-                return None;
-            }
-            Err(e) => {
-                trc::error!(
-                    e.caused_by(trc::location!())
-                        .details("Failed to count total individual principals")
-                );
-                return None;
-            }
-            _ => (),
-        }
+        // Unlock all Enterprise features without requiring or validating a license key.
+        // The built-in license never expires and allows unlimited accounts.
+        let license = LicenseKey::unlimited(&server_hostname);
 
         let dr = bp.setting_infallible::<DataRetention>().await;
 
@@ -463,7 +342,7 @@ impl AlertContent {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/common/src/enterprise/config/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/common/src/enterprise/config/tests.rs"]
 mod tests;

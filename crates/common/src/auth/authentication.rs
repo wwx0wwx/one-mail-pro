@@ -98,7 +98,7 @@ impl Server {
 
     pub(crate) async fn delay_failed_authentication(&self) {
         // Random delay to mitigate user enumeration attacks
-        #[cfg(not(stalwart_tests))]
+        #[cfg(not(onemailpro_tests))]
         {
             use store::rand::{self, RngExt};
 
@@ -1102,7 +1102,7 @@ fn visitor_failure(err: trc::Error) -> trc::Result<Option<u32>> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/common/src/auth/authentication/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/common/src/auth/authentication/tests.rs"]
 mod tests;

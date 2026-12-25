@@ -27,9 +27,9 @@ pub mod dsn;
 pub mod encrypt;
 pub mod lease;
 pub mod manager;
-#[cfg(stalwart_tests)]
+#[cfg(onemailpro_tests)]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/smtp/src/queue/probe.rs"]
+#[path = "../../../../../onemailpro-tests/unit/smtp/src/queue/probe.rs"]
 pub mod probe;
 pub mod quota;
 pub mod spool;

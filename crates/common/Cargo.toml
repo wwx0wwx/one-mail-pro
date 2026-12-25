@@ -1,6 +1,6 @@
 [package]
 name = "common"
-version = "1.3.2"
+version = "0.1.0"
 edition = "2024"
 build = "build.rs"
 
@@ -94,7 +94,7 @@ libc = "0.2.191"
 [target.'cfg(target_os = "linux")'.dependencies]
 sd-notify = "0.5"
 
-[target.'cfg(stalwart_tests)'.dependencies]
+[target.'cfg(onemailpro_tests)'.dependencies]
 dns-update = { version = "0.6.5", features = ["test_provider"] }
 
 [features]

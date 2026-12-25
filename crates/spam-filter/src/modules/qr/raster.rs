@@ -149,7 +149,7 @@ fn spans(source: usize, target: usize) -> impl Iterator<Item = Range<usize>> + C
     })
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/spam-filter/src/modules/qr/raster/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/spam-filter/src/modules/qr/raster/tests.rs"]
 mod tests;

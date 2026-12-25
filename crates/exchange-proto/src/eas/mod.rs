@@ -13,12 +13,12 @@ pub mod tokens;
 pub mod types;
 pub mod wbxml;
 
-#[cfg(stalwart_tests)]
+#[cfg(onemailpro_tests)]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/exchange-proto/src/eas/test_support.rs"]
+#[path = "../../../../../onemailpro-tests/unit/exchange-proto/src/eas/test_support.rs"]
 pub mod test_support;
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/exchange-proto/src/eas/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/exchange-proto/src/eas/tests.rs"]
 mod tests;

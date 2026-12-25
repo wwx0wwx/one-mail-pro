@@ -181,7 +181,7 @@ impl<'x, P: Property, E: Element + From<Id>> From<Id> for Value<'x, P, E> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/types/src/id/tests.rs"]
+#[path = "../../../../onemailpro-tests/unit/types/src/id/tests.rs"]
 mod tests;

@@ -103,7 +103,7 @@ fn thread_error(err: impl Display) -> trc::Error {
         .reason(err)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/directory/src/core/verifier/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/directory/src/core/verifier/tests.rs"]
 mod tests;

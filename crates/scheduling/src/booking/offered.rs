@@ -212,7 +212,7 @@ fn slot_ids(
     })
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/scheduling/src/booking/offered/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/scheduling/src/booking/offered/tests.rs"]
 mod tests;

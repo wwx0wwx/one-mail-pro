@@ -195,7 +195,7 @@ impl Display for Rights {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/imap-proto/src/protocol/acl/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/imap-proto/src/protocol/acl/tests.rs"]
 mod tests;

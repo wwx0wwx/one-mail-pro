@@ -69,7 +69,7 @@ const MAX_RSVP_COMMENT_LEN: usize = 512;
 const MAX_WRITE_ATTEMPTS: usize = 3;
 const WRITE_RETRY_BACKOFF_MS: RangeInclusive<u64> = 1..=15;
 
-#[cfg(stalwart_tests)]
+#[cfg(onemailpro_tests)]
 pub static ITIP_MERGE_BARRIER: std::sync::Mutex<Option<std::sync::Arc<tokio::sync::Barrier>>> =
     std::sync::Mutex::new(None);
 
@@ -1211,7 +1211,7 @@ impl ItipIngest for Server {
                 )
                 .caused_by(trc::location!())?;
         }
-        #[cfg(stalwart_tests)]
+        #[cfg(onemailpro_tests)]
         {
             let barrier = ITIP_MERGE_BARRIER.lock().ok().and_then(|slot| slot.clone());
             if let Some(barrier) = barrier

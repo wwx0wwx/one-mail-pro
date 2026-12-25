@@ -14,7 +14,7 @@ use store::{
 use tokio::runtime::Handle;
 use trc::AddContext;
 
-#[cfg(stalwart_tests)]
+#[cfg(onemailpro_tests)]
 use std::sync::atomic::{AtomicBool, Ordering};
 
 pub(crate) const BUCKET: i64 = 300;
@@ -25,7 +25,7 @@ const TAG_BOOKING: u8 = b'b';
 const TAG_POLL: u8 = b'q';
 const BOOKING_LEASE_TTL: u64 = 300;
 const POLL_LEASE_TTL: u64 = 300;
-#[cfg(stalwart_tests)]
+#[cfg(onemailpro_tests)]
 pub static STALL_NEXT_BOOKING_LEASE: AtomicBool = AtomicBool::new(false);
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -173,7 +173,7 @@ impl Scheduler<'_> {
         let guard = self
             .acquire_leases(leases, BOOKING_LEASE_TTL, LeaseAcquire::Try)
             .await?;
-        #[cfg(stalwart_tests)]
+        #[cfg(onemailpro_tests)]
         if guard.is_some() && STALL_NEXT_BOOKING_LEASE.swap(false, Ordering::Relaxed) {
             std::future::pending::<()>().await;
         }

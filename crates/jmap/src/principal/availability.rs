@@ -521,7 +521,7 @@ impl ActiveStatuses {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/jmap/src/principal/availability/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/jmap/src/principal/availability/tests.rs"]
 mod tests;

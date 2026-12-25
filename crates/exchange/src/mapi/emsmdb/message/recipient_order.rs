@@ -112,7 +112,7 @@ pub fn merge_recipient_order(row: &ArchivedExchangeObject, content: &mut Message
     }));
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../../stalwart-tests/unit/exchange/src/mapi/emsmdb/message/recipient_order/tests.rs"]
+#[path = "../../../../../../../onemailpro-tests/unit/exchange/src/mapi/emsmdb/message/recipient_order/tests.rs"]
 mod tests;

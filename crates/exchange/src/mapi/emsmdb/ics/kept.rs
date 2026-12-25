@@ -65,7 +65,7 @@ fn charge(kept: &KeptOccurrences) -> u64 {
         .saturating_mul(DECODED_PER_SOURCE_BYTE)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../../stalwart-tests/unit/exchange/src/mapi/emsmdb/ics/kept/tests.rs"]
+#[path = "../../../../../../../onemailpro-tests/unit/exchange/src/mapi/emsmdb/ics/kept/tests.rs"]
 mod tests;

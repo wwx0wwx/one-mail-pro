@@ -153,7 +153,7 @@ impl RocksDbStore {
         db_opts.set_max_log_file_size(MAX_LOG_FILE_SIZE);
         db_opts.set_keep_log_file_num(KEEP_LOG_FILE_NUM);
 
-        #[cfg(stalwart_tests)]
+        #[cfg(onemailpro_tests)]
         if super::probe::COLLECT_STATISTICS.load(std::sync::atomic::Ordering::Relaxed) {
             db_opts.enable_statistics();
         }
@@ -179,7 +179,7 @@ impl RocksDbStore {
             blob_gc: Default::default(),
             counter_slots: super::slots::CounterSlots::new(pool_workers),
             backup_lock: Default::default(),
-            #[cfg(stalwart_tests)]
+            #[cfg(onemailpro_tests)]
             probe: Default::default(),
         })))
     }

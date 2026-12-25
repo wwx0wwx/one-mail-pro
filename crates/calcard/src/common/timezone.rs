@@ -539,7 +539,7 @@ impl ZonedDateTime {
     }
 }
 
-#[cfg(any(all(test, stalwart_tests), feature = "serde"))]
+#[cfg(any(all(test, onemailpro_tests), feature = "serde"))]
 impl serde::Serialize for ZonedDateTime {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         /// Serializes with `Z` for a zero offset, the form RFC 3339 prefers
@@ -1065,7 +1065,7 @@ impl FromStr for Tz {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/calcard/src/common/timezone/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/calcard/src/common/timezone/tests.rs"]
 mod tests;

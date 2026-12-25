@@ -789,7 +789,7 @@ fn finish_changed(mut changed: Vec<u32>) -> Vec<u32> {
     changed
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/exchange/src/ews/notify/scan/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/exchange/src/ews/notify/scan/tests.rs"]
 mod tests;

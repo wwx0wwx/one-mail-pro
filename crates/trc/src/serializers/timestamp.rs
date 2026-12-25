@@ -47,7 +47,7 @@ pub fn write_rfc3339(out: &mut impl Write, timestamp: u64) {
     );
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/trc/src/serializers/timestamp/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/trc/src/serializers/timestamp/tests.rs"]
 mod tests;

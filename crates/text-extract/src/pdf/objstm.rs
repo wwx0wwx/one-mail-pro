@@ -134,7 +134,7 @@ impl ObjStm {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/text-extract/src/pdf/objstm/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/text-extract/src/pdf/objstm/tests.rs"]
 mod tests;

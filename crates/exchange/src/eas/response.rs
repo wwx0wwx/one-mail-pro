@@ -410,7 +410,7 @@ impl Body for PartsBody {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/exchange/src/eas/response/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/exchange/src/eas/response/tests.rs"]
 mod tests;

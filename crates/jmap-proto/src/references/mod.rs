@@ -115,7 +115,7 @@ fn topological_sort<T>(
     Ok(sorted_create)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/jmap-proto/src/references/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/jmap-proto/src/references/tests.rs"]
 mod tests;

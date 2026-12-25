@@ -622,7 +622,7 @@ fn hex_value(ch: u8) -> Option<u8> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/sieve/src/runtime/actions/action_notify/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/sieve/src/runtime/actions/action_notify/tests.rs"]
 mod tests;

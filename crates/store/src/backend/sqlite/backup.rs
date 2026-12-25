@@ -23,9 +23,9 @@ use std::{
     time::Duration,
 };
 
-const SNAPSHOT_SUFFIX: &str = ".stalwart-backup-snapshot";
-const STAGING_SUFFIX: &str = ".stalwart-restore";
-const BACKUP_STAGING_SUFFIX: &str = ".stalwart-backup-staging";
+const SNAPSHOT_SUFFIX: &str = ".onemailpro-backup-snapshot";
+const STAGING_SUFFIX: &str = ".onemailpro-restore";
+const BACKUP_STAGING_SUFFIX: &str = ".onemailpro-backup-staging";
 const SNAPSHOT_NAME: &str = "database.sqlite";
 const SIDE_FILE_SUFFIXES: [&str; 2] = ["-wal", "-shm"];
 

@@ -108,7 +108,7 @@ fn to_u32(value: usize) -> u32 {
     u32::try_from(value).unwrap_or(u32::MAX)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/imap/src/op/metadata/edit/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/imap/src/op/metadata/edit/tests.rs"]
 mod tests;

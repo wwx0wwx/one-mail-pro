@@ -319,7 +319,7 @@ fn day_of_week(day: Weekday) -> DayOfWeek {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/exchange/src/work_hours/tests.rs"]
+#[path = "../../../../onemailpro-tests/unit/exchange/src/work_hours/tests.rs"]
 mod tests;

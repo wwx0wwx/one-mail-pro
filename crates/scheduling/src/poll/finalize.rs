@@ -233,7 +233,7 @@ impl Scheduler<'_> {
             None => None,
         };
         let uid = format!(
-            "stalwart-poll-{:x}-{:016x}",
+            "onemailpro-poll-{:x}-{:016x}",
             poll_id.id(),
             rng().random::<u64>()
         );

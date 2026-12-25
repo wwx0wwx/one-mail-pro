@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. This project adheres to [Semantic Versioning](http://semver.org/).
 
+## [0.1.0] - 2026-12-25
+
+### Added
+- Initial OnemailPro release, based on Stalwart v1.3.2.
+- Enterprise edition unlocked without a license key: unlimited accounts, no expiry and all Enterprise features enabled.
+- Built-in unlimited license (`u32::MAX` accounts, 1000-year validity) and always-on Enterprise edition checks.
+
+### Changed
+- Rebranded from Stalwart to OnemailPro across code, docs, UI, metrics, default paths, environment variables and packaging.
+- Renamed the package and binary to `onemailpro`.
+- Set the Cargo workspace version to `0.1.0`.
+
 ## [1.3.2] - 2026-12-21
 
 ## Added
@@ -133,7 +145,7 @@ All notable changes to this project will be documented in this file. This projec
 
 Upgrade instructions:
 
-- **Add the new permissions to the default roles.** Booking pages, meeting polls and video providers need new permissions, which default roles created by an earlier version do not include. Restart the server once with `STALWART_UPDATE_ROLE_PERMISSIONS=true` to add them, then remove the variable.
+- **Add the new permissions to the default roles.** Booking pages, meeting polls and video providers need new permissions, which default roles created by an earlier version do not include. Restart the server once with `ONEMAILPRO_UPDATE_ROLE_PERMISSIONS=true` to add them, then remove the variable.
 - **Upgrade the WebUI to version 2.3.0**, which is required to manage booking pages, polls and video providers.
 - **RSVP links** in invitations sent by earlier versions (`/calendar/rsvp`) no longer work.
 
@@ -201,7 +213,7 @@ Upgrade instructions:
 - **Add the new permissions to the default roles.** Branding and messaging gateways need new permissions, which default roles created by an earlier version do not include:
   - Administrator role: `sysBrandingGet`, `sysBrandingUpdate` and `sysMessagingGateway*`.
 
-  Add these permissions manually using the recovery administrator or restart the server once with the environment variable `STALWART_UPDATE_ROLE_PERMISSIONS=true` to add them, then remove the variable. See [Default roles on upgraded servers](https://stalw.art/docs/auth/authorization/permissions#default-roles-on-upgraded-servers) for details.
+  Add these permissions manually using the recovery administrator or restart the server once with the environment variable `ONEMAILPRO_UPDATE_ROLE_PERMISSIONS=true` to add them, then remove the variable. See [Default roles on upgraded servers](https://github.com/wwx0wwx/one-mail-pro/blob/main/README.md) for details.
 - **Upgrade the WebUI to version 2.2.0**, which is required for the branding settings.
 
 ## Added
@@ -264,7 +276,7 @@ Upgrade instructions:
   - Destroying an email in a shared account requires `mayRemoveItems` on all its mailboxes (Reported by v380).
   - `Mailbox/set` returns the stored name when it trims whitespace.
   - WebSocket sessions answer a Close frame instead of dropping the connection.
-  - `ClassifySpam` and `TroubleshootDmarc` actions return an `id`, so `stalwart-cli` no longer fails with `created object missing id`.
+  - `ClassifySpam` and `TroubleshootDmarc` actions return an `id`, so `onemailpro-cli` no longer fails with `created object missing id`.
   - The session's `mayCreate*` flags are only `true` where the user has the matching create permission.
   - Quotas are only listed for the capabilities named in `using`.
 - Exchange:
@@ -293,7 +305,7 @@ Upgrade instructions:
 - DKIM: signatures that do not cover `From` or that repeat a tag fail verification.
 - DNS: OVH no longer adds duplicate SPF records, and hosting.de, netcup and Route53 updates no longer fail.
 - Build:
-  - `--features foundationdb` at the workspace root no longer links `libfdb_c` (use `-p stalwart` or `stalwart/foundationdb`).
+  - `--features foundationdb` at the workspace root no longer links `libfdb_c` (use `-p onemailpro` or `onemailpro/foundationdb`).
   - The `directory` crate builds with a single SQL backend, and builds without `enterprise` skip SCIM.
 - IMAP: pipelined FETCH responses no longer corrupt large FETCH literals, which made Apple Mail drop the connection.
 
@@ -317,8 +329,8 @@ After upgrading, update the spam filter rules to version 3.0.5 or later by runni
   - Mailing lists can be listed read-only in `Principal/get` and `Principal/query` as `group` principals with their address and description, without members, when the new `listMailingLists` sharing setting (off by default).
   - Blob downloads honour a single HTTP `Range` (`206` with `Content-Range`, or `416`) and carry a strong `ETag` checked by `If-Range`.
 - Server:
-  - `SIGHUP` reloads TLS certificates and settings on the local node, so `systemctl reload stalwart`, `docker kill -s HUP` or an ACME client deploy hook can pick up new certificate files without admin credentials or a restart (#352).
-  - A warning is printed at startup when `STALWART_RECOVERY_ADMIN` is set outside recovery mode, as a reminder that this administrator account bypasses two-factor authentication.
+  - `SIGHUP` reloads TLS certificates and settings on the local node, so `systemctl reload onemailpro`, `docker kill -s HUP` or an ACME client deploy hook can pick up new certificate files without admin credentials or a restart (#352).
+  - A warning is printed at startup when `ONEMAILPRO_RECOVERY_ADMIN` is set outside recovery mode, as a reminder that this administrator account bypasses two-factor authentication.
 - Telemetry:
   - `message-ingest.*` events carry the JMAP email id (`id`), so a webhook consumer can fetch a new message with `Email/get` without an `Email/query`.
   - Stored traces can be searched by account name, which is now indexed with the other trace keywords.
@@ -448,7 +460,7 @@ After upgrading, update the spam filter rules to version 3.0.5 or later by runni
   - S/MIME key harvesting limits the nesting of the signed content, so a crafted signed message can no longer crash the server with a stack overflow (Reported by Justin Middler).
   - `Mailbox/set` requires the share right for pointer patches into `shareWith`, so a sharee without `mayShare` can no longer change a mailbox's permissions (Reported by Ajiz Ariyanto).
 - Store maintenance: a trace retention longer than the time since 2021-09-22 no longer fails the task with "Invalid id cutoff for global unindex".
-- In-memory store: when the configured store is not available (for example Stalwart Keep was unreachable at startup), operations now fail with "not configured" and point to the startup log instead of "Operation not supported by store".
+- In-memory store: when the configured store is not available (for example OnemailPro Keep was unreachable at startup), operations now fail with "not configured" and point to the startup log instead of "Operation not supported by store".
 
 ## [1.2.0] - 2026-11-23
 
@@ -458,7 +470,7 @@ Upgrade instructions:
   - User, group and administrator roles: `sysMailRule*`, `sysBlockedSender*`, `sysSafeSender*` and `sysCalendarSettings*`.
   - Administrator role: `sysExchangeGet` and `sysExchangeUpdate`.
 
-  Add these permissions manually using the recovery administrator or restart the server once with the environment variable `STALWART_UPDATE_ROLE_PERMISSIONS=true` to add them, then remove the variable. See [Default roles on upgraded servers](https://stalw.art/docs/auth/authorization/permissions#default-roles-on-upgraded-servers) for details.
+  Add these permissions manually using the recovery administrator or restart the server once with the environment variable `ONEMAILPRO_UPDATE_ROLE_PERMISSIONS=true` to add them, then remove the variable. See [Default roles on upgraded servers](https://github.com/wwx0wwx/one-mail-pro/blob/main/README.md) for details.
 - **Upgrade the WebUI to version 2.1.1.**
 
 ## Added
@@ -495,7 +507,7 @@ Upgrade instructions:
   - The `libfdb_c` backend remains available with the `foundationdb-c` feature.
 
 ## Changed
-- FoundationDB: the separate `stalwart-foundationdb` build, its Docker image and the `install.sh --fdb` option are removed; the standard `stalwart` binary connects to FoundationDB.
+- FoundationDB: the separate `onemailpro-foundationdb` build, its Docker image and the `install.sh --fdb` option are removed; the standard `onemailpro` binary connects to FoundationDB.
 - OAuth: dynamically registered clients may use the device authorization grant and request the full access scope; they remain unverified and always require the user's consent.
 - MTA: every message stored in a local mailbox gets a `Return-Path` header from the envelope sender, whatever port or protocol it was submitted on.
 - Sieve: 
@@ -577,7 +589,7 @@ Upgrade instructions:
   - Elasticsearch: searches return more than 10,000 matches and rejected bulk documents are reported.
 - Archiving: restoring items of a deleted account is refused.
 - Log viewer: only files written by the log tracer are read.
-- Recovery and bootstrap mode: new `STALWART_RECOVERY_MODE_BIND` environment variable sets the setup listener address, and an invalid bind address stops startup.
+- Recovery and bootstrap mode: new `ONEMAILPRO_RECOVERY_MODE_BIND` environment variable sets the setup listener address, and an invalid bind address stops startup.
 
 ## [1.1.1] - 2026-11-16
 
@@ -626,7 +638,7 @@ Upgrade instructions:
 
 ## [1.1.0] - 2026-11-09
 
-**Add the passkey permissions to the default roles.** Passkey management needs the new `sysPasskey*` permissions, which default roles created by an earlier version do not include. Add these permissions manually using the recovery administrator or restart the server once with the environment variable `STALWART_UPDATE_ROLE_PERMISSIONS=true` to add them, then remove the variable. See [Default roles on upgraded servers](https://stalw.art/docs/auth/authorization/permissions#default-roles-on-upgraded-servers) for details.
+**Add the passkey permissions to the default roles.** Passkey management needs the new `sysPasskey*` permissions, which default roles created by an earlier version do not include. Add these permissions manually using the recovery administrator or restart the server once with the environment variable `ONEMAILPRO_UPDATE_ROLE_PERMISSIONS=true` to add them, then remove the variable. See [Default roles on upgraded servers](https://github.com/wwx0wwx/one-mail-pro/blob/main/README.md) for details.
 
 ## Added
 - **Passkeys** (WebAuthn) for accounts in the internal directory:
@@ -635,7 +647,7 @@ Upgrade instructions:
   - ES256, Ed25519 and RS256 keys, with attestation `none` or self-attested `packed`.
   - `maxPasskeys` limit per account (default 10) in the `Authentication` settings, and as a per-account quota.
   - The relying party ID is the host of the public URL, so the WebUI must run on that host or one of its subdomains.
-- [Stalwart Keep](https://github.com/stalwartlabs/keep) as an in-memory store, lookup store, cluster coordinator and cache swap store (`keep` feature).
+- [OnemailPro Keep](https://github.com/stalwartlabs/keep) as an in-memory store, lookup store, cluster coordinator and cache swap store (`keep` feature).
 
 ## Fixed
 - MTA:
@@ -653,7 +665,7 @@ Upgrade instructions:
 - ACME: Domain `subjectAlternativeNames` are validated on save; a name containing a dot that is outside the domain and its aliases and has no public suffix (such as `webmail.test`) is rejected instead of failing every renewal.
 - Storage:
   - MySQL/MariaDB: connections no longer switch to the local Unix socket reported by the server (`@@socket`), which could reach a different local server than the configured host.
-  - SQLite: a `path` that is a directory now stores the database there as `stalwart.db` (the setup wizard carried the RocksDB directory over), and the field is described as a database file.
+  - SQLite: a `path` that is a directory now stores the database there as `onemailpro.db` (the setup wizard carried the RocksDB directory over), and the field is described as a database file.
   - PostgreSQL: the wait for server replies is bounded by the new `responseTimeout` setting (default 2m) and the login handshake by `connectTimeout`; `/healthz/ready` returns 503 while the data store is not answering.
 - Bootstrap: New installations set up with an external directory (LDAP, SQL, OIDC) now get the default roles, so directory users can log in.
 - Cluster: Notifications over Redis/Valkey: subscribing is bounded by `connectTimeout` and idle subscriptions are pinged every 15 seconds, so a dead or unresponsive server is detected and the subscription is re-established.
@@ -666,20 +678,20 @@ Upgrade instructions:
 
 ## [1.0.3] - 2026-11-04
 
-**Third-party apps (not the WebUI) need the new Stalwart OAuth scopes.** Apps signing in through Stalwart or an external OpenID Connect provider could not manage app passwords, API keys or account settings. This access is now granted by the scopes `urn:stalwart:oauth:scope:security`, `urn:stalwart:oauth:scope:settings` and `urn:stalwart:oauth:scope:full`:
-- Apps registered in Stalwart: add the scopes the app needs to its OAuthClient `scopes` (only a superuser can allow `full`), and have the app request them.
+**Third-party apps (not the WebUI) need the new OnemailPro OAuth scopes.** Apps signing in through OnemailPro or an external OpenID Connect provider could not manage app passwords, API keys or account settings. This access is now granted by the scopes `urn:onemailpro:oauth:scope:security`, `urn:onemailpro:oauth:scope:settings` and `urn:onemailpro:oauth:scope:full`:
+- Apps registered in OnemailPro: add the scopes the app needs to its OAuthClient `scopes` (only a superuser can allow `full`), and have the app request them.
 - Apps signing in through an external OpenID Connect provider: create the scopes in the provider and assign them to the apps that need them.
 - WebUI: no action needed.
 
-**Add the new permissions to the default roles (not a breaking change).** This release adds new permissions, and default roles are created only on the first start of a new installation, so on an upgraded server they are missing and the features they control stay unavailable. Restart the server once with the environment variable `STALWART_UPDATE_ROLE_PERMISSIONS=true` to add them, then remove the variable. See [Default roles on upgraded servers](https://stalw.art/docs/auth/authorization/permissions#default-roles-on-upgraded-servers) for details.
+**Add the new permissions to the default roles (not a breaking change).** This release adds new permissions, and default roles are created only on the first start of a new installation, so on an upgraded server they are missing and the features they control stay unavailable. Restart the server once with the environment variable `ONEMAILPRO_UPDATE_ROLE_PERMISSIONS=true` to add them, then remove the variable. See [Default roles on upgraded servers](https://github.com/wwx0wwx/one-mail-pro/blob/main/README.md) for details.
 
 ## Added
 - Blob storage:
   - Blob encryption at rest. Blobs can be encrypted by the server with symmetric keys (AES-256-GCM or ChaCha20-Poly1305) defined as `SymmetricKey` objects.
   - Zstandard compression for blobs (`zstd` in `compressionAlgorithm`).
   - `BlobRecode` task, which rewrites stored blobs with a chosen compression and encryption.
-- `STALWART_UPDATE_ROLE_PERMISSIONS` environment variable. When set to `true` (or `1`), startup adds to each default role every permission introduced after v1.0.0 that a new install would give that role and that the role is missing.
-- OAuth: Stalwart scopes `urn:stalwart:oauth:scope:security`, `urn:stalwart:oauth:scope:settings` and `urn:stalwart:oauth:scope:full`, so clients signing in through Stalwart or an external OpenID Connect provider can manage app passwords, API keys and account settings.
+- `ONEMAILPRO_UPDATE_ROLE_PERMISSIONS` environment variable. When set to `true` (or `1`), startup adds to each default role every permission introduced after v1.0.0 that a new install would give that role and that the role is missing.
+- OAuth: OnemailPro scopes `urn:onemailpro:oauth:scope:security`, `urn:onemailpro:oauth:scope:settings` and `urn:onemailpro:oauth:scope:full`, so clients signing in through OnemailPro or an external OpenID Connect provider can manage app passwords, API keys and account settings.
 
 ## Fixed
 - JMAP:
@@ -691,13 +703,13 @@ Upgrade instructions:
 
 ## [1.0.2] - 2026-11-02
 
-**Encryption at rest must be re-enabled after upgrading.** The algorithm is now chosen from each user's key, so the per-account cipher choice of earlier versions (AES-128, AES-256, AES-256-GCM, ChaCha20-Poly1305) no longer exists, and accounts that had encryption at rest enabled are set to `Disabled` on upgrade. Until a user (or an administrator) selects their public key again under the account's encryption settings, new messages for that account are stored unencrypted. Registered public keys and messages already encrypted are not affected. The server-wide settings also moved: `Email.encryptAtRest` is replaced by `atRestEnable` in the new `Encryption` settings (enabled by default, so servers that had disabled it must disable it again), and `Email.encryptOnAppend` by the per-account `encryptOnAppend` setting. See the [encryption at rest documentation](https://stalw.art/docs/encryption/at-rest) for details.
+**Encryption at rest must be re-enabled after upgrading.** The algorithm is now chosen from each user's key, so the per-account cipher choice of earlier versions (AES-128, AES-256, AES-256-GCM, ChaCha20-Poly1305) no longer exists, and accounts that had encryption at rest enabled are set to `Disabled` on upgrade. Until a user (or an administrator) selects their public key again under the account's encryption settings, new messages for that account are stored unencrypted. Registered public keys and messages already encrypted are not affected. The server-wide settings also moved: `Email.encryptAtRest` is replaced by `atRestEnable` in the new `Encryption` settings (enabled by default, so servers that had disabled it must disable it again), and `Email.encryptOnAppend` by the per-account `encryptOnAppend` setting. See the [encryption at rest documentation](https://github.com/wwx0wwx/one-mail-pro/blob/main/README.md) for details.
 
 **Administrators of upgraded servers must be granted the new permissions.** Default roles are created only when a server is first installed, so on servers upgraded from an earlier version the System Administrator role does not include the permissions added in this release, and the Encryption, External Public Keys and S/MIME Trust Anchors sections stay hidden. Find the role id with `x:Role/get` (it is the id in `defaultAdminRoleIds`, returned by `x:Authentication/get` with `"ids": ["singleton"]`, that is not the User role), then grant the permissions with:
 
 ```bash
 curl -u admin:PASSWORD -H 'Content-Type: application/json' https://mail.example.org/jmap/ -d '{
-  "using": ["urn:ietf:params:jmap:core", "urn:stalwart:jmap"],
+  "using": ["urn:ietf:params:jmap:core", "urn:onemailpro:jmap"],
   "methodCalls": [["x:Role/set", {"update": {"ROLE_ID": {
     "enabledPermissions/sysEncryptionGet": true,
     "enabledPermissions/sysEncryptionUpdate": true,
@@ -730,7 +742,7 @@ curl -u admin:PASSWORD -H 'Content-Type: application/json' https://mail.example.
   - New `encryption.*` telemetry events and metrics, including the `encryption.key-lookup-time` histogram.
 - DKIM2:
   - DSNs are signed with a domain that matches a recipient in the `rt=` of the reported message, as required by spec-08 section 16.2. When no hosted domain matches, the DSN is signed with DKIM only.
-  - DSNs about forwarded messages are propagated to the previous hop in the DKIM2 chain, with the forwarding destination removed and the returned headers restored to how the message arrived (spec-08 section 16.3). This applies to inbound DKIM2 DSNs and to DSNs generated for messages Stalwart forwarded, such as failed Sieve redirects.
+  - DSNs about forwarded messages are propagated to the previous hop in the DKIM2 chain, with the forwarding destination removed and the returned headers restored to how the message arrived (spec-08 section 16.3). This applies to inbound DKIM2 DSNs and to DSNs generated for messages OnemailPro forwarded, such as failed Sieve redirects.
   - New `dkim2.dsn-not-aligned` and `dkim2.dsn-propagated` telemetry events.
 - OAuth: `Application` objects have an `oauthScopes` list of extra scopes that the WebUI requests at sign-in, for external identity providers that release a claim only with a scope of its own.
 - OIDC directories: superuser-only `trustedProvider` setting lets a tenant-owned directory reach an identity provider on a private network.
@@ -775,7 +787,7 @@ curl -u admin:PASSWORD -H 'Content-Type: application/json' https://mail.example.
 ## Added
 - Telemetry
   - New OpenTelemetry (OTLP over HTTP and gRPC) and Prometheus exporters replace the `opentelemetry` and `prometheus` crates, with 4x to 14x faster encoding.
-  - Metric names follow the OpenTelemetry and Prometheus conventions (`stalwart.*` in OTLP, `stalwart_*` with unit and `_total` suffixes in Prometheus); dashboards and alerts must be updated.
+  - Metric names follow the OpenTelemetry and Prometheus conventions (`onemailpro.*` in OTLP, `onemailpro_*` with unit and `_total` suffixes in Prometheus); dashboards and alerts must be updated.
   - OpenMetrics output, plus `serviceName`, `serviceNamespace` and `resourceAttributes` settings replacing the `OTEL_*` environment variables.
   - gRPC exporters support TLS options, authentication and custom headers; histogram buckets and counters are fixed (cumulative, inclusive, 64-bit).
 
@@ -807,7 +819,7 @@ curl -u admin:PASSWORD -H 'Content-Type: application/json' https://mail.example.
 
 ## [1.0.0] - 2026-10-26
 
-This version includes **multiple breaking changes** and a new database layout, so existing v0.16.x deployments cannot be upgraded in place. Please read the [migration documentation](https://stalw.art/docs/migration/upgrade-0-16/) for more information on how to migrate from v0.16.x.
+This version includes **multiple breaking changes** and a new database layout, so existing v0.16.x deployments cannot be upgraded in place. Please read the [migration documentation](https://github.com/wwx0wwx/one-mail-pro/blob/main/README.md) for more information on how to migrate from v0.16.x.
 
 ## Added
 - Full-text search:
@@ -844,8 +856,8 @@ This version includes **multiple breaking changes** and a new database layout, s
 
 ## Changed
 - New database layout: the key layout was redesigned and the database schema version is now tied to the edition (AGPL-only or AGPL/SEL). Data must be migrated from v0.16.x using the migration tool.
-- Settings schema: multiple objects, fields and enumeration values were renamed, restructured (AI models, OIDC directories, Azure Blob Storage, HTTP forwarded headers) or removed, and internal identifiers were renumbered. See [SCHEMA_CHANGES.md](https://github.com/stalwartlabs/stalwart-migrate/blob/main/SCHEMA_CHANGES.md) for the full list.
-- Telemetry: New events and metrics were added and event identifiers were renumbered. See [SCHEMA_CHANGES.md](https://github.com/stalwartlabs/stalwart-migrate/blob/main/SCHEMA_CHANGES.md).
+- Settings schema: multiple objects, fields and enumeration values were renamed, restructured (AI models, OIDC directories, Azure Blob Storage, HTTP forwarded headers) or removed, and internal identifiers were renumbered. See [SCHEMA_CHANGES.md](https://github.com/wwx0wwx/one-mail-pro-migrate/blob/main/SCHEMA_CHANGES.md) for the full list.
+- Telemetry: New events and metrics were added and event identifiers were renumbered. See [SCHEMA_CHANGES.md](https://github.com/wwx0wwx/one-mail-pro-migrate/blob/main/SCHEMA_CHANGES.md).
 - OAuth: The [OAuth Profile for Open Public Clients](https://datatracker.ietf.org/doc/draft-ietf-mailmaint-oauth-public/) is now fully enforced. If you use an external OIDC provider, make sure it conforms to the draft; otherwise mail clients such as Apple Mail will stop working with it as they adopt the profile. Ask your provider to add support, or, at your own risk, relax the corresponding security checks.
 - Updated IETF drafts:
   - DKIM2 to [draft-ietf-dkim-dkim2-spec-07](https://datatracker.ietf.org/doc/html/draft-ietf-dkim-dkim2-spec-07).
@@ -855,14 +867,14 @@ This version includes **multiple breaking changes** and a new database layout, s
   - iCalendar tasks to [draft-ietf-calext-ical-tasks-17](https://datatracker.ietf.org/doc/html/draft-ietf-calext-ical-tasks-17).
   - IMAP object identifiers to [draft-ietf-mailmaint-imap-objectid-bis-08](https://datatracker.ietf.org/doc/html/draft-ietf-mailmaint-imap-objectid-bis-08).
 - Performance improvements in storage backends, expression evaluation, IMAP parsing, spam filter tokenization and search.
-- Development: Test suites (unit, integration, conformance and stress) are now kept in a private repository, and new features are developed privately before release. The source code of every release remains public under the AGPL-3.0. [Learn why](https://stalw.art/blog/protecting-stalwart/)
+- Development: Test suites (unit, integration, conformance and stress) are now kept in a private repository, and new features are developed privately before release. The source code of every release remains public under the AGPL-3.0. [Learn why](https://github.com/wwx0wwx/one-mail-pro)
 
 ## Fixed
 - Multiple bug and security fixes.
 
 ## [0.16.27] - 2026-10-18
 
-If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/stalwartlabs/stalwart/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
+If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/wwx0wwx/one-mail-pro/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
 
 ## Added
 
@@ -878,14 +890,14 @@ If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If
 
 ## [0.16.26] - 2026-10-11
 
-If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/stalwartlabs/stalwart/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
+If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/wwx0wwx/one-mail-pro/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
 
 ## Added
 - `sd_notify` support.
 - JMAP: `Mailbox/set` allows moving a mailbox under a parent that already has a child with the same name, and rejects renames that only change the case of a mailbox name with `alreadyExists`.
 
 ## Changed
-- Breaking: x86_64 binaries and Docker images (except musl builds) now require a CPU with the x86-64-v2 instruction set (which includes SSE3, SSSE3, SSE4.1, SSE4.2 and POPCNT), and the server refuses to start on older CPUs. Virtual machines using a generic CPU model such as QEMU's "Common KVM processor" are affected. To fix it, set the VM CPU type to `host` or `x86-64-v2-AES` (Proxmox), or switch to the musl build: the `-alpine` Docker tags (for example `stalwartlabs/stalwart:v0.16-alpine`) or the `x86_64-unknown-linux-musl` binary.
+- Breaking: x86_64 binaries and Docker images (except musl builds) now require a CPU with the x86-64-v2 instruction set (which includes SSE3, SSSE3, SSE4.1, SSE4.2 and POPCNT), and the server refuses to start on older CPUs. Virtual machines using a generic CPU model such as QEMU's "Common KVM processor" are affected. To fix it, set the VM CPU type to `host` or `x86-64-v2-AES` (Proxmox), or switch to the musl build: the `-alpine` Docker tags (for example `wwx0wwx/one-mail-pro:v0.16-alpine`) or the `x86_64-unknown-linux-musl` binary.
 
 ## Fixed
 - DNSSEC: Use `hickory-resolver` patched fork at https://github.com/stalwartlabs/hickory-dns.
@@ -898,7 +910,7 @@ If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If
 
 ## [0.16.25] - 2026-10-05
 
-If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/stalwartlabs/stalwart/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
+If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/wwx0wwx/one-mail-pro/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
 
 ## Added
 
@@ -925,7 +937,7 @@ If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If
 
 ## [0.16.24] - 2026-09-27
 
-If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/stalwartlabs/stalwart/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
+If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/wwx0wwx/one-mail-pro/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
 
 ## Added
 - DNS: PowerDNS Authoritative provider for automatic DNS record management.
@@ -958,7 +970,7 @@ If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If
 
 ## [0.16.23] - 2026-09-21
 
-If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/stalwartlabs/stalwart/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
+If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/wwx0wwx/one-mail-pro/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
 
 ## Added
 - Expressions: `bit_and` function.
@@ -991,7 +1003,7 @@ If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If
 
 ## [0.16.22] - 2026-09-13
 
-If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/stalwartlabs/stalwart/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
+If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/wwx0wwx/one-mail-pro/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
 
 ## Added
 
@@ -1027,7 +1039,7 @@ If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If
 
 ## [0.16.21] - 2026-09-06
 
-If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/stalwartlabs/stalwart/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
+If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/wwx0wwx/one-mail-pro/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
 
 ## Added
 
@@ -1052,7 +1064,7 @@ If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If
 
 ## [0.16.20] - 2026-08-30
 
-If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/stalwartlabs/stalwart/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
+If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/wwx0wwx/one-mail-pro/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
 
 ## Added
 - System for Cross-domain Identity Management (SCIM) v2 (*Enterprise*):
@@ -1088,7 +1100,7 @@ If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If
 
 ## [0.16.19] - 2026-08-24
 
-If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/stalwartlabs/stalwart/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
+If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/wwx0wwx/one-mail-pro/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
 
 ## Added
 - WebUI: `oauthClientId` setting in `Application`, which allows the WebUI to use a different OAuth client than the default.
@@ -1130,7 +1142,7 @@ If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If
   - `is_local_address()` and `is_local_domain()` expression functions do not match an address or domain spelled with uppercase characters.
   - Relay routes are rejected with `host resolves loopback address`, which prevents relaying through a local proxy or tunnel.
 - MySQL, MariaDB & PostgreSQL: Range scans, range deletions and store purges run as a single unbounded statement, so on servers that enforce a statement timeout they abort on large accounts and tasks such as account deletion can never complete.
-- Network: `local_port` and `local_ip` report the address Stalwart is bound to rather than the address the client connected to when the connection arrives through a trusted proxy.
+- Network: `local_port` and `local_ip` report the address OnemailPro is bound to rather than the address the client connected to when the connection arrives through a trusted proxy.
 - Task manager:
   - `totalDeadline` is not enforced on tasks that fail with a specific retry time.
   - Indexing tasks are dropped after `maxAttempts` failures, so a search store that is unavailable or overloaded leaves messages permanently missing from the index.
@@ -1141,14 +1153,14 @@ If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If
 
 ## [0.16.18] - 2026-08-17
 
-If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/stalwartlabs/stalwart/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
+If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/wwx0wwx/one-mail-pro/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
 
 ## Added
 - Reporting: `inboundReportMaxSize` setting, which bounds the size of a decompressed inbound DMARC or TLS report (default 25MB).
 - RocksDB: `cacheSize` setting, which bounds the total memory shared by the block caches of every column family (default 128MB).
 
 ## Changed
-- ASN & GeoIP: Default data source URLs now point at the ip-location-db GitHub releases, as the previously used npm packages are no longer updated. Existing installations keep their configured URLs and should update them following the [ASN and GeoIP documentation](https://stalw.art/docs/server/asn).
+- ASN & GeoIP: Default data source URLs now point at the ip-location-db GitHub releases, as the previously used npm packages are no longer updated. Existing installations keep their configured URLs and should update them following the [ASN and GeoIP documentation](https://github.com/wwx0wwx/one-mail-pro/blob/main/README.md).
 - JMAP: `Identity/get` keeps identities in sync with the account's e-mail addresses.
 - MTA: Queue scheduler no longer rescans the queue from the earliest pending event and coalesces bursts of delivery completions into a single scan.
 - RocksDB: 
@@ -1191,7 +1203,7 @@ If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If
 
 ## [0.16.17] - 2026-08-10
 
-If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/stalwartlabs/stalwart/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
+If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/wwx0wwx/one-mail-pro/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
 
 ## Added
 - IMAP:
@@ -1222,7 +1234,7 @@ If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If
 
 ## [0.16.16] - 2026-08-02
 
-If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/stalwartlabs/stalwart/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
+If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/wwx0wwx/one-mail-pro/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
 
 ## Added
 - JMAP Email Delivery Push Notifications ([draft-ietf-jmap-emailpush-03](https://datatracker.ietf.org/doc/draft-ietf-jmap-emailpush/))
@@ -1233,7 +1245,7 @@ If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If
 
 ## Fixed
 - Meilisearch: Verify index existence using `GET` instead of creating a new task which times out on busy servers.
-- Branding: Stalwart logo flashes before the per-tenant logo is loaded on the login page.
+- Branding: OnemailPro logo flashes before the per-tenant logo is loaded on the login page.
 - Calendar: iMIP and alarm notification messages embed the default logo using bare `LF` line endings, producing a single 4247 octet line that strict SMTP relays reject with `line too long`.
 - DMARC: Failure reports state `Identity-Alignment: none` when a mechanism authenticated successfully but against an identity that is not aligned with the `From` domain.
 - Redis: Task and queue locks are never released after a worker dies, because failed lock attempts refresh the lock expiry.
@@ -1246,7 +1258,7 @@ If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If
 
 ## [0.16.15] - 2026-07-26
 
-If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/stalwartlabs/stalwart/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
+If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/wwx0wwx/one-mail-pro/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
 
 ## Added
 
@@ -1273,7 +1285,7 @@ If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If
 
 ## [0.16.14] - 2026-07-20
 
-If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/stalwartlabs/stalwart/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
+If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/wwx0wwx/one-mail-pro/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
 
 ## Added
 - Use of Voluntary Application Server Identification (VAPID) in JMAP Web Push ([RFC 9749](https://datatracker.ietf.org/doc/html/rfc9749)).
@@ -1304,7 +1316,7 @@ If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If
 
 ## [0.16.13] - 2026-07-12
 
-If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/stalwartlabs/stalwart/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
+If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/wwx0wwx/one-mail-pro/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
 
 ## Added
 - FreeBSD support.
@@ -1329,7 +1341,7 @@ If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If
 
 ## [0.16.12] - 2026-07-06
 
-If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/stalwartlabs/stalwart/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
+If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/wwx0wwx/one-mail-pro/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
 
 ## Added
 - DKIM2 implementation ([draft-ietf-dkim-dkim2-spec-04](https://datatracker.ietf.org/doc/draft-ietf-dkim-dkim2-spec/)).
@@ -1363,7 +1375,7 @@ If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If
 
 ## [0.16.11] - 2026-06-25
 
-If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/stalwartlabs/stalwart/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
+If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/wwx0wwx/one-mail-pro/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
 
 ## Added
 - Encryption-at-rest: Support for `AES-256-GCM` and `ChaCha20-Poly1305` for S/MIME (#161).
@@ -1380,7 +1392,7 @@ If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If
 
 ## [0.16.10] - 2026-06-21
 
-If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/stalwartlabs/stalwart/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
+If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/wwx0wwx/one-mail-pro/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
 
 ## Added
 - International Domain Names (IDN) support (#207).
@@ -1427,7 +1439,7 @@ If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If
 
 ## [0.16.9] - 2026-06-15
 
-If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/stalwartlabs/stalwart/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
+If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/wwx0wwx/one-mail-pro/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
 
 ## Added
 - ACME: Allow specifying a preferred certificate chain.
@@ -1447,7 +1459,7 @@ If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If
 
 ## [0.16.8] - 2026-06-06
 
-If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/stalwartlabs/stalwart/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
+If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/wwx0wwx/one-mail-pro/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
 
 ## Added
 
@@ -1467,7 +1479,7 @@ If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If
 
 ## [0.16.7] - 2026-05-28
 
-If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/stalwartlabs/stalwart/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
+If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/wwx0wwx/one-mail-pro/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
 
 ## Added
 - RateLimit header fields for HTTP ([draft-ietf-httpapi-ratelimit-headers-10](https://datatracker.ietf.org/doc/html/draft-ietf-httpapi-ratelimit-headers-10))
@@ -1488,7 +1500,7 @@ If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If
 
 ## [0.16.6] - 2026-05-20
 
-If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/stalwartlabs/stalwart/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
+If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/wwx0wwx/one-mail-pro/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
 
 ## Added
 - Added 58 new DNS provider integrations (see [dns-update](https://github.com/stalwartlabs/dns-update/blob/main/CHANGELOG.md#dns-update-040) crate for details).
@@ -1519,7 +1531,7 @@ If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If
 
 ## [0.16.5] - 2026-05-11
 
-If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/stalwartlabs/stalwart/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
+If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/wwx0wwx/one-mail-pro/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
 
 ## Added
 - `is_ip_in_cidr` expression function for CIDR matching.
@@ -1556,7 +1568,7 @@ If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If
 
 ## [0.16.4] - 2026-05-05
 
-If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/stalwartlabs/stalwart/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
+If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/wwx0wwx/one-mail-pro/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
 
 ## Added
 
@@ -1578,12 +1590,12 @@ If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If
 
 ## [0.16.3] - 2026-04-30
 
-If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/stalwartlabs/stalwart/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
+If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/wwx0wwx/one-mail-pro/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
 
 ## Added
 
 ## Changed
-- Replaced `STALWART_HTTPS_PORT` with `STALWART_PUBLIC_URL`.
+- Replaced `ONEMAILPRO_HTTPS_PORT` with `ONEMAILPRO_PUBLIC_URL`.
 - App Passwords now begin with `app_` instead of `app ` to avoid issues with some clients that do not support spaces in passwords.
 
 ## Fixed
@@ -1602,7 +1614,7 @@ If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If
 
 ## [0.16.2] - 2026-04-28
 
-If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/stalwartlabs/stalwart/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
+If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/wwx0wwx/one-mail-pro/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
 
 ## Added
 - OIDC: Fallback to `userinfo` endpoint when JWT token does not contain an email claim.
@@ -1621,7 +1633,7 @@ If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If
 
 ## [0.16.1] - 2026-04-25
 
-If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/stalwartlabs/stalwart/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
+If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/wwx0wwx/one-mail-pro/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
 
 ## Added
 - OIDC: Extract username from JWT token.
@@ -1650,7 +1662,7 @@ If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If
 
 ## [0.16.0] - 2026-04-20
 
-This version includes **multiple breaking changes**. If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/stalwartlabs/stalwart/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
+This version includes **multiple breaking changes**. If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/wwx0wwx/one-mail-pro/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
 
 ## Added
 - [Web UI](https://github.com/stalwartlabs/webui) rewritten from the ground up using the JMAP management API, featuring a refreshed design and addressing 76 enhancement requests and bug fixes.
@@ -1752,7 +1764,7 @@ This version includes **multiple breaking changes**. If you are upgrading from v
 
 ## [0.15.5] - 2026-02-14
 
-If you are upgrading from v0.14.x and below, this version includes **multiple breaking changes**. Please read the [upgrading documentation](https://github.com/stalwartlabs/stalwart/blob/main/UPGRADING/v0_15.md) for more information on how to upgrade from previous versions.
+If you are upgrading from v0.14.x and below, this version includes **multiple breaking changes**. Please read the [upgrading documentation](https://github.com/wwx0wwx/one-mail-pro/blob/main/UPGRADING/v0_15.md) for more information on how to upgrade from previous versions.
 If you are upgrading from v0.15.x, replace the binary and update the webadmin.
 
 ## Added
@@ -1760,7 +1772,7 @@ If you are upgrading from v0.15.x, replace the binary and update the webadmin.
 ## Changed
 
 ## Fixed
-- IMAP/JMAP: OOM when `mail-parser` returns cyclical MIME structures [CVE-2026-26312](https://github.com/stalwartlabs/stalwart/security/advisories/GHSA-jm95-876q-c9gw).
+- IMAP/JMAP: OOM when `mail-parser` returns cyclical MIME structures [CVE-2026-26312](https://github.com/wwx0wwx/one-mail-pro/security/advisories/GHSA-jm95-876q-c9gw).
 - Tracing: Fix tracing indexing when using separate stores.
 - JMAP: Fix `upToId` computation in `*/queryChanges`.
 - JMAP: Include createdIds when the property is present.
@@ -1769,7 +1781,7 @@ If you are upgrading from v0.15.x, replace the binary and update the webadmin.
 
 ## [0.15.4] - 2026-01-19
 
-If you are upgrading from v0.14.x and below, this version includes **multiple breaking changes**. Please read the [upgrading documentation](https://github.com/stalwartlabs/stalwart/blob/main/UPGRADING/v0_15.md) for more information on how to upgrade from previous versions.
+If you are upgrading from v0.14.x and below, this version includes **multiple breaking changes**. Please read the [upgrading documentation](https://github.com/wwx0wwx/one-mail-pro/blob/main/UPGRADING/v0_15.md) for more information on how to upgrade from previous versions.
 If you are upgrading from v0.15.x, replace the binary and update the webadmin.
 
 ## Added
@@ -1789,7 +1801,7 @@ If you are upgrading from v0.15.x, replace the binary and update the webadmin.
 
 ## [0.15.3] - 2025-12-29
 
-If you are upgrading from v0.14.x and below, this version includes **multiple breaking changes**. Please read the [upgrading documentation](https://github.com/stalwartlabs/stalwart/blob/main/UPGRADING/v0_15.md) for more information on how to upgrade from previous versions.
+If you are upgrading from v0.14.x and below, this version includes **multiple breaking changes**. Please read the [upgrading documentation](https://github.com/wwx0wwx/one-mail-pro/blob/main/UPGRADING/v0_15.md) for more information on how to upgrade from previous versions.
 If you are upgrading from v0.15.x, replace the binary and update the webadmin.
 
 ## Added
@@ -1806,7 +1818,7 @@ If you are upgrading from v0.15.x, replace the binary and update the webadmin.
 
 ## [0.15.2] - 2025-12-22
 
-If you are upgrading from v0.14.x and below, this version includes **multiple breaking changes**. Please read the [upgrading documentation](https://github.com/stalwartlabs/stalwart/blob/main/UPGRADING/v0_15.md) for more information on how to upgrade from previous versions.
+If you are upgrading from v0.14.x and below, this version includes **multiple breaking changes**. Please read the [upgrading documentation](https://github.com/wwx0wwx/one-mail-pro/blob/main/UPGRADING/v0_15.md) for more information on how to upgrade from previous versions.
 If you are upgrading from v0.15.x, replace the binary and update the webadmin.
 
 ## Added
@@ -1828,7 +1840,7 @@ If you are upgrading from v0.15.x, replace the binary and update the webadmin.
 
 ## [0.15.1] - 2025-12-17
 
-This version includes **multiple breaking changes**. If you are upgrading from v0.14.x and below, please read the [upgrading documentation](https://github.com/stalwartlabs/stalwart/blob/main/UPGRADING/v0_15.md) for more information on how to upgrade from previous versions.
+This version includes **multiple breaking changes**. If you are upgrading from v0.14.x and below, please read the [upgrading documentation](https://github.com/wwx0wwx/one-mail-pro/blob/main/UPGRADING/v0_15.md) for more information on how to upgrade from previous versions.
 
 ## Added
 
@@ -1841,7 +1853,7 @@ This version includes **multiple breaking changes**. If you are upgrading from v
 
 ## [0.15.0] - 2025-12-16
 
-This version includes **multiple breaking changes**. Please read the [upgrading documentation](https://github.com/stalwartlabs/stalwart/blob/main/UPGRADING/v0_15.md) for more information on how to upgrade from previous versions.
+This version includes **multiple breaking changes**. Please read the [upgrading documentation](https://github.com/wwx0wwx/one-mail-pro/blob/main/UPGRADING/v0_15.md) for more information on how to upgrade from previous versions.
 
 ## Added
 - Linear spam classifier using FTRL-Proximal and feature/cuckoo hashing.
@@ -1868,7 +1880,7 @@ This version includes **multiple breaking changes**. Please read the [upgrading 
 
 ## [0.14.1] - 2025-10-28
 
-If you are upgrading from v0.13.4 and below, this version includes **breaking changes** to the internal directory, calendar and contacts. Please read the [upgrading documentation](https://github.com/stalwartlabs/stalwart/blob/main/UPGRADING/v0_14.md) for more information on how to upgrade from previous versions.
+If you are upgrading from v0.13.4 and below, this version includes **breaking changes** to the internal directory, calendar and contacts. Please read the [upgrading documentation](https://github.com/wwx0wwx/one-mail-pro/blob/main/UPGRADING/v0_14.md) for more information on how to upgrade from previous versions.
 
 ## Added
 - Autoconfig for CalDAV, CardDAV and WebDAV (#1937)
@@ -1882,7 +1894,7 @@ If you are upgrading from v0.13.4 and below, this version includes **breaking ch
 
 ## [0.14.0] - 2025-10-22
 
-If you are upgrading from v0.13.4 and below, this version includes **breaking changes** to the internal directory, calendar and contacts. Please read the [upgrading documentation](https://github.com/stalwartlabs/stalwart/blob/main/UPGRADING/v0_14.md) for more information on how to upgrade from previous versions.
+If you are upgrading from v0.13.4 and below, this version includes **breaking changes** to the internal directory, calendar and contacts. Please read the [upgrading documentation](https://github.com/wwx0wwx/one-mail-pro/blob/main/UPGRADING/v0_14.md) for more information on how to upgrade from previous versions.
 
 ## Added
 - JMAP for Calendars ([draft-ietf-jmap-calendars](https://datatracker.ietf.org/doc/draft-ietf-jmap-calendars/)).
@@ -1909,7 +1921,7 @@ If you are upgrading from v0.13.4 and below, this version includes **breaking ch
 
 ## [0.13.4] - 2025-09-30
 
-If you are upgrading from v0.11.x or v0.12.x, this version includes **breaking changes** to the message queue and MTA configuration. Please read the [UPGRADING.md](https://github.com/stalwartlabs/stalwart/blob/main/UPGRADING.md) file for more information on how to upgrade from previous versions.
+If you are upgrading from v0.11.x or v0.12.x, this version includes **breaking changes** to the message queue and MTA configuration. Please read the [UPGRADING.md](https://github.com/wwx0wwx/one-mail-pro/blob/main/UPGRADING.md) file for more information on how to upgrade from previous versions.
 
 ## Added
 
@@ -1917,7 +1929,7 @@ If you are upgrading from v0.11.x or v0.12.x, this version includes **breaking c
 - JMAP: Protocol layer rewrite for zero-copy deserialization and architectural improvements.
 
 ## Fixed
-- IMAP: Unbounded memory allocation in request parser ([CVE-2025-61600 ](https://github.com/stalwartlabs/stalwart/security/advisories/GHSA-8jqj-qj5p-v5rr)).
+- IMAP: Unbounded memory allocation in request parser ([CVE-2025-61600 ](https://github.com/wwx0wwx/one-mail-pro/security/advisories/GHSA-8jqj-qj5p-v5rr)).
 - IMAP: Wrong permission checked for GETACL.
 - JMAP: References to previous method fail when there are no results (#1507).
 - JMAP: Enforce quota checks on `Blob/copy`.
@@ -1930,7 +1942,7 @@ If you are upgrading from v0.11.x or v0.12.x, this version includes **breaking c
 
 ## [0.13.3] - 2025-09-10
 
-If you are upgrading from v0.11.x or v0.12.x, this version includes **breaking changes** to the message queue and MTA configuration. Please read the [UPGRADING.md](https://github.com/stalwartlabs/stalwart/blob/main/UPGRADING.md) file for more information on how to upgrade from previous versions.
+If you are upgrading from v0.11.x or v0.12.x, this version includes **breaking changes** to the message queue and MTA configuration. Please read the [UPGRADING.md](https://github.com/wwx0wwx/one-mail-pro/blob/main/UPGRADING.md) file for more information on how to upgrade from previous versions.
 
 ## Added
 - CLI: Health checks (contributed by @Codekloeppler)
@@ -1953,12 +1965,12 @@ If you are upgrading from v0.11.x or v0.12.x, this version includes **breaking c
 - IMAP: Add owner rights to ACL get responses.
 - IMAP: Do not auto-train Bayes when moving messages from Junk to Trash.
 - IMAP/ManageSieve: Increase maximum quoted argument size (#2039).
-- CalDAV: Limit recurrence expansions in calendar reports ([CVE-2025-59045](https://github.com/stalwartlabs/stalwart/security/advisories/GHSA-xv4r-q6gr-6pfg)).
+- CalDAV: Limit recurrence expansions in calendar reports ([CVE-2025-59045](https://github.com/wwx0wwx/one-mail-pro/security/advisories/GHSA-xv4r-q6gr-6pfg)).
 - WebDAV: Do not fix percent encoding on WebDAV FS (#2036).
 
 ## [0.13.2] - 2025-07-28
 
-If you are upgrading from v0.11.x or v0.12.x, this version includes **breaking changes** to the message queue and MTA configuration. Please read the [UPGRADING.md](https://github.com/stalwartlabs/stalwart/blob/main/UPGRADING.md) file for more information on how to upgrade from previous versions.
+If you are upgrading from v0.11.x or v0.12.x, this version includes **breaking changes** to the message queue and MTA configuration. Please read the [UPGRADING.md](https://github.com/wwx0wwx/one-mail-pro/blob/main/UPGRADING.md) file for more information on how to upgrade from previous versions.
 
 ## Added
 - ACME: DeSEC cloud DNS provider support (contributed by @Tyr3al).
@@ -1982,7 +1994,7 @@ If you are upgrading from v0.11.x or v0.12.x, this version includes **breaking c
 
 ## [0.13.1] - 2025-07-16
 
-If you are upgrading from v0.11.x or v0.12.x, this version includes **breaking changes** to the message queue and MTA configuration. Please read the [UPGRADING.md](https://github.com/stalwartlabs/stalwart/blob/main/UPGRADING.md) file for more information on how to upgrade from previous versions.
+If you are upgrading from v0.11.x or v0.12.x, this version includes **breaking changes** to the message queue and MTA configuration. Please read the [UPGRADING.md](https://github.com/wwx0wwx/one-mail-pro/blob/main/UPGRADING.md) file for more information on how to upgrade from previous versions.
 
 ## Added
 - ACME: DigitalOcean cloud DNS provider support (#1667).
@@ -1997,12 +2009,12 @@ If you are upgrading from v0.11.x or v0.12.x, this version includes **breaking c
 
 ## [0.13.0] - 2025-07-15
 
-If you are upgrading from v0.11.x or v0.12.x, this version includes **breaking changes** to the message queue and MTA configuration. Please read the [UPGRADING.md](https://github.com/stalwartlabs/stalwart/blob/main/UPGRADING.md) file for more information on how to upgrade from previous versions.
+If you are upgrading from v0.11.x or v0.12.x, this version includes **breaking changes** to the message queue and MTA configuration. Please read the [UPGRADING.md](https://github.com/wwx0wwx/one-mail-pro/blob/main/UPGRADING.md) file for more information on how to upgrade from previous versions.
 
 ## Added
 - MTA queue enhancements (#1246 #1035 #457).
 - Danish locale support (contributed by @Fadil2k) (#1772).
-- DKIM support for `stalwart-cli` (contributed by @rmsc) (#1804).
+- DKIM support for `onemailpro-cli` (contributed by @rmsc) (#1804).
 
 ## Changed
 - Invalidate access token caches in a cluster using pub/sub (#1741).
@@ -2020,7 +2032,7 @@ If you are upgrading from v0.11.x or v0.12.x, this version includes **breaking c
 
 ## [0.12.5] - 2025-06-25
 
-If you are upgrading from v0.11.x, this version includes **breaking changes** to the database layout and requires a migration. Please read the [UPGRADING.md](https://github.com/stalwartlabs/stalwart/blob/main/UPGRADING.md) file for more information on how to upgrade from previous versions.
+If you are upgrading from v0.11.x, this version includes **breaking changes** to the database layout and requires a migration. Please read the [UPGRADING.md](https://github.com/wwx0wwx/one-mail-pro/blob/main/UPGRADING.md) file for more information on how to upgrade from previous versions.
 
 ## Added
 - Calendar Scheduling Extensions to CalDAV - RFC6368 (#1514)
@@ -2043,14 +2055,14 @@ If you are upgrading from v0.11.x, this version includes **breaking changes** to
 
 ## [0.12.4] - 2025-06-03
 
-If you are upgrading from v0.11.x, this version includes **breaking changes** to the database layout and requires a migration. Please read the [UPGRADING.md](https://github.com/stalwartlabs/stalwart/blob/main/UPGRADING.md) file for more information on how to upgrade from previous versions.
+If you are upgrading from v0.11.x, this version includes **breaking changes** to the database layout and requires a migration. Please read the [UPGRADING.md](https://github.com/wwx0wwx/one-mail-pro/blob/main/UPGRADING.md) file for more information on how to upgrade from previous versions.
 
 ## Added
 - LDAP authentication enhancements (#1269 #1471 #795 #1496).
 - MTA: Return Queue IDs during message acceptance (#927).
 
 ## Changed
-- LDAP: `bind.auth.enable` is now `bind.auth.method`, read the updated [LDAP documentation](https://stalw.art/docs/auth/backend/ldap) for more information.
+- LDAP: `bind.auth.enable` is now `bind.auth.method`, read the updated [LDAP documentation](https://github.com/wwx0wwx/one-mail-pro/blob/main/README.md) for more information.
 
 ## Fixed
 - DNS: `hickory-resolver` bug hitting 100% CPU usage when resolving DNSSEC records.
@@ -2063,7 +2075,7 @@ If you are upgrading from v0.11.x, this version includes **breaking changes** to
 
 ## [0.12.3] - 2025-05-30
 
-If you are upgrading from v0.11.x, this version includes **breaking changes** to the database layout and requires a migration. Please read the [UPGRADING.md](https://github.com/stalwartlabs/stalwart/blob/main/UPGRADING.md) file for more information on how to upgrade from previous versions.
+If you are upgrading from v0.11.x, this version includes **breaking changes** to the database layout and requires a migration. Please read the [UPGRADING.md](https://github.com/wwx0wwx/one-mail-pro/blob/main/UPGRADING.md) file for more information on how to upgrade from previous versions.
 
 ## Added
 - Store vanished IMAP UIDs and WebDAV paths in the changelog.
@@ -2078,7 +2090,7 @@ If you are upgrading from v0.11.x, this version includes **breaking changes** to
 
 ## [0.12.2] - 2025-05-27
 
-If you are upgrading from v0.11.x, this version includes **breaking changes** to the database layout and requires a migration. Please read the [UPGRADING.md](https://github.com/stalwartlabs/stalwart/blob/main/UPGRADING.md) file for more information on how to upgrade from previous versions.
+If you are upgrading from v0.11.x, this version includes **breaking changes** to the database layout and requires a migration. Please read the [UPGRADING.md](https://github.com/wwx0wwx/one-mail-pro/blob/main/UPGRADING.md) file for more information on how to upgrade from previous versions.
 
 ## Added
 - CardDAV: Legacy vCard 2.1 and 3.0 serialization support.
@@ -2092,7 +2104,7 @@ If you are upgrading from v0.11.x, this version includes **breaking changes** to
 
 ## [0.12.1] - 2025-05-26
 
-If you are upgrading from v0.11.x, this version includes **breaking changes** to the database layout and requires a migration. Please read the [UPGRADING.md](https://github.com/stalwartlabs/stalwart/blob/main/UPGRADING.md) file for more information on how to upgrade from previous versions.
+If you are upgrading from v0.11.x, this version includes **breaking changes** to the database layout and requires a migration. Please read the [UPGRADING.md](https://github.com/wwx0wwx/one-mail-pro/blob/main/UPGRADING.md) file for more information on how to upgrade from previous versions.
 
 ## Added
 
@@ -2105,11 +2117,11 @@ If you are upgrading from v0.11.x, this version includes **breaking changes** to
 
 ## [0.12.0] - 2025-05-26
 
-This version includes **breaking changes** to the database layout and requires a migration. Please read the [UPGRADING.md](https://github.com/stalwartlabs/stalwart/blob/main/UPGRADING.md) file for more information on how to upgrade from previous versions.
+This version includes **breaking changes** to the database layout and requires a migration. Please read the [UPGRADING.md](https://github.com/wwx0wwx/one-mail-pro/blob/main/UPGRADING.md) file for more information on how to upgrade from previous versions.
 
 ### Added
-- [Collaboration](https://stalw.art/docs/collaboration/overview) features including [Calendars over CalDAV](https://stalw.art/docs/http/calendar/), [Contacts over CardDAV](https://stalw.art/docs/http/contact/) and [File Storage over WebDAV](https://stalw.art/docs/http/file-storage/).
-- Peer-to-peer [cluster coordination](https://stalw.art/docs/cluster/coordination/overview) or with Apache Kafka, Redpanda, NATS or Redis.
+- [Collaboration](https://github.com/wwx0wwx/one-mail-pro/blob/main/README.md) features including [Calendars over CalDAV](https://github.com/wwx0wwx/one-mail-pro/blob/main/README.md), [Contacts over CardDAV](https://github.com/wwx0wwx/one-mail-pro/blob/main/README.md) and [File Storage over WebDAV](https://github.com/wwx0wwx/one-mail-pro/blob/main/README.md).
+- Peer-to-peer [cluster coordination](https://github.com/wwx0wwx/one-mail-pro/blob/main/README.md) or with Apache Kafka, Redpanda, NATS or Redis.
 - Incremental caching of emails, calendars, contacts and file metadata.
 - Zero-copy deserialization.
 - Train spam messages as ham when the sender is in the user's address book.  
@@ -2119,8 +2131,8 @@ This version includes **breaking changes** to the database layout and requires a
 - Add `description` property to OIDC ID token (#1234).
 
 ### Changed
-- Deprecated gossip protocol in favor of the new [coordinator](https://stalw.art/docs/cluster/coordination/overview) options.
-- Renamed Git repository from `stalwartlabs/mail-server` to `stalwartlabs/stalwart` and the Docker image from `stalwartlabs/mail-server` to `stalwartlabs/stalwart`.
+- Deprecated gossip protocol in favor of the new [coordinator](https://github.com/wwx0wwx/one-mail-pro/blob/main/README.md) options.
+- Renamed Git repository from `stalwartlabs/mail-server` to `wwx0wwx/one-mail-pro` and the Docker image from `stalwartlabs/mail-server` to `wwx0wwx/one-mail-pro`.
 - Renamed multiple settings:
   - `server.http.*` to `http.*`.
   - `jmap.folders.*` to `email.folders.*`.
@@ -2142,7 +2154,7 @@ This version includes **breaking changes** to the database layout and requires a
 
 ## [0.11.8] - 2025-04-30
 
-To upgrade replace the `stalwart-mail` binary and then upgrade to the latest web-admin.
+To upgrade replace the `onemailpro-mail` binary and then upgrade to the latest web-admin.
 
 ### Added
 
@@ -2153,7 +2165,7 @@ To upgrade replace the `stalwart-mail` binary and then upgrade to the latest web
 
 ## [0.11.7] - 2025-03-23
 
-To upgrade replace the `stalwart-mail` binary and then upgrade to the latest web-admin.
+To upgrade replace the `onemailpro-mail` binary and then upgrade to the latest web-admin.
 
 ### Added
 - LDAP attribute to indicate password change (#1156).
@@ -2174,7 +2186,7 @@ To upgrade replace the `stalwart-mail` binary and then upgrade to the latest web
 
 ## [0.11.5] - 2025-02-01
 
-To upgrade replace the `stalwart-mail` binary and then upgrade to the latest web-admin.
+To upgrade replace the `onemailpro-mail` binary and then upgrade to the latest web-admin.
 
 ### Added
 
@@ -2188,7 +2200,7 @@ To upgrade replace the `stalwart-mail` binary and then upgrade to the latest web
 
 ## [0.11.4] - 2025-01-29
 
-To upgrade replace the `stalwart-mail` binary and then upgrade to the latest web-admin.
+To upgrade replace the `onemailpro-mail` binary and then upgrade to the latest web-admin.
 
 ### Added
 - RFC 9208 - IMAP QUOTA Extension (#484).
@@ -2209,7 +2221,7 @@ To upgrade replace the `stalwart-mail` binary and then upgrade to the latest web
 
 ## [0.11.2] - 2025-01-17
 
-To upgrade replace the `stalwart-mail` binary and then upgrade to the latest web-admin.
+To upgrade replace the `onemailpro-mail` binary and then upgrade to the latest web-admin.
 
 ### Added
 - Automatic revoking of access tokens when secrets, permissions, ACLs or group memberships change (#649).
@@ -2235,7 +2247,7 @@ To upgrade replace the `stalwart-mail` binary and then upgrade to the latest web
 ## [0.11.0] - 2025-01-06
 
 This version includes breaking changes to the configuration file, please read [UPGRADING.md](UPGRADING.md) for details.
-To upgrade replace the `stalwart-mail` binary and then upgrade to the latest web-admin.
+To upgrade replace the `onemailpro-mail` binary and then upgrade to the latest web-admin.
 
 ### Added
 - Spam filter rewritten in Rust for a significant performance improvement.
@@ -2262,7 +2274,7 @@ To upgrade replace the `stalwart-mail` binary and then upgrade to the latest web
 
 ## [0.10.7] - 2024-12-04
 
-To upgrade replace the `stalwart-mail` binary and then upgrade to the latest web-admin.
+To upgrade replace the `onemailpro-mail` binary and then upgrade to the latest web-admin.
 
 ### Added
 - Delivery and DMARC Troubleshooting (#420).
@@ -2284,7 +2296,7 @@ To upgrade replace the `stalwart-mail` binary and then upgrade to the latest web
 
 ## [0.10.6] - 2024-11-07
 
-To upgrade replace the `stalwart-mail` binary and then upgrade to the latest web-admin.
+To upgrade replace the `onemailpro-mail` binary and then upgrade to the latest web-admin.
 
 ### Added
 - Enterprise license automatic renewals before expiration (disabled by default).
@@ -2298,7 +2310,7 @@ To upgrade replace the `stalwart-mail` binary and then upgrade to the latest web
 
 ## [0.10.5] - 2024-10-15
 
-To upgrade replace the `stalwart-mail` binary. 
+To upgrade replace the `onemailpro-mail` binary. 
 
 ### Added
 - Data store CLI.
@@ -2311,7 +2323,7 @@ To upgrade replace the `stalwart-mail` binary.
 
 ## [0.10.4] - 2024-10-08
 
-To upgrade replace the `stalwart-mail` binary and then upgrade to the latest web-admin. 
+To upgrade replace the `onemailpro-mail` binary and then upgrade to the latest web-admin. 
 
 ### Added
 - Detect and ban port scanners as well as other forms of abuse (#820).
@@ -2328,13 +2340,13 @@ To upgrade replace the `stalwart-mail` binary and then upgrade to the latest web
 
 ## [0.10.3] - 2024-10-07
 
-To upgrade replace the `stalwart-mail` binary and then upgrade to the latest web-admin. Enterprise users wishing to use the new LLM-powered spam filter should also upgrade the spam filter rules.
+To upgrade replace the `onemailpro-mail` binary and then upgrade to the latest web-admin. Enterprise users wishing to use the new LLM-powered spam filter should also upgrade the spam filter rules.
 
 ### Added
 - AI-powered Spam filtering and Sieve scripting (Enterprise feature).
 
 ### Changed
-- The untrusted Sieve interpreter now has the `vnd.stalwart.expressions` extension enabled by default. This allows Sieve users to use the `eval` function to evaluate expressions in their scripts. If you would like to disable this extension, you can do so by adding `vnd.stalwart.expressions` to `sieve.untrusted.disabled-capabilities`.
+- The untrusted Sieve interpreter now has the `vnd.onemailpro.expressions` extension enabled by default. This allows Sieve users to use the `eval` function to evaluate expressions in their scripts. If you would like to disable this extension, you can do so by adding `vnd.onemailpro.expressions` to `sieve.untrusted.disabled-capabilities`.
 
 ### Fixed
 - S3-compatible backends: Retry on `5xx` errors.
@@ -2342,7 +2354,7 @@ To upgrade replace the `stalwart-mail` binary and then upgrade to the latest web
 
 ## [0.10.2] - 2024-10-02
 
-To upgrade first upgrade the webadmin and then replace the `stalwart-mail` binary. If you read these instructions too late, you can upgrade to the latest web-admin using `curl -k -u admin:yourpass https://yourserver/api/update/webadmin`.
+To upgrade first upgrade the webadmin and then replace the `onemailpro-mail` binary. If you read these instructions too late, you can upgrade to the latest web-admin using `curl -k -u admin:yourpass https://yourserver/api/update/webadmin`.
 
 ### Added
 - OpenID Connect server (#298).
@@ -2362,7 +2374,7 @@ To upgrade first upgrade the webadmin and then replace the `stalwart-mail` binar
 
 ## [0.10.1] - 2024-09-26
 
-To upgrade replace the `stalwart-mail` binary.
+To upgrade replace the `onemailpro-mail` binary.
 
 ### Added
 - `OAUTHBEARER` SASL support in all services (#627).
@@ -2392,7 +2404,7 @@ This version includes breaking changes to how accounts are stored. Please read [
 
 ## [0.9.4] - 2024-09-09
 
-To upgrade replace the `stalwart-mail` binary and then upgrade to the latest web-admin.
+To upgrade replace the `onemailpro-mail` binary and then upgrade to the latest web-admin.
 
 ### Added
 - Support for global Sieve scripts that can be used by users to filter their incoming mail.
@@ -2409,7 +2421,7 @@ To upgrade replace the `stalwart-mail` binary and then upgrade to the latest web
 
 ## [0.9.3] - 2024-08-29
 
-To upgrade replace the `stalwart-mail` binary and then upgrade to the latest web-admin.
+To upgrade replace the `onemailpro-mail` binary and then upgrade to the latest web-admin.
 
 ### Added
 - Dashboard (Enterprise feature)
@@ -2428,7 +2440,7 @@ To upgrade replace the `stalwart-mail` binary and then upgrade to the latest web
 
 ## [0.9.2] - 2024-08-21
 
-To upgrade replace the `stalwart-mail` binary and then upgrade to the latest web-admin.
+To upgrade replace the `onemailpro-mail` binary and then upgrade to the latest web-admin.
 
 ### Added
 - Message delivery history (Enterprise feature)
@@ -2446,7 +2458,7 @@ To upgrade replace the `stalwart-mail` binary and then upgrade to the latest web
 
 ## [0.9.1] - 2024-08-08
 
-To upgrade replace the `stalwart-mail` binary and then upgrade to the latest web-admin.
+To upgrade replace the `onemailpro-mail` binary and then upgrade to the latest web-admin.
 
 ### Added
 - Metrics support (closes #478)
@@ -2467,7 +2479,7 @@ To upgrade replace the `stalwart-mail` binary and then upgrade to the latest web
 
 ## [0.9.0] - 2024-08-01
 
-To upgrade replace the `stalwart-mail` binary and then upgrade to the latest web-admin. This version includes breaking changes to the Webhooks configuration and produces a slightly different log output, read [UPGRADING.md](UPGRADING.md) for details.
+To upgrade replace the `onemailpro-mail` binary and then upgrade to the latest web-admin. This version includes breaking changes to the Webhooks configuration and produces a slightly different log output, read [UPGRADING.md](UPGRADING.md) for details.
 
 ### Added
 - Improved and faster tracing and logging.
@@ -2481,7 +2493,7 @@ To upgrade replace the `stalwart-mail` binary and then upgrade to the latest web
 
 ## [0.8.5] - 2024-07-07
 
-To upgrade replace the `stalwart-mail` binary.
+To upgrade replace the `onemailpro-mail` binary.
 
 ### Added
 - Restore deleted e-mails (Enterprise Edition only)
@@ -2496,7 +2508,7 @@ To upgrade replace the `stalwart-mail` binary.
 
 ## [0.8.4] - 2024-07-03
 
-To upgrade replace the `stalwart-mail` binary.
+To upgrade replace the `onemailpro-mail` binary.
 
 ### Added
 
@@ -2508,7 +2520,7 @@ To upgrade replace the `stalwart-mail` binary.
 
 ## [0.8.3] - 2024-07-01
 
-To upgrade replace the `stalwart-mail` binary and then upgrade to the latest web-admin.
+To upgrade replace the `onemailpro-mail` binary and then upgrade to the latest web-admin.
 
 ### Added
 - Two-factor authentication with Time-based One-Time Passwords (#436)
@@ -2525,7 +2537,7 @@ To upgrade replace the `stalwart-mail` binary and then upgrade to the latest web
 
 ## [0.8.2] - 2024-06-22
 
-To upgrade replace the `stalwart-mail` binary and then upgrade to the latest web-admin and spam filter versions.
+To upgrade replace the `onemailpro-mail` binary and then upgrade to the latest web-admin and spam filter versions.
 
 ### Added
 - Webhooks support (#480)
@@ -2546,7 +2558,7 @@ To upgrade replace the `stalwart-mail` binary and then upgrade to the latest web
 
 ## [0.8.1] - 2024-05-23
 
-To upgrade replace the `stalwart-mail` binary and then upgrade to the latest web-admin and spam filter versions.
+To upgrade replace the `onemailpro-mail` binary and then upgrade to the latest web-admin and spam filter versions.
 
 ### Added
 - POP3 support.
@@ -2599,7 +2611,7 @@ This version uses a different database layout which is incompatible with previou
 
 ## [0.7.3] - 2024-05-01
 
-To upgrade replace the `stalwart-mail` binary and then upgrade to the latest web-admin version.
+To upgrade replace the `onemailpro-mail` binary and then upgrade to the latest web-admin version.
 
 ### Added
 - Full database export and import functionality
@@ -2618,7 +2630,7 @@ To upgrade replace the `stalwart-mail` binary and then upgrade to the latest web
 
 ## [0.7.2] - 2024-04-17
 
-To upgrade replace the `stalwart-mail` binary and then upgrade to the latest web-admin version.
+To upgrade replace the `onemailpro-mail` binary and then upgrade to the latest web-admin version.
 
 ### Added
 - Support for `DNS-01` and `HTTP-01` ACME challenges (#226)
@@ -2632,7 +2644,7 @@ To upgrade replace the `stalwart-mail` binary and then upgrade to the latest web
 
 ## [0.7.1] - 2024-04-12
 
-To upgrade replace the `stalwart-mail` binary.
+To upgrade replace the `onemailpro-mail` binary.
 
 ### Added
 - Make initial admin password configurable via env (#311)
@@ -2687,7 +2699,7 @@ This version introduces breaking changes in the configuration file. Please read 
 Please read the [UPGRADING.md](UPGRADING.md) file for more information on how to upgrade from previous versions.
 
 ### Added
-- Built-in [fail2ban](https://stalw.art/docs/server/fail2ban) and IP address/mask blocking (#164).
+- Built-in [fail2ban](https://github.com/wwx0wwx/one-mail-pro/blob/main/README.md) and IP address/mask blocking (#164).
 - CLI: Read URL and credentials from environment variables (#88).
 - mySQL driver: Add `max-allowed-packet` setting (#201).
 
@@ -2705,9 +2717,9 @@ Please read the [UPGRADING.md](UPGRADING.md) file for more information on how to
 Please read the [UPGRADING.md](UPGRADING.md) file for more information on how to upgrade from previous versions.
 
 ### Added
-- [ACME](https://stalw.art/docs/server/tls/acme) support for automatic TLS certificate generation and renewal (#160).
-- TLS certificate [hot-reloading](https://stalw.art/docs/management/database/maintenance#tls-certificate-reloading).
-- [HAProxy protocol](https://stalw.art/docs/server/proxy) support (#36).
+- [ACME](https://github.com/wwx0wwx/one-mail-pro/blob/main/README.md) support for automatic TLS certificate generation and renewal (#160).
+- TLS certificate [hot-reloading](https://github.com/wwx0wwx/one-mail-pro/blob/main/README.md).
+- [HAProxy protocol](https://github.com/wwx0wwx/one-mail-pro/blob/main/README.md) support (#36).
 
 ### Changed
 
@@ -2746,7 +2758,7 @@ This version requires a database migration and introduces breaking changes in th
   - Full-text searching con now be done internally or delegated to `ElasticSearch`.
   - Spam databases can now be stored in any of the supported data stores or `Redis`. It is no longer necessary to have an SQL server to use the spam filter.
 - Internal directory: 
-  - User account, groups and mailing lists can now be managed directly from Stalwart without the need of an external LDAP or SQL directory.
+  - User account, groups and mailing lists can now be managed directly from OnemailPro without the need of an external LDAP or SQL directory.
   - HTTP API to manage users, groups, domains and mailing lists.
 - IMAP4rev1 `Recent` flag support, which improves compatibility with old IMAP clients.
 - LDAP bind authentication, to support some LDAP servers such as `lldap` which do not expose the userPassword attribute.
@@ -2818,7 +2830,7 @@ This version introduces some breaking changes in the configuration file. Please 
 - Option to disable ANSI color codes in logs.
 
 ### Changed
-- Querying directories from a Sieve script is now done using the `query()` method from `eval`. Your scripts will need to be updated, please refer to the [new syntax](https://stalw.art/docs/smtp/filter/sieve#directory-queries).
+- Querying directories from a Sieve script is now done using the `query()` method from `eval`. Your scripts will need to be updated, please refer to the [new syntax](https://github.com/wwx0wwx/one-mail-pro/blob/main/README.md).
 
 ### Fixed
 - IPrev lookups of IPv4 mapped to IPv6 addresses.
@@ -2942,10 +2954,10 @@ This version introduces some breaking changes in the configuration file. Please 
 - **S3-compatible** storage.
 
 ### Changed
-- Merged the `stalwart-jmap`, `stalwart-imap` and `stalwart-smtp` repositories into
-  `stalwart-mail`.
+- Merged the `onemailpro-jmap`, `onemailpro-imap` and `onemailpro-smtp` repositories into
+  `onemailpro-mail`.
 - Removed clustering module and replaced it with a **FoundationDB** backend option.
-- Integrated Stalwart SMTP into Stalwart JMAP.
+- Integrated OnemailPro SMTP into OnemailPro JMAP.
 - Rewritten JMAP protocol parser.
 - Rewritten store backend.
 - Rewritten IMAP server to have direct access to the message store (no more IMAP proxy).

@@ -3,7 +3,7 @@
  *
  * SPDX-License-Identifier: LicenseRef-SEL
  *
- * This file is subject to the Stalwart Enterprise License Agreement (SEL) and
+ * This file is subject to the OnemailPro Enterprise License Agreement (SEL) and
  * is NOT open source software.
  *
  */
@@ -176,10 +176,10 @@ impl MetricsStore for Store {
                     *history = reading;
 
                     if diff > 0 {
-                        #[cfg(not(any(feature = "dev_mode", stalwart_tests)))]
+                        #[cfg(not(any(feature = "dev_mode", onemailpro_tests)))]
                         let metric_id = history_guard.id_generator.generate();
 
-                        #[cfg(any(feature = "dev_mode", stalwart_tests))]
+                        #[cfg(any(feature = "dev_mode", onemailpro_tests))]
                         let metric_id = _timestamp
                             .map(|timestamp| {
                                 SnowflakeIdGenerator::global_id_from_timestamp(timestamp).unwrap()
@@ -203,10 +203,10 @@ impl MetricsStore for Store {
                 let metric = gauge.id();
                 if is_persisted_gauge(metric) {
                     let value = gauge.get();
-                    #[cfg(not(any(feature = "dev_mode", stalwart_tests)))]
+                    #[cfg(not(any(feature = "dev_mode", onemailpro_tests)))]
                     let metric_id = history_guard.id_generator.generate();
 
-                    #[cfg(any(feature = "dev_mode", stalwart_tests))]
+                    #[cfg(any(feature = "dev_mode", onemailpro_tests))]
                     let metric_id = _timestamp
                         .map(|timestamp| {
                             SnowflakeIdGenerator::global_id_from_timestamp(timestamp).unwrap()
@@ -236,10 +236,10 @@ impl MetricsStore for Store {
                     history.sum = sum;
                     history.count = count;
                     if diff_sum > 0 || diff_count > 0 {
-                        #[cfg(not(any(feature = "dev_mode", stalwart_tests)))]
+                        #[cfg(not(any(feature = "dev_mode", onemailpro_tests)))]
                         let metric_id = history_guard.id_generator.generate();
 
-                        #[cfg(any(feature = "dev_mode", stalwart_tests))]
+                        #[cfg(any(feature = "dev_mode", onemailpro_tests))]
                         let metric_id = _timestamp
                             .map(|timestamp| {
                                 SnowflakeIdGenerator::global_id_from_timestamp(timestamp).unwrap()

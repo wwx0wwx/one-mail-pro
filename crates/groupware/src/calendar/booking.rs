@@ -525,7 +525,7 @@ pub fn apply_booking_decision(
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/groupware/src/calendar/booking/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/groupware/src/calendar/booking/tests.rs"]
 mod tests;

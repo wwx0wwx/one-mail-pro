@@ -105,7 +105,7 @@ pub fn patch_contact_photo(card: &mut VCard, photo: Option<&[u8]>) -> bool {
     true
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/exchange-proto/src/convert/vcard/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/exchange-proto/src/convert/vcard/tests.rs"]
 mod tests;

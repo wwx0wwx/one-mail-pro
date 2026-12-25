@@ -439,7 +439,7 @@ pub fn accept_language(req: &HttpRequest) -> &str {
         .unwrap_or("en")
 }
 
-pub(crate) const BASIC_CHALLENGE: &str = "Basic realm=\"Stalwart Server\"";
+pub(crate) const BASIC_CHALLENGE: &str = "Basic realm=\"OnemailPro Server\"";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum AuthChallenge {
@@ -468,7 +468,7 @@ impl UnauthorizedResponse for HttpResponse {
         let response = HttpResponse::new(StatusCode::UNAUTHORIZED);
         let bearer = || {
             format!(
-                "Bearer realm=\"Stalwart Server\", resource_metadata=\"{}\"",
+                "Bearer realm=\"OnemailPro Server\", resource_metadata=\"{}\"",
                 resource_metadata()
             )
         };
@@ -484,7 +484,7 @@ impl UnauthorizedResponse for HttpResponse {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/http/src/api/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/http/src/api/tests.rs"]
 mod tests;

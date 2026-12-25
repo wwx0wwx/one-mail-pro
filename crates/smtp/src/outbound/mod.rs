@@ -323,9 +323,9 @@ impl NextHop<'_> {
     #[inline(always)]
     fn port(&self) -> u16 {
         match self {
-            #[cfg(stalwart_tests)]
+            #[cfg(onemailpro_tests)]
             NextHop::MX { .. } => 9925,
-            #[cfg(not(stalwart_tests))]
+            #[cfg(not(onemailpro_tests))]
             NextHop::MX { .. } => 25,
             NextHop::Relay(host) => host.port,
         }
@@ -334,7 +334,7 @@ impl NextHop<'_> {
     #[inline(always)]
     fn allow_loopback(&self) -> bool {
         match self {
-            NextHop::MX { .. } => cfg!(stalwart_tests),
+            NextHop::MX { .. } => cfg!(onemailpro_tests),
             NextHop::Relay(_) => true,
         }
     }
@@ -354,11 +354,11 @@ impl NextHop<'_> {
 
     #[inline(always)]
     fn allow_invalid_certs(&self) -> bool {
-        #[cfg(stalwart_tests)]
+        #[cfg(onemailpro_tests)]
         {
             true
         }
-        #[cfg(not(stalwart_tests))]
+        #[cfg(not(onemailpro_tests))]
         match self {
             NextHop::MX { .. } => false,
             NextHop::Relay(host) => host.tls_allow_invalid_certs,
@@ -453,7 +453,7 @@ fn is_local_ip(ip: &IpAddr) -> bool {
     ip.is_loopback() || ip.is_unspecified()
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/smtp/src/outbound/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/smtp/src/outbound/tests.rs"]
 mod tests;

@@ -901,7 +901,7 @@ fn skip_folds(mut data: &[u8]) -> &[u8] {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/services/src/task_manager/tasks/imip/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/services/src/task_manager/tasks/imip/tests.rs"]
 mod tests;

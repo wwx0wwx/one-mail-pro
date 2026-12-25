@@ -640,7 +640,7 @@ impl<R: Read + Seek> Iterator for RawRevLines<R> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/jmap/src/registry/mapping/log/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/jmap/src/registry/mapping/log/tests.rs"]
 mod tests;

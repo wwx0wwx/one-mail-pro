@@ -96,10 +96,10 @@ pub(super) fn provider_client(
     tenant_owned: bool,
     trusted: &Arc<TrustedDestinations>,
 ) -> OutboundClient {
-    #[cfg(stalwart_tests)]
+    #[cfg(onemailpro_tests)]
     let allow_invalid_certs =
         url.starts_with("https://localhost") || url.starts_with("https://127.0.0.1");
-    #[cfg(not(stalwart_tests))]
+    #[cfg(not(onemailpro_tests))]
     let allow_invalid_certs = false;
 
     // SPDX-SnippetBegin

@@ -19,9 +19,9 @@ const MIN_FIRST_BODY_ALLOCATION: usize = 4 * 1024;
 const MIN_BODY_GROWTH: usize = 64 * 1024;
 const BODY_GROWTH_FACTOR: usize = 4;
 const REDACTED: &str = "[redacted]";
-#[cfg(not(stalwart_tests))]
+#[cfg(not(onemailpro_tests))]
 const BODY_FRAME_TIMEOUT: Duration = Duration::from_secs(60);
-#[cfg(stalwart_tests)]
+#[cfg(onemailpro_tests)]
 const BODY_FRAME_TIMEOUT: Duration = Duration::from_secs(5);
 
 #[inline]
@@ -129,7 +129,7 @@ fn trace_headers(headers: &HeaderMap) -> Vec<trc::Value> {
         .collect()
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/http-proto/src/request/tests.rs"]
+#[path = "../../../../onemailpro-tests/unit/http-proto/src/request/tests.rs"]
 mod tests;

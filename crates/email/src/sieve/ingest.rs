@@ -905,7 +905,7 @@ impl SieveScriptIngest for Server {
                     ctx.resume(input);
                 }
 
-                #[cfg(stalwart_tests)]
+                #[cfg(onemailpro_tests)]
                 Err(sieve::runtime::RuntimeError::ScriptErrorMessage(err)) => {
                     panic!("Sieve test failed: {}", err);
                 }
@@ -1004,7 +1004,7 @@ impl SieveScriptIngest for Server {
                     text_body: Some(format!(
                         "Your message was refused by the recipient's mail filtering program.\r\nThe reason given was as follows:\r\n\r\n{reason}\r\n"
                     )),
-                    reporting_ua: Some(format!("{}; Stalwart", self.core.network.server_name)),
+                    reporting_ua: Some(format!("{}; OnemailPro", self.core.network.server_name)),
                     original_recipient: envelope_to
                         .orcpt_parameter()
                         .filter(|orcpt| is_valid_field_value(orcpt)),
@@ -1407,7 +1407,7 @@ pub(crate) async fn verified_script<'x>(
 fn write_received_header(buf: &mut Vec<u8>, hostname: &str, id: u64) {
     buf.extend_from_slice(b"Received: from localhost (localhost [127.0.0.1])\r\n\tby ");
     buf.extend_from_slice(hostname.as_bytes());
-    buf.extend_from_slice(b" (Stalwart SMTP) with LMTP id ");
+    buf.extend_from_slice(b" (OnemailPro SMTP) with LMTP id ");
     buf.extend_from_slice(format!("{id:X}").as_bytes());
     buf.extend_from_slice(b";\r\n\t");
     buf.extend_from_slice(Date::now().to_rfc822().as_bytes());

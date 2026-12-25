@@ -460,7 +460,7 @@ impl Targets {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../../stalwart-tests/unit/exchange/src/mapi/emsmdb/notify/events/tests.rs"]
+#[path = "../../../../../../../onemailpro-tests/unit/exchange/src/mapi/emsmdb/notify/events/tests.rs"]
 mod tests;

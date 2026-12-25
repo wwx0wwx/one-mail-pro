@@ -296,7 +296,7 @@ impl<'x> FeedbackReport<'x> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/smtp-report/src/arf/parse/test.rs"]
+#[path = "../../../../../onemailpro-tests/unit/smtp-report/src/arf/parse/test.rs"]
 mod test;

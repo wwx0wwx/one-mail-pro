@@ -69,7 +69,7 @@ impl GroupTree {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/exchange/src/folders/group_cache/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/exchange/src/folders/group_cache/tests.rs"]
 mod tests;

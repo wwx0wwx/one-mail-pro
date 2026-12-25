@@ -1439,7 +1439,7 @@ fn limit(version: ProtocolVersion, value: u32) -> EasResponse {
     EasResponse::encode(version, |encoder: &mut Encoder| response.encode(encoder))
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/exchange/src/eas/sync/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/exchange/src/eas/sync/tests.rs"]
 mod tests;

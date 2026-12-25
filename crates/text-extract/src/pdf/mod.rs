@@ -23,9 +23,9 @@ mod tables;
 mod text_string;
 mod xref;
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/text-extract/src/pdf/tests/mod.rs"]
+#[path = "../../../../../onemailpro-tests/unit/text-extract/src/pdf/tests/mod.rs"]
 mod tests;
 
 use self::{

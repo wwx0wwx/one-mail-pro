@@ -848,7 +848,7 @@ async fn delivery_diagnose(
     Ok(())
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/http/src/api/diagnose/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/http/src/api/diagnose/tests.rs"]
 mod tests;

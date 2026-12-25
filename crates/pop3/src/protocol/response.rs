@@ -225,7 +225,7 @@ impl<T: ListValue> Response<'_, T> {
                     "EXPIRE NEVER",
                     "UIDL",
                     "UTF8",
-                    "IMPLEMENTATION Stalwart Server",
+                    "IMPLEMENTATION OnemailPro Server",
                 ] {
                     buf.extend_from_slice(capa.as_bytes());
                     buf.extend_from_slice(b"\r\n");
@@ -289,7 +289,7 @@ fn serialize_err(code: &[u8], message: &str) -> Vec<u8> {
     buf
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/pop3/src/protocol/response/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/pop3/src/protocol/response/tests.rs"]
 mod tests;

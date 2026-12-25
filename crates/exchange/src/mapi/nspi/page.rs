@@ -455,7 +455,7 @@ pub fn select(mut keys: Vec<RowKey>, start: usize, count: usize, anchor: usize) 
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/exchange/src/mapi/nspi/page/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/exchange/src/mapi/nspi/page/tests.rs"]
 pub mod tests;

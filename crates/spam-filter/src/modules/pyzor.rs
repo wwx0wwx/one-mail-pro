@@ -137,7 +137,7 @@ impl SpamFilterInput<'_> {
             return Ok(None);
         };
 
-        #[cfg(stalwart_tests)]
+        #[cfg(onemailpro_tests)]
         {
             if request.contains("b5b476f0b5ba6e1c038361d3ded5818dd39c90a2") {
                 return Ok(PyzorResponse {
@@ -482,7 +482,7 @@ pub fn html_to_text(input: &str) -> String {
     result
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/spam-filter/src/modules/pyzor/test.rs"]
+#[path = "../../../../../onemailpro-tests/unit/spam-filter/src/modules/pyzor/test.rs"]
 mod test;

@@ -17,9 +17,9 @@ use tokio::{
     time::{Instant, Sleep, sleep},
 };
 
-#[cfg(not(stalwart_tests))]
+#[cfg(not(onemailpro_tests))]
 const WRITE_STALL_TIMEOUT: Duration = Duration::from_secs(60);
-#[cfg(stalwart_tests)]
+#[cfg(onemailpro_tests)]
 const WRITE_STALL_TIMEOUT: Duration = Duration::from_secs(5);
 
 pub(crate) struct InFlightStream<T> {
@@ -120,7 +120,7 @@ impl<T: AsyncWrite + Unpin> AsyncWrite for InFlightStream<T> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/http/src/stream/tests.rs"]
+#[path = "../../../../onemailpro-tests/unit/http/src/stream/tests.rs"]
 mod tests;

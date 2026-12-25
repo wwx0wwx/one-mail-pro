@@ -120,7 +120,7 @@ impl<T: Copy> RangeMap<T> {
         (key <= entry.hi).then(|| (entry.value, key - entry.base))
     }
 
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, onemailpro_tests))]
     pub(crate) fn is_disjoint(&self) -> bool {
         self.entries
             .windows(2)
@@ -128,7 +128,7 @@ impl<T: Copy> RangeMap<T> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/text-extract/src/pdf/font/ranges/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/text-extract/src/pdf/font/ranges/tests.rs"]
 mod tests;

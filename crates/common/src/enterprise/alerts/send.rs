@@ -3,7 +3,7 @@
  *
  * SPDX-License-Identifier: LicenseRef-SEL
  *
- * This file is subject to the Stalwart Enterprise License Agreement (SEL) and
+ * This file is subject to the OnemailPro Enterprise License Agreement (SEL) and
  * is NOT open source software.
  *
  */
@@ -529,7 +529,7 @@ impl GotifyChannel {
 
 impl PagerDutyChannel {
     pub async fn send(&self, source: &AlertSource<'_>, action: PagerDutyAction) -> SendResult {
-        let dedup_key = format!("stalwart-{}-{}", source.alert_id, source.node_id());
+        let dedup_key = format!("onemailpro-{}-{}", source.alert_id, source.node_id());
         let url = match self.region {
             PagerDutyRegion::Us => PAGERDUTY_US_URL,
             PagerDutyRegion::Eu => PAGERDUTY_EU_URL,
@@ -917,7 +917,7 @@ struct PagerDutyPayload<'x> {
     severity: &'static str,
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/common/src/enterprise/alerts/send/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/common/src/enterprise/alerts/send/tests.rs"]
 mod tests;

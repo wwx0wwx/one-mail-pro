@@ -255,7 +255,7 @@ pub(crate) fn push_key(out: &mut String, key: &str) -> Result<()> {
     Ok(())
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/s3/src/endpoint/tests.rs"]
+#[path = "../../../../onemailpro-tests/unit/s3/src/endpoint/tests.rs"]
 mod tests;

@@ -41,9 +41,9 @@ jobs:
       - name: Build
         run: |
           rustup target add ${{matrix.target}}
-          cargo build --release --target ${{matrix.target}} -p stalwart --no-default-features --features "sqlite postgres mysql rocks foundationdb s3 redis keep azure nats enterprise exchange"
+          cargo build --release --target ${{matrix.target}} -p onemailpro --no-default-features --features "sqlite postgres mysql rocks foundationdb s3 redis keep azure nats enterprise exchange"
           mkdir -p artifacts/${{matrix.target}}
-          mv ./target/${{matrix.target}}/release/stalwart ./artifacts/${{matrix.target}}/stalwart
+          mv ./target/${{matrix.target}}/release/onemailpro ./artifacts/${{matrix.target}}/onemailpro
 
       - name: Upload Artifacts
         uses: actions/upload-artifact@v7.0.2
@@ -85,8 +85,8 @@ jobs:
           cd archive
           for target in */; do
               target="${target%/}"
-              tar -C "$target" -czf "stalwart-${target}.tar.gz" stalwart
-              sha256sum "stalwart-${target}.tar.gz" > "stalwart-${target}.tar.gz.sha256"
+              tar -C "$target" -czf "onemailpro-${target}.tar.gz" onemailpro
+              sha256sum "onemailpro-${target}.tar.gz" > "onemailpro-${target}.tar.gz.sha256"
           done
 
       - name: Attest binary

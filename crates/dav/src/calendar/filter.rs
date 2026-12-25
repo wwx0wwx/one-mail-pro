@@ -373,7 +373,7 @@ impl CalendarIndexField for ICalendarProperty {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/dav/src/calendar/filter/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/dav/src/calendar/filter/tests.rs"]
 mod tests;

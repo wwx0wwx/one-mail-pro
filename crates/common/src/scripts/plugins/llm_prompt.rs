@@ -37,7 +37,7 @@ pub async fn exec(ctx: PluginContext<'_>) -> trc::Result<Variable<'static>> {
     if let (Variable::String(name), Variable::String(prompt)) =
         (&ctx.arguments[0], &ctx.arguments[1])
     {
-        #[cfg(stalwart_tests)]
+        #[cfg(onemailpro_tests)]
         if name.as_ref() == "echo-test" {
             return Ok(prompt.to_string().into());
         }

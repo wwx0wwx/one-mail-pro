@@ -343,12 +343,12 @@ pub(crate) fn stored_document(stored: &[(u32, Vec<u8>)], document_id: u32) -> Op
         .map(|(_, document)| document.as_slice())
 }
 
-#[cfg(stalwart_tests)]
+#[cfg(onemailpro_tests)]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/store/src/search/index/test_support.rs"]
+#[path = "../../../../../onemailpro-tests/unit/store/src/search/index/test_support.rs"]
 mod test_support;
 
-#[cfg(all(test, stalwart_tests, feature = "rocks"))]
+#[cfg(all(test, onemailpro_tests, feature = "rocks"))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/store/src/search/index/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/store/src/search/index/tests.rs"]
 mod tests;

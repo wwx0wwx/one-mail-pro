@@ -232,7 +232,7 @@ pub fn analyze_from(ctx: &mut SpamFilterContext<'_>) {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/spam-filter/src/analysis/from/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/spam-filter/src/analysis/from/tests.rs"]
 mod tests;

@@ -595,7 +595,7 @@ pub fn parsed_reply_class(ical: &ICalendar, sender: Option<&str>) -> &'static st
     method_class(Some(&ICalendarMethod::Reply), partstat).unwrap_or(props::CLASS_RESP_TENT)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/exchange-proto/src/convert/ical/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/exchange-proto/src/convert/ical/tests.rs"]
 mod tests;

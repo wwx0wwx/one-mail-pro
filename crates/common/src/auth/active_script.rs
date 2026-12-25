@@ -67,7 +67,7 @@ impl Clone for ActiveScriptSlot {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/common/src/auth/active_script/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/common/src/auth/active_script/tests.rs"]
 mod tests;

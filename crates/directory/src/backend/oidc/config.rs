@@ -57,7 +57,7 @@ enum MetadataFetch {
 struct WebDiscoveryDocument<'x> {
     #[serde(flatten)]
     document: &'x DiscoveryDocument,
-    stalwart_required_scopes: &'x [&'x str],
+    onemailpro_required_scopes: &'x [&'x str],
 }
 
 impl OpenIdDirectory {
@@ -123,7 +123,7 @@ impl OpenIdDirectory {
     pub async fn new(config: OidcConfig) -> Result<Self, OidcError> {
         let http = OutboundClient::new(
             http_client_builder(config.allow_invalid_certs)
-                .user_agent("Stalwart/1.0")
+                .user_agent("OnemailPro/1.0")
                 .timeout(HTTP_TIMEOUT),
             config.outbound.clone(),
             Redirects::None,
@@ -256,7 +256,7 @@ impl OpenIdDirectory {
         let required_scopes = required_scopes(config, &document);
         let web_document = serde_json::to_vec(&WebDiscoveryDocument {
             document: &document,
-            stalwart_required_scopes: &required_scopes,
+            onemailpro_required_scopes: &required_scopes,
         })
         .map_err(|err| OidcError::Provider(format!("Failed to serialize metadata: {err}")))?
         .into();
@@ -541,7 +541,7 @@ fn required_scopes<'x>(config: &'x OidcConfig, document: &DiscoveryDocument) -> 
     scopes
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/directory/src/backend/oidc/config/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/directory/src/backend/oidc/config/tests.rs"]
 mod tests;

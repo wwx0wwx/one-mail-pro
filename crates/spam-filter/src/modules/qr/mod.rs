@@ -79,7 +79,7 @@ fn truncate_payload(payload: &str) -> Option<Box<str>> {
     (!payload.is_empty()).then(|| payload.into())
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/spam-filter/src/modules/qr/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/spam-filter/src/modules/qr/tests.rs"]
 mod tests;

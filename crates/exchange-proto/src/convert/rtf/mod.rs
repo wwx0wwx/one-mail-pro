@@ -20,7 +20,7 @@ pub(crate) use lzfu::crc32_update;
 pub use lzfu::{RtfKind, rtf_decompress};
 pub use text::{Deencapsulated, rtf_deencapsulate, rtf_to_plain};
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/exchange-proto/src/convert/rtf/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/exchange-proto/src/convert/rtf/tests.rs"]
 mod tests;

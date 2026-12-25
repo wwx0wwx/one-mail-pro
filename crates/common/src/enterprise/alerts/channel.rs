@@ -3,7 +3,7 @@
  *
  * SPDX-License-Identifier: LicenseRef-SEL
  *
- * This file is subject to the Stalwart Enterprise License Agreement (SEL) and
+ * This file is subject to the OnemailPro Enterprise License Agreement (SEL) and
  * is NOT open source software.
  *
  */
@@ -668,19 +668,19 @@ macro_rules! redacted_debug {
 
 redacted_debug!(WebhookChannel, NtfyChannel, GotifyChannel, PagerDutyChannel);
 
-#[cfg(not(stalwart_tests))]
+#[cfg(not(onemailpro_tests))]
 pub const TWILIO_API_URL: &str = "https://api.twilio.com";
-#[cfg(stalwart_tests)]
+#[cfg(onemailpro_tests)]
 pub const TWILIO_API_URL: &str = "http://127.0.0.1:8822/twilio";
 
-#[cfg(not(stalwart_tests))]
+#[cfg(not(onemailpro_tests))]
 pub const PAGERDUTY_US_URL: &str = "https://events.pagerduty.com/v2/enqueue";
-#[cfg(stalwart_tests)]
+#[cfg(onemailpro_tests)]
 pub const PAGERDUTY_US_URL: &str = "http://127.0.0.1:8822/pagerduty/us";
 
-#[cfg(not(stalwart_tests))]
+#[cfg(not(onemailpro_tests))]
 pub const PAGERDUTY_EU_URL: &str = "https://events.eu.pagerduty.com/v2/enqueue";
-#[cfg(stalwart_tests)]
+#[cfg(onemailpro_tests)]
 pub const PAGERDUTY_EU_URL: &str = "http://127.0.0.1:8822/pagerduty/eu";
 
 pub const GRAPH_API_VERSION: &str = "v26.0";

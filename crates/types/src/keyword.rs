@@ -511,7 +511,7 @@ fn truncate(value: &str) -> CompactString {
     value[..end].into()
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/types/src/keyword/tests.rs"]
+#[path = "../../../../onemailpro-tests/unit/types/src/keyword/tests.rs"]
 mod tests;

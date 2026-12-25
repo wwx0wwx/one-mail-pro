@@ -664,7 +664,7 @@ fn rfind_ignore_case(haystack: &[u8], needle: &[u8]) -> Option<usize> {
         .rposition(|window| window.eq_ignore_ascii_case(needle))
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/exchange/src/eas/convert/compose/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/exchange/src/eas/convert/compose/tests.rs"]
 mod tests;

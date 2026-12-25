@@ -91,7 +91,7 @@ pub fn overlaps(busy: &[(i64, i64)], start: i64, end: i64) -> bool {
         .is_some_and(|&(busy_start, _)| busy_start < end)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/scheduling/src/slots/tests.rs"]
+#[path = "../../../../onemailpro-tests/unit/scheduling/src/slots/tests.rs"]
 mod tests;

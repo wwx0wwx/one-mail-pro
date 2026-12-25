@@ -253,7 +253,7 @@ impl fmt::Display for HeaderId {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/email/src/message/metadata/header_id/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/email/src/message/metadata/header_id/tests.rs"]
 mod tests;

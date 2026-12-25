@@ -624,7 +624,7 @@ fn store_status(err: trc::Error) -> trc::Result<MeetingResponseStatus> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/exchange/src/eas/meeting_response/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/exchange/src/eas/meeting_response/tests.rs"]
 mod tests;

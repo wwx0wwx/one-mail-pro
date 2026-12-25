@@ -196,7 +196,7 @@ fn is_unnamed(name: Option<&str>, address: &str) -> bool {
     name.is_none_or(|name| name.is_empty() || name.eq_ignore_ascii_case(address))
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/exchange/src/ews/item/recipients/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/exchange/src/ews/item/recipients/tests.rs"]
 mod tests;

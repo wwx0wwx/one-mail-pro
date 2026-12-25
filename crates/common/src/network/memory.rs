@@ -190,7 +190,7 @@ fn class_capacity(limit: u64, other_used: u64) -> u64 {
     limit.saturating_sub(other_used.max(floor)).max(floor)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/common/src/network/memory/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/common/src/network/memory/tests.rs"]
 mod tests;

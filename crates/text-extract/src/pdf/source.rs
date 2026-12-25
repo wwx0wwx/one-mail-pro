@@ -124,7 +124,7 @@ impl<'a> Source<'a> {
         self.budget.borrow().used_bytes
     }
 
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, onemailpro_tests))]
     pub(crate) fn truncated(&self) -> bool {
         self.budget.borrow().truncated
     }

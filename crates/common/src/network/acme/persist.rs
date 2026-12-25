@@ -193,7 +193,7 @@ pub fn persist_validation_names(
     names
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/common/src/network/acme/persist/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/common/src/network/acme/persist/tests.rs"]
 mod tests;

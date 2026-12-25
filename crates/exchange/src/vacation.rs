@@ -289,7 +289,7 @@ fn reported_reply<'v>(
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/exchange/src/vacation/tests.rs"]
+#[path = "../../../../onemailpro-tests/unit/exchange/src/vacation/tests.rs"]
 mod tests;

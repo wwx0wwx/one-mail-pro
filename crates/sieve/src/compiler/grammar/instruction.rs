@@ -36,7 +36,7 @@ use hashbrown::HashTable;
 
 #[derive(Debug, Clone, Eq, PartialEq)]
 #[cfg_attr(
-    any(all(test, stalwart_tests), feature = "serde"),
+    any(all(test, onemailpro_tests), feature = "serde"),
     derive(serde::Serialize, serde::Deserialize)
 )]
 #[repr(u8)]
@@ -99,7 +99,7 @@ pub(crate) enum Instruction {
     Let(Box<Let>) = 31,
 
     // Test only
-    #[cfg(all(test, stalwart_tests))]
+    #[cfg(all(test, onemailpro_tests))]
     TestCmd(Box<[Value]>) = 0x7f,
 }
 
@@ -841,7 +841,7 @@ impl Compiler {
                     state.block = prev_block;
                 }
 
-                #[cfg(all(test, stalwart_tests))]
+                #[cfg(all(test, onemailpro_tests))]
                 Token::Unknown(instruction) if instruction.contains("test") => {
                     let has_arguments = instruction != "test";
                     let mut arguments = vec![state.text(&instruction)];
@@ -1263,7 +1263,7 @@ impl MapLocalVars for Test {
                 v.handle.map_local_vars(last_id);
                 v.reason.map_local_vars(last_id);
             }
-            #[cfg(all(test, stalwart_tests))]
+            #[cfg(all(test, onemailpro_tests))]
             Test::TestCmd(cmd) => {
                 cmd.arguments.map_local_vars(last_id);
             }

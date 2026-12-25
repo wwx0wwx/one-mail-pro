@@ -328,7 +328,7 @@ fn within(periods: &[WorkHours], utc: i64, duration: i64) -> bool {
     false
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/exchange/src/ews/availability/suggest/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/exchange/src/ews/availability/suggest/tests.rs"]
 mod tests;

@@ -595,7 +595,7 @@ impl FolderPermissions {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/exchange/src/ews/folder/permissions/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/exchange/src/ews/folder/permissions/tests.rs"]
 mod tests;

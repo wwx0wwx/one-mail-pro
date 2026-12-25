@@ -836,9 +836,9 @@ pub(crate) fn notifies_each_vote(poll: &Poll, response: &PollResponse) -> bool {
         })
 }
 
-#[cfg(not(stalwart_tests))]
+#[cfg(not(onemailpro_tests))]
 const VOTE_NOTICE_DELAY: i64 = 300;
-#[cfg(stalwart_tests)]
+#[cfg(onemailpro_tests)]
 const VOTE_NOTICE_DELAY: i64 = 2;
 
 fn vote_notice_due(updated_at: UTCDateTime) -> i64 {

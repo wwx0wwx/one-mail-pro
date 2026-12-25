@@ -24,14 +24,14 @@ const MAX_RESPONSE_LEN: usize = 1024 * 1024;
 const MAX_REDIRECTS: usize = 10;
 
 #[cfg_attr(
-    not(any(feature = "dev_mode", stalwart_tests)),
+    not(any(feature = "dev_mode", onemailpro_tests)),
     allow(unused_variables)
 )]
 pub(crate) fn acme_client(provider: &AcmeProvider, access: OutboundAccess) -> OutboundClient {
-    #[cfg(any(feature = "dev_mode", stalwart_tests))]
+    #[cfg(any(feature = "dev_mode", onemailpro_tests))]
     let allow_invalid_certs = provider.directory.starts_with("https://localhost")
         || provider.directory.starts_with("https://127.0.0.1");
-    #[cfg(not(any(feature = "dev_mode", stalwart_tests)))]
+    #[cfg(not(any(feature = "dev_mode", onemailpro_tests)))]
     let allow_invalid_certs = false;
 
     OutboundClient::new(
@@ -169,7 +169,7 @@ fn retry_after(value: &str, now: Timestamp) -> Option<Duration> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/common/src/network/acme/http/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/common/src/network/acme/http/tests.rs"]
 mod tests;

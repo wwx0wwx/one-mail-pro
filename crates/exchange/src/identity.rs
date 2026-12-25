@@ -16,12 +16,12 @@ use exchange_proto::{
 use groupware::calendar::working_hours::{WorkingHoursHandler, resolve_tz};
 use store::blake3;
 
-pub const ORG_DN: &str = "Stalwart";
+pub const ORG_DN: &str = "OnemailPro";
 
-const MAILBOX_CONTEXT: &str = "Stalwart Exchange 2026-10-30 mailbox GUID";
-const REPLICA_CONTEXT: &str = "Stalwart Exchange 2026-10-30 replica GUID";
-const DEPLOYMENT_CONTEXT: &str = "Stalwart Exchange 2026-10-30 deployment GUID";
-const DIRECTORY_CONTEXT: &str = "Stalwart Exchange 2026-10-30 directory entry GUID";
+const MAILBOX_CONTEXT: &str = "OnemailPro Exchange 2026-10-30 mailbox GUID";
+const REPLICA_CONTEXT: &str = "OnemailPro Exchange 2026-10-30 replica GUID";
+const DEPLOYMENT_CONTEXT: &str = "OnemailPro Exchange 2026-10-30 deployment GUID";
+const DIRECTORY_CONTEXT: &str = "OnemailPro Exchange 2026-10-30 directory entry GUID";
 
 fn derive_guid(context: &str, material: &[u8]) -> Guid {
     let key = blake3::derive_key(context, material);
@@ -154,7 +154,7 @@ pub(crate) async fn account_zone(server: &Server, account_id: u32) -> trc::Resul
     server.account_time_zone(account_id).await.map(resolve_tz)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/exchange/src/identity/tests.rs"]
+#[path = "../../../../onemailpro-tests/unit/exchange/src/identity/tests.rs"]
 mod tests;

@@ -5,9 +5,9 @@
  */
 
 mod shared_key;
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/store/src/backend/azure/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/store/src/backend/azure/tests.rs"]
 mod tests;
 
 use crate::BlobStore;
@@ -45,7 +45,7 @@ const MAX_PREALLOCATION: usize = 64 * 1024 * 1024;
 
 pub struct AzureStore {
     client: BlobContainerClient,
-    #[cfg(stalwart_tests)]
+    #[cfg(onemailpro_tests)]
     container: BlobContainerClient,
     prefix: Option<Box<str>>,
 }
@@ -152,7 +152,7 @@ impl AzureStore {
         };
 
         Ok(BlobStore::Azure(Arc::new(AzureStore {
-            #[cfg(stalwart_tests)]
+            #[cfg(onemailpro_tests)]
             container: BlobContainerClient::new(
                 container_url,
                 credential.clone(),
@@ -363,7 +363,7 @@ fn into_error(err: impl Display) -> trc::Error {
     trc::StoreEvent::AzureError.reason(err)
 }
 
-#[cfg(stalwart_tests)]
+#[cfg(onemailpro_tests)]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/store/src/backend/azure/test_support.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/store/src/backend/azure/test_support.rs"]
 mod test_support;

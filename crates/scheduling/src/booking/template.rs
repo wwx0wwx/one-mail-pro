@@ -384,7 +384,7 @@ fn copy_section(section: BookingSection, from: &BookingPage, to: &mut BookingPag
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/scheduling/src/booking/template/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/scheduling/src/booking/template/tests.rs"]
 mod tests;

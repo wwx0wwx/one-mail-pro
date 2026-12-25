@@ -307,7 +307,7 @@ pub fn weekday_of(day: i32) -> u8 {
     u8::try_from((i64::from(day) + 3).rem_euclid(7)).unwrap_or_default()
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/scheduling/src/schedule/tests.rs"]
+#[path = "../../../../onemailpro-tests/unit/scheduling/src/schedule/tests.rs"]
 mod tests;

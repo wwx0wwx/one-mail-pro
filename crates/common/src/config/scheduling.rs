@@ -17,7 +17,7 @@ use store::registry::bootstrap::Bootstrap;
 use types::id::Id;
 use utils::template::Template;
 
-const LINK_KEY_CONTEXT: &str = "stalwart-scheduling-links-v1";
+const LINK_KEY_CONTEXT: &str = "onemailpro-scheduling-links-v1";
 
 #[derive(Clone)]
 pub struct SchedulingConfig {

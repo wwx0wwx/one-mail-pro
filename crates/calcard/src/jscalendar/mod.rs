@@ -7,9 +7,9 @@
 pub mod export;
 pub mod ext;
 pub mod import;
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/calcard/src/jscalendar/key_tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/calcard/src/jscalendar/key_tests.rs"]
 mod key_tests;
 #[doc(hidden)]
 pub mod overrides;
@@ -497,7 +497,7 @@ impl Uuid5 for [u8] {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 impl<I: JSCalendarId, B: JSCalendarId> std::fmt::Display for JSCalendar<'_, I, B> {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         let s = serde_json::to_string_pretty(&self.0).map_err(|_| std::fmt::Error)?;
@@ -511,7 +511,7 @@ impl<I: JSCalendarId> Display for JSCalendarProperty<I> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/calcard/src/jscalendar/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/calcard/src/jscalendar/tests.rs"]
 mod tests;

@@ -115,7 +115,7 @@ fn emit(
     builder.merge(num, entry, section);
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/text-extract/src/pdf/xref/table/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/text-extract/src/pdf/xref/table/tests.rs"]
 mod tests;

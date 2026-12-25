@@ -73,7 +73,7 @@ impl WordStemTokenizer {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/nlp/src/tokenizers/stream/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/nlp/src/tokenizers/stream/tests.rs"]
 pub mod tests;

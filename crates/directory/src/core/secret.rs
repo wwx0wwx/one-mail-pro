@@ -471,7 +471,7 @@ fn b64_decoded_len_ge(body: &str, min: usize) -> bool {
         .is_ok_and(|len| len >= min)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/directory/src/core/secret/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/directory/src/core/secret/tests.rs"]
 mod tests;

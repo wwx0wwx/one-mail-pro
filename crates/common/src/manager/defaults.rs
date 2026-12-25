@@ -54,16 +54,16 @@ async fn insert_safe_defaults(bp: &mut Bootstrap) -> trc::Result<()> {
     let is_recovery_mode = bp.registry.is_recovery_mode();
     let is_bootstrap_mode = bp.registry.is_bootstrap_mode();
 
-    #[cfg(not(stalwart_tests))]
+    #[cfg(not(onemailpro_tests))]
     if bp.registry.count_object(ObjectType::Application).await? == 0 {
         bp.registry
             .write(RegistryWrite::insert(
                 &Application {
-                    description: "Stalwart Web Interface".to_string(),
+                    description: "OnemailPro Web Interface".to_string(),
                     enable: true,
                     #[cfg(not(feature = "dev_mode"))]
                     resource_url:
-                        "https://github.com/stalwartlabs/webui/releases/download/v2/webui.zip"
+                        "https://github.com/wwx0wwx/one-mail-pro/releases/latest/download/webui.zip"
                             .into(),
                     #[cfg(feature = "dev_mode")]
                     resource_url: "file://../webui/.ignore/webui.zip".into(),
@@ -76,7 +76,7 @@ async fn insert_safe_defaults(bp: &mut Bootstrap) -> trc::Result<()> {
     }
 
     if is_bootstrap_mode {
-        #[cfg(not(any(feature = "dev_mode", stalwart_tests)))]
+        #[cfg(not(any(feature = "dev_mode", onemailpro_tests)))]
         if bp.registry.count_object(ObjectType::SystemSettings).await? == 0 {
             bp.registry
                 .write(RegistryWrite::insert(
@@ -504,7 +504,7 @@ async fn insert_safe_defaults(bp: &mut Bootstrap) -> trc::Result<()> {
         }
     }
 
-    #[cfg(not(any(feature = "dev_mode", stalwart_tests)))]
+    #[cfg(not(any(feature = "dev_mode", onemailpro_tests)))]
     if bp.registry.count_object(ObjectType::Asn).await? == 0 {
         bp.registry
             .write(RegistryWrite::insert(
@@ -525,7 +525,7 @@ async fn insert_safe_defaults(bp: &mut Bootstrap) -> trc::Result<()> {
     // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
-    #[cfg(not(stalwart_tests))]
+    #[cfg(not(onemailpro_tests))]
     if bp.registry.count_object(ObjectType::TracingStore).await? == 0 {
         bp.registry
             .write(RegistryWrite::insert(&TracingStore::Default.into()))
@@ -533,7 +533,7 @@ async fn insert_safe_defaults(bp: &mut Bootstrap) -> trc::Result<()> {
     }
 
     #[cfg(feature = "enterprise")]
-    #[cfg(not(stalwart_tests))]
+    #[cfg(not(onemailpro_tests))]
     if bp.registry.count_object(ObjectType::MetricsStore).await? == 0 {
         bp.registry
             .write(RegistryWrite::insert(&MetricsStore::Default.into()))
@@ -547,9 +547,9 @@ async fn insert_safe_defaults(bp: &mut Bootstrap) -> trc::Result<()> {
                 &Tracer::Log(TracerLog {
                     enable: true,
                     ansi: false,
-                    prefix: "stalwart.log".into(),
+                    prefix: "onemailpro.log".into(),
                     rotate: LogRotateFrequency::Daily,
-                    path: "/var/log/stalwart".into(),
+                    path: "/var/log/onemailpro".into(),
                     ..Default::default()
                 })
                 .into(),
@@ -557,7 +557,7 @@ async fn insert_safe_defaults(bp: &mut Bootstrap) -> trc::Result<()> {
             .await?;
     }
 
-    #[cfg(not(stalwart_tests))]
+    #[cfg(not(onemailpro_tests))]
     {
         use store::write::BatchBuilder;
         use types::id::Id;

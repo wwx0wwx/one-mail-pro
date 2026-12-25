@@ -198,7 +198,7 @@ impl Failure {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/smtp/src/queue/submission/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/smtp/src/queue/submission/tests.rs"]
 mod tests;

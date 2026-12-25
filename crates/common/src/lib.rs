@@ -112,9 +112,9 @@ pub use psl;
 pub static VERSION_PRIVATE: &str = env!("CARGO_PKG_VERSION");
 pub static VERSION_PUBLIC: &str = "1.0.0";
 
-pub static USER_AGENT: &str = "Stalwart/1.0.0";
-pub static DAEMON_NAME: &str = concat!("Stalwart v", env!("CARGO_PKG_VERSION"),);
-pub static PROD_ID: &str = "-//Stalwart Labs//Stalwart Server//EN";
+pub static USER_AGENT: &str = "OnemailPro/1.0.0";
+pub static DAEMON_NAME: &str = concat!("OnemailPro v", env!("CARGO_PKG_VERSION"),);
+pub static PROD_ID: &str = "-//OnemailPro Labs//OnemailPro Server//EN";
 
 /*
 

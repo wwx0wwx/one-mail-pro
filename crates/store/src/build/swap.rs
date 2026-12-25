@@ -21,7 +21,7 @@ const NO_MIRRORED: &str = "The mirrored blob store cannot back the cache swap ti
                            sides can briefly hold different snapshots under the same key. \
                            Configure a dedicated cache swap backend instead";
 // SPDX-SnippetEnd
-const NO_CHUNKED_KEYS: &str = "The default cache swap store requires a Stalwart Keep or Redis \
+const NO_CHUNKED_KEYS: &str = "The default cache swap store requires a OnemailPro Keep or Redis \
                                in-memory backend, or a sharded store with Redis as every shard";
 
 #[allow(unreachable_patterns)]

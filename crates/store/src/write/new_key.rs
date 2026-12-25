@@ -52,7 +52,7 @@ pub(crate) fn insert_follows(class: &ValueClass, rest: &[Operation]) -> bool {
         .unwrap_or(false)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/store/src/write/new_key/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/store/src/write/new_key/tests.rs"]
 mod tests;

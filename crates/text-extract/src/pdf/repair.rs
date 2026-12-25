@@ -227,7 +227,7 @@ fn body_end(source: &Source<'_>, bounded: &[u8], body: usize) -> (Kind, usize, u
     )
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/text-extract/src/pdf/repair/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/text-extract/src/pdf/repair/tests.rs"]
 mod tests;

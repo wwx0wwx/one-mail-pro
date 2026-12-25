@@ -205,7 +205,7 @@ impl Network {
             }),
             info: Info {
                 provider: Provider {
-                    name: "Stalwart".into(),
+                    name: "OnemailPro".into(),
                     ..Default::default()
                 },
                 ..Default::default()
@@ -459,7 +459,7 @@ impl Network {
 }
 
 impl Http {
-    #[cfg_attr(any(feature = "dev_mode", stalwart_tests), allow(unused_variables))]
+    #[cfg_attr(any(feature = "dev_mode", onemailpro_tests), allow(unused_variables))]
     pub async fn parse(bp: &mut Bootstrap, server_name: &str) -> Self {
         let http = bp.setting_infallible::<structs::Http>().await;
 
@@ -516,7 +516,7 @@ impl Http {
             ));
         }
 
-        #[cfg(any(feature = "dev_mode", stalwart_tests))]
+        #[cfg(any(feature = "dev_mode", onemailpro_tests))]
         let server_name = "127.0.0.1";
 
         Http {

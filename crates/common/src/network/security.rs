@@ -159,7 +159,7 @@ impl Security {
             );
         }
 
-        #[cfg(not(stalwart_tests))]
+        #[cfg(not(onemailpro_tests))]
         {
             // Add loopback addresses
             allowed_ip_addresses.insert(IpWithTtl::new(
@@ -663,7 +663,7 @@ impl<T: PartialEq + Eq + Hash> IpWithTtl<T> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/common/src/network/security/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/common/src/network/security/tests.rs"]
 mod tests;

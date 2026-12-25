@@ -574,7 +574,7 @@ fn write_specific(
     Ok(())
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/exchange/src/mapi/emsmdb/props/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/exchange/src/mapi/emsmdb/props/tests.rs"]
 mod tests;

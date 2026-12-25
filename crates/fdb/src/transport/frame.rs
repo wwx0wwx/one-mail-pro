@@ -170,7 +170,7 @@ pub(crate) fn pending_frame_len(buf: &[u8], framing: Framing) -> Option<usize> {
         .map(|header| framing.header_len() + header.payload_len)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/fdb/src/transport/frame/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/fdb/src/transport/frame/tests.rs"]
 mod tests;

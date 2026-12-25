@@ -688,7 +688,7 @@ fn icu_datetime(datetime: DateTime) -> Option<IcuDateTime<Gregorian>> {
     })
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/groupware/src/scheduling/format/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/groupware/src/scheduling/format/tests.rs"]
 mod tests;

@@ -489,7 +489,7 @@ impl PollResponseClaim {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/common/src/auth/link_token/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/common/src/auth/link_token/tests.rs"]
 mod tests;

@@ -570,7 +570,7 @@ fn truncate(value: &mut String, max_len: usize) {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/scim/src/groups/set/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/scim/src/groups/set/tests.rs"]
 mod tests;

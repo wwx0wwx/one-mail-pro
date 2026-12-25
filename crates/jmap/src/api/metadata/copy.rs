@@ -59,7 +59,7 @@ fn copied(
     .map(ContainerChange::copied)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/jmap/src/api/metadata/copy/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/jmap/src/api/metadata/copy/tests.rs"]
 mod tests;

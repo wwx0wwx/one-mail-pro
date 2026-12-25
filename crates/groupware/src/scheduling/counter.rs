@@ -307,7 +307,7 @@ fn date_entry(name: ICalendarProperty, date: Date) -> ICalendarEntry {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/groupware/src/scheduling/counter/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/groupware/src/scheduling/counter/tests.rs"]
 mod tests;

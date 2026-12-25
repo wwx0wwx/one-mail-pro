@@ -59,7 +59,7 @@ impl ByteRange {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/http-proto/src/range/tests.rs"]
+#[path = "../../../../onemailpro-tests/unit/http-proto/src/range/tests.rs"]
 mod tests;

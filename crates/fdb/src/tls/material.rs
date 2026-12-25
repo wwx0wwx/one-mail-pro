@@ -122,7 +122,7 @@ fn decrypt_private_key(
     Ok(PrivateKeyDer::Pkcs8(PrivatePkcs8KeyDer::from(der)))
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/fdb/src/tls/material/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/fdb/src/tls/material/tests.rs"]
 mod tests;

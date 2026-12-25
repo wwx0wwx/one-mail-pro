@@ -1120,7 +1120,7 @@ impl From<Vec<u8>> for RegistryFilterValue {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/store/src/registry/query/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/store/src/registry/query/tests.rs"]
 mod tests;

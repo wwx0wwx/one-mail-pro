@@ -169,7 +169,7 @@ impl<'x> Iterator for RSplitUnquoted<'x> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/common/src/network/forwarded/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/common/src/network/forwarded/tests.rs"]
 mod tests;

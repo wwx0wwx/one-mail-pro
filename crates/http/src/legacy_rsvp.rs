@@ -88,7 +88,7 @@ fn open_legacy_rsvp_token(cipher: &SymmetricEncrypt, token: &str, now: u64) -> O
     })
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/http/src/legacy_rsvp/tests.rs"]
+#[path = "../../../../onemailpro-tests/unit/http/src/legacy_rsvp/tests.rs"]
 mod tests;

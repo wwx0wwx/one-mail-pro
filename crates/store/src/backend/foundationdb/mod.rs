@@ -12,9 +12,9 @@ pub mod blob;
 mod known;
 pub mod main;
 mod preread;
-#[cfg(stalwart_tests)]
+#[cfg(onemailpro_tests)]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/store/src/backend/foundationdb/probe.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/store/src/backend/foundationdb/probe.rs"]
 pub mod probe;
 pub mod read;
 mod window;
@@ -37,7 +37,7 @@ fn into_error(error: fdb::Error) -> trc::Error {
         .ctx(trc::Key::Code, error.code())
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/store/src/backend/foundationdb/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/store/src/backend/foundationdb/tests.rs"]
 mod tests;

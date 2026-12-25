@@ -114,7 +114,7 @@ impl MysqlStore {
                 }
             }
 
-            #[cfg(stalwart_tests)]
+            #[cfg(onemailpro_tests)]
             crate::write::record_retry(retry_count);
             tokio::time::sleep(commit_backoff(retry_count)).await;
             retry_count += 1;
@@ -624,7 +624,7 @@ impl<'x> AutocommitWrite<'x> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/store/src/backend/mysql/write/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/store/src/backend/mysql/write/tests.rs"]
 mod tests;

@@ -441,7 +441,7 @@ async fn http_get_header(
     url: &str,
     header: hyper::header::HeaderName,
 ) -> trc::Result<Option<String>> {
-    #[cfg(stalwart_tests)]
+    #[cfg(onemailpro_tests)]
     {
         return if url.contains("redirect.") {
             Ok(url.split_once("/?").unwrap().1.to_string().into())
@@ -659,7 +659,7 @@ impl<'x> UrlParts<'x> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/spam-filter/src/analysis/url/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/spam-filter/src/analysis/url/tests.rs"]
 mod tests;

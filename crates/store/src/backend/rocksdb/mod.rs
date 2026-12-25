@@ -13,9 +13,9 @@ pub mod blob;
 mod blob_gc;
 mod cache;
 pub mod main;
-#[cfg(stalwart_tests)]
+#[cfg(onemailpro_tests)]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/store/src/backend/rocksdb/probe.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/store/src/backend/rocksdb/probe.rs"]
 pub mod probe;
 pub mod read;
 mod slots;
@@ -64,7 +64,7 @@ pub struct RocksDbStore {
     blob_gc: blob_gc::BlobGcState,
     counter_slots: slots::CounterSlots,
     backup_lock: crate::backup::BackupLock,
-    #[cfg(stalwart_tests)]
+    #[cfg(onemailpro_tests)]
     probe: probe::RocksDbProbe,
 }
 

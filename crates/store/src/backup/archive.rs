@@ -31,7 +31,7 @@ const DATA_DIR: &str = "data";
 const BACKUP_PREFIX: &str = "backup-";
 const TEMP_SUFFIX: &str = ".tmp";
 const MAX_NAME_SUFFIX: u32 = 100;
-const CHUNK_HASH_INFO: &[u8] = b"stalwart-backup-chunk-hash";
+const CHUNK_HASH_INFO: &[u8] = b"onemailpro-backup-chunk-hash";
 #[cfg(feature = "s3")]
 const MAX_IN_FLIGHT: usize = 4;
 

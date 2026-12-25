@@ -13,9 +13,9 @@ mod predictor;
 mod run_length;
 mod stage;
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/text-extract/src/pdf/filter/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/text-extract/src/pdf/filter/tests.rs"]
 mod tests;
 
 use flate2::Decompress;

@@ -89,8 +89,8 @@ impl<T: SessionStream> Session<T> {
                 .with_tag(arguments.tag)
                 .serialize(
                     concat!(
-                        "* ID (\"name\" \"Stalwart\" \"version\" \"1.0.0\" \"vendor\" \"Stalwart Labs\" ",
-                        "\"support-url\" \"https://stalw.art\")\r\n"
+                        "* ID (\"name\" \"OnemailPro\" \"version\" \"1.0.0\" \"vendor\" \"OnemailPro Labs\" ",
+                        "\"support-url\" \"https://github.com/wwx0wwx/one-mail-pro\")\r\n"
                     )
                     .as_bytes()
                     .to_vec(),

@@ -454,7 +454,7 @@ async fn resolve(host: &CoordinatorHost) -> Option<PeerAddress> {
     Some(PeerAddress::new(addr, host.encryption == Encryption::Tls))
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/fdb/src/client/coordinator/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/fdb/src/client/coordinator/tests.rs"]
 mod tests;

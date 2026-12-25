@@ -305,7 +305,7 @@ pub(crate) fn levenshtein_below(left: &str, right: &str, limit: usize) -> bool {
     levenshtein_distance(left, right) < limit
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/spam-filter/src/analysis/recipient/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/spam-filter/src/analysis/recipient/tests.rs"]
 mod tests;

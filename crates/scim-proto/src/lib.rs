@@ -92,7 +92,7 @@ impl std::fmt::Display for ResourceType {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/scim-proto/src/tests.rs"]
+#[path = "../../../../onemailpro-tests/unit/scim-proto/src/tests.rs"]
 mod tests;

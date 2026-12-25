@@ -105,7 +105,7 @@ pub(crate) fn encrypt_with(
     Ok(Encrypted { message, warning })
 }
 
-#[cfg(stalwart_tests)]
+#[cfg(onemailpro_tests)]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/crypto/src/test_support.rs"]
+#[path = "../../../../onemailpro-tests/unit/crypto/src/test_support.rs"]
 pub mod test_support;

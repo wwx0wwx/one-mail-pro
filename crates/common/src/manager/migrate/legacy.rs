@@ -164,7 +164,7 @@ pub(super) fn has_relay_auth(bytes: &[u8]) -> bool {
     !matches!(LegacyRelayAuth::read(bytes), Some(LegacyRelayAuth::Absent))
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/common/src/manager/migrate/legacy/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/common/src/manager/migrate/legacy/tests.rs"]
 mod tests;

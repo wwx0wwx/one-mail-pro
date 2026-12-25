@@ -210,7 +210,7 @@ pub(crate) fn sanitize_address(addr: &str) -> Option<String> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/sieve/src/runtime/actions/action_redirect/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/sieve/src/runtime/actions/action_redirect/tests.rs"]
 mod tests;

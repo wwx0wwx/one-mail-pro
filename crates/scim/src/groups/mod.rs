@@ -134,7 +134,7 @@ pub fn version(revision: u64, member_ids: &[Id]) -> u64 {
     xxhash_rust::xxh3::xxh3_64(&buffer)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/scim/src/groups/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/scim/src/groups/tests.rs"]
 mod tests;

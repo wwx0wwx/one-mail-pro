@@ -834,7 +834,7 @@ fn separate(output: &mut Vec<u8>, has_items: &mut bool) {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/imap/src/op/fetch/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/imap/src/op/fetch/tests.rs"]
 mod tests;

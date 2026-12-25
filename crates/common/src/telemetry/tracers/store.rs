@@ -3,7 +3,7 @@
  *
  * SPDX-License-Identifier: LicenseRef-SEL
  *
- * This file is subject to the Stalwart Enterprise License Agreement (SEL) and
+ * This file is subject to the OnemailPro Enterprise License Agreement (SEL) and
  * is NOT open source software.
  *
  */
@@ -284,7 +284,7 @@ pub fn build_span_document(span_id: u64, trace: Trace) -> IndexDocument {
     document
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/common/src/telemetry/tracers/store/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/common/src/telemetry/tracers/store/tests.rs"]
 mod tests;

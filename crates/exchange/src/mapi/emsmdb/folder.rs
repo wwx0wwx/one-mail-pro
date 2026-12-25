@@ -614,7 +614,7 @@ fn folder_type(entry: &FolderEntry) -> i32 {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/exchange/src/mapi/emsmdb/folder/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/exchange/src/mapi/emsmdb/folder/tests.rs"]
 mod tests;

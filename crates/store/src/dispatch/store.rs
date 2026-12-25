@@ -16,7 +16,7 @@ use std::time::Instant;
 use trc::{AddContext, StoreEvent};
 
 impl Store {
-    #[cfg(not(stalwart_tests))]
+    #[cfg(not(onemailpro_tests))]
     pub async fn get_value<U>(&self, key: impl Key) -> trc::Result<Option<U>>
     where
         U: Deserialize + 'static,
@@ -44,7 +44,7 @@ impl Store {
         .caused_by(trc::location!())
     }
 
-    #[cfg(stalwart_tests)]
+    #[cfg(onemailpro_tests)]
     pub async fn get_value<U>(&self, key: impl Key) -> trc::Result<Option<U>>
     where
         U: Deserialize + 'static,
@@ -86,14 +86,14 @@ impl Store {
         match self {
             #[cfg(feature = "foundation")]
             Self::FoundationDb(store) => {
-                #[cfg(stalwart_tests)]
+                #[cfg(onemailpro_tests)]
                 let key = {
                     let key = crate::dispatch::StoreOps::count_get_value(key);
                     crate::dispatch::ops::wait(crate::dispatch::Latency::GetValue).await;
                     key
                 };
                 let result = store.get_value_fresh(key).await.caused_by(trc::location!());
-                #[cfg(stalwart_tests)]
+                #[cfg(onemailpro_tests)]
                 crate::dispatch::StoreOps::count_get_value_hit(&result);
                 result
             }
@@ -108,7 +108,7 @@ impl Store {
     }
 
     pub async fn key_exists(&self, key: impl Key) -> trc::Result<bool> {
-        #[cfg(stalwart_tests)]
+        #[cfg(onemailpro_tests)]
         {
             crate::dispatch::StoreOps::count_key_exists(&key);
             crate::dispatch::ops::wait(crate::dispatch::Latency::GetValue).await;
@@ -145,15 +145,15 @@ impl Store {
         if params.fetch == crate::Fetch::Limit(0) {
             return Ok(());
         }
-        #[cfg(stalwart_tests)]
+        #[cfg(onemailpro_tests)]
         let params = crate::dispatch::StoreOps::count_iterate(params);
-        #[cfg(stalwart_tests)]
+        #[cfg(onemailpro_tests)]
         let rows = crate::dispatch::ops::RowCounter::new(params.begin.subspace());
-        #[cfg(stalwart_tests)]
+        #[cfg(onemailpro_tests)]
         let cb = rows.wrap(cb);
-        #[cfg(stalwart_tests)]
+        #[cfg(onemailpro_tests)]
         crate::dispatch::ops::wait(crate::dispatch::Latency::Iterate).await;
-        #[cfg(stalwart_tests)]
+        #[cfg(onemailpro_tests)]
         let skips = crate::dispatch::rocksdb_skips::SkipProbe::begin(self, params.begin.subspace());
 
         let start_time = Instant::now();
@@ -179,11 +179,11 @@ impl Store {
         }
         .caused_by(trc::location!());
 
-        #[cfg(stalwart_tests)]
+        #[cfg(onemailpro_tests)]
         if let Some(skips) = skips {
             skips.finish();
         }
-        #[cfg(stalwart_tests)]
+        #[cfg(onemailpro_tests)]
         rows.finish().await;
 
         trc::event!(
@@ -219,13 +219,13 @@ impl Store {
         let start_time = Instant::now();
         let total = ranges.len();
 
-        #[cfg(stalwart_tests)]
+        #[cfg(onemailpro_tests)]
         crate::dispatch::StoreOps::count_iterate_many(&ranges);
-        #[cfg(stalwart_tests)]
+        #[cfg(onemailpro_tests)]
         let rows = crate::dispatch::ops::RowCounter::new(ranges[0].begin.subspace());
-        #[cfg(stalwart_tests)]
+        #[cfg(onemailpro_tests)]
         let cb = rows.wrap(cb);
-        #[cfg(stalwart_tests)]
+        #[cfg(onemailpro_tests)]
         crate::dispatch::ops::wait(crate::dispatch::Latency::Iterate).await;
 
         let result = match self {
@@ -250,7 +250,7 @@ impl Store {
         }
         .caused_by(trc::location!());
 
-        #[cfg(stalwart_tests)]
+        #[cfg(onemailpro_tests)]
         rows.finish().await;
 
         trc::event!(
@@ -266,7 +266,7 @@ impl Store {
         &self,
         key: impl Into<ValueKey<ValueClass>> + Sync + Send,
     ) -> trc::Result<i64> {
-        #[cfg(stalwart_tests)]
+        #[cfg(onemailpro_tests)]
         let key = {
             let key = key.into();
             crate::dispatch::StoreOps::count_get_counter(&key);
@@ -325,7 +325,7 @@ impl Store {
     }
 
     pub async fn write_batch(&self, builder: &mut BatchBuilder) -> trc::Result<AssignedIds> {
-        #[cfg(stalwart_tests)]
+        #[cfg(onemailpro_tests)]
         crate::dispatch::StoreOps::count_write_batch();
 
         let mut assigned_ids = AssignedIds::default();
@@ -344,7 +344,7 @@ impl Store {
         batch: Batch<'_>,
         assigned_ids: &mut AssignedIds,
     ) -> trc::Result<()> {
-        #[cfg(stalwart_tests)]
+        #[cfg(onemailpro_tests)]
         {
             crate::dispatch::StoreOps::count_commit(&batch);
             crate::dispatch::ops::wait(crate::dispatch::Latency::Write).await;
@@ -377,7 +377,7 @@ impl Store {
             Self::None => Err(trc::StoreEvent::NotConfigured.into()),
         };
 
-        #[cfg(stalwart_tests)]
+        #[cfg(onemailpro_tests)]
         crate::dispatch::StoreOps::count_commit_result(&result);
 
         trc::event!(
@@ -414,7 +414,7 @@ impl Store {
     }
 
     pub async fn delete_range(&self, from: impl Key, to: impl Key) -> trc::Result<()> {
-        #[cfg(stalwart_tests)]
+        #[cfg(onemailpro_tests)]
         crate::dispatch::StoreOps::count_delete_range();
 
         match self {

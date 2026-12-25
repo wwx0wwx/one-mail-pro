@@ -120,7 +120,7 @@ pub enum SetErrorType {
     NoSupportedScheduleMethods,
     #[serde(rename = "mdnAlreadySent")]
     MdnAlreadySent,
-    // Stalwart registry errors
+    // OnemailPro registry errors
     #[serde(rename = "objectIsLinked")]
     ObjectIsLinked,
     #[serde(rename = "invalidForeignKey")]
@@ -129,7 +129,7 @@ pub enum SetErrorType {
     PrimaryKeyViolation,
     #[serde(rename = "validationFailed")]
     ValidationFailed,
-    // Stalwart scheduling errors
+    // OnemailPro scheduling errors
     #[serde(rename = "invitationLimit")]
     InvitationLimit,
     #[serde(rename = "pollNotOpen")]

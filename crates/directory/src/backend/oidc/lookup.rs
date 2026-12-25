@@ -61,7 +61,7 @@ impl OpenIdDirectory {
         if let Ok(header) = decode_header(token) {
             self.authenticate_jwt(token, header, ctx).await
         } else {
-            #[cfg(stalwart_tests)]
+            #[cfg(onemailpro_tests)]
             let token = token.strip_prefix(".").unwrap_or(token);
             self.authenticate_opaque(token, ctx).await
         }
@@ -330,7 +330,7 @@ impl OpenIdDirectory {
         } else {
             match self.config.unscoped_tokens {
                 OidcUnscopedTokenPolicy::Reject => Err(OidcError::AuthorizationFailed(
-                    "Token carries none of the urn:ietf:params:oauth:scope:{mail,contacts,calendars,files} or urn:stalwart:oauth:scope:{full,security,settings} scopes and unscopedTokens is set to reject".to_string(),
+                    "Token carries none of the urn:ietf:params:oauth:scope:{mail,contacts,calendars,files} or urn:onemailpro:oauth:scope:{full,security,settings} scopes and unscopedTokens is set to reject".to_string(),
                 )),
                 OidcUnscopedTokenPolicy::Interoperable => {
                     Ok(TokenAccess::Scoped(ExternalScopes::ALL))
@@ -551,7 +551,7 @@ fn is_claim_missing(claims: &Value, claim: Option<&str>) -> bool {
     claim.is_some_and(|claim| claims.get(claim).is_none_or(Value::is_null))
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/directory/src/backend/oidc/lookup/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/directory/src/backend/oidc/lookup/tests.rs"]
 mod tests;

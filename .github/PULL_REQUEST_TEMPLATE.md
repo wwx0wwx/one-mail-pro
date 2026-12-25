@@ -1,10 +1,10 @@
 > [!IMPORTANT]
-> **Stalwart accepts small, self-contained fixes and contributions.** Please read [CONTRIBUTING.md](https://github.com/stalwartlabs/stalwart/blob/main/CONTRIBUTING.md) before going further.
+> **OnemailPro accepts small, self-contained fixes and contributions.** Please read [CONTRIBUTING.md](https://github.com/wwx0wwx/one-mail-pro/blob/main/CONTRIBUTING.md) before going further.
 >
-> **New features are not accepted as pull requests.** Submit them at [support.stalw.art](https://support.stalw.art) under the **Feature Ideas** category instead, where the community can discuss and prioritize them. You can sign in with your GitHub account.
+> **New features are not accepted as pull requests.** Submit them at [github.com/wwx0wwx/one-mail-pro/issues](https://github.com/wwx0wwx/one-mail-pro/issues) under the **Feature Ideas** category instead, where the community can discuss and prioritize them. You can sign in with your GitHub account.
 >
 > **The following pull requests will be closed:**
-> - Pull requests whose author has not signed the [Fiduciary Contributor License Agreement (FLA)](https://github.com/stalwartlabs/stalwart/blob/main/CONTRIBUTING.md#fiduciary-contributor-license-agreement).
+> - Pull requests whose author has not signed the [Fiduciary Contributor License Agreement (FLA)](https://github.com/wwx0wwx/one-mail-pro/blob/main/CONTRIBUTING.md#fiduciary-contributor-license-agreement).
 > - Pull requests that add new features or make large changes.
 > - Pull requests containing LLM-generated code that has not been reviewed and understood by its author.
 

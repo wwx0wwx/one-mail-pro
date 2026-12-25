@@ -71,7 +71,7 @@ pub const RULE_COLUMNS: [PropTag; 10] = [
 const RULE_ORGANIZER: &str = "RuleOrganizer";
 const REPLY_TEMPLATE_CLASS: &str = "IPM.Note.Rules.ReplyTemplate.Microsoft";
 const MAILBOX_RULES_PROVIDER: &str = "ExchangeMailboxRules14";
-const UNMAPPED_PROVIDER: &str = "Stalwart Rules";
+const UNMAPPED_PROVIDER: &str = "OnemailPro Rules";
 const MODIFY_RULES_REPLACE: u8 = 0x01;
 const ROW_ADD: u8 = 0x01;
 const ROW_MODIFY: u8 = 0x02;
@@ -960,7 +960,7 @@ fn mailbox_of_folder(view: &MailboxView, folder_id: u64) -> Option<u32> {
     view.messages.as_deref()?.mailbox_by_id(&id).map(|_| id)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/exchange/src/mapi/emsmdb/rules/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/exchange/src/mapi/emsmdb/rules/tests.rs"]
 mod tests;

@@ -446,7 +446,7 @@ fn float_modulo(a: f64, b: f64) -> f64 {
     if b != 0.0 { a.rem_euclid(b) } else { 0.0 }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/common/src/expr/variable/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/common/src/expr/variable/tests.rs"]
 mod tests;

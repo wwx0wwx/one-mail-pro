@@ -588,7 +588,7 @@ impl ExactSizeIterator for Ranges<'_> {}
 
 impl FusedIterator for Ranges<'_> {}
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/fdb/src/client/commit_buffer/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/fdb/src/client/commit_buffer/tests.rs"]
 mod tests;

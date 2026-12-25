@@ -333,7 +333,7 @@ impl<T: BitmapItem> Default for Bitmap<T> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/utils/src/map/bitmap/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/utils/src/map/bitmap/tests.rs"]
 mod tests;

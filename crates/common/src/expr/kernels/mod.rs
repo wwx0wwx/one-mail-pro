@@ -7,9 +7,9 @@
 mod case;
 mod encode;
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/common/src/expr/kernels/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/common/src/expr/kernels/tests.rs"]
 mod tests;
 
 pub use case::{to_lowercase, to_uppercase};

@@ -274,7 +274,7 @@ fn not_owner(ctx: &EwsContext) -> HttpResponse {
     ews_response(out).with_status_code(StatusCode::INTERNAL_SERVER_ERROR)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/exchange/src/ews/oof/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/exchange/src/ews/oof/tests.rs"]
 mod tests;

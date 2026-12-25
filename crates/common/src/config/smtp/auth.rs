@@ -408,7 +408,7 @@ impl CacheItemWeight for DkimSigners {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/common/src/config/smtp/auth/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/common/src/config/smtp/auth/tests.rs"]
 mod tests;

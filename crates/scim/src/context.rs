@@ -387,7 +387,7 @@ pub fn group_account(object: &Object) -> Result<&GroupAccount> {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/scim/src/context/tests.rs"]
+#[path = "../../../../onemailpro-tests/unit/scim/src/context/tests.rs"]
 mod tests;

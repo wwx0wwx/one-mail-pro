@@ -171,7 +171,7 @@ pub struct Help {
     pub contact: Option<Vec<String>>,
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/common/src/network/autoconfig/pacc/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/common/src/network/autoconfig/pacc/tests.rs"]
 mod tests;

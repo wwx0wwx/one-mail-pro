@@ -665,7 +665,7 @@ fn is_captured(capture_positions: u64, wildcard_pos: usize) -> bool {
     wildcard_pos <= MAX_MATCH_VARIABLES as usize && capture_positions & (1 << wildcard_pos) != 0
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/sieve/src/runtime/tests/glob/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/sieve/src/runtime/tests/glob/tests.rs"]
 mod tests;

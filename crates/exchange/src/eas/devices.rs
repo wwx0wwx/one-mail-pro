@@ -67,7 +67,7 @@ impl EasDeviceApi for Server {
         access_token: AccessToken,
         session_id: u64,
     ) -> trc::Result<HttpResponse> {
-        let access_token = access_token.assert_allows_oauth_scopes(OAuthScopes::STALWART)?;
+        let access_token = access_token.assert_allows_oauth_scopes(OAuthScopes::ONEMAILPRO)?;
         let required = match (route, request.method()) {
             (DeviceRoute::Unknown, _) => return Ok(problem(StatusCode::NOT_FOUND)),
             (DeviceRoute::List, &Method::GET) => Permission::SysAccountGet,
@@ -297,7 +297,7 @@ fn problem(status: StatusCode) -> HttpResponse {
     JsonProblemResponse(status).into_http_response()
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/exchange/src/eas/devices/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/exchange/src/eas/devices/tests.rs"]
 mod tests;

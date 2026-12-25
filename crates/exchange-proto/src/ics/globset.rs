@@ -526,7 +526,7 @@ impl Decoder {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/exchange-proto/src/ics/globset/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/exchange-proto/src/ics/globset/tests.rs"]
 mod tests;

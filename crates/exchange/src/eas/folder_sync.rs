@@ -478,7 +478,7 @@ fn status(status: FolderStatus) -> EasResponse {
     EasResponse::status(Command::FolderSync, status.into())
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/exchange/src/eas/folder_sync/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/exchange/src/eas/folder_sync/tests.rs"]
 mod tests;

@@ -42,7 +42,7 @@ pub fn server_reply(template: String, message: &Message<'_>) -> Result<ServerRep
     })
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/exchange/src/rules/reply/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/exchange/src/rules/reply/tests.rs"]
 mod tests;

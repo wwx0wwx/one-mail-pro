@@ -299,12 +299,12 @@ async fn unlock_session(server: &Server, key: SessionKey, nonce: u64) -> trc::Re
         .caused_by(trc::location!())
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/exchange/src/mapi/session/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/exchange/src/mapi/session/tests.rs"]
 mod tests;
 
-#[cfg(stalwart_tests)]
+#[cfg(onemailpro_tests)]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/exchange/src/mapi/session/test_support.rs"]
+#[path = "../../../../../onemailpro-tests/unit/exchange/src/mapi/session/test_support.rs"]
 mod test_support;

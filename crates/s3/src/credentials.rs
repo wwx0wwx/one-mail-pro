@@ -173,7 +173,7 @@ impl std::fmt::Debug for Credentials {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/s3/src/credentials/tests.rs"]
+#[path = "../../../../onemailpro-tests/unit/s3/src/credentials/tests.rs"]
 mod tests;

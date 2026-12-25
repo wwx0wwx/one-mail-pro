@@ -252,7 +252,7 @@ async fn create_search_tables<T: SearchableField + MysqlSearchField + 'static>(
     Ok(())
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/store/src/backend/mysql/main/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/store/src/backend/mysql/main/tests.rs"]
 mod tests;

@@ -439,7 +439,7 @@ fn asn1_to_utf8(value: &Any<'_>, out: &mut Vec<u8>) -> bool {
     converted && !out.is_empty()
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/fdb/src/tls/rules/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/fdb/src/tls/rules/tests.rs"]
 mod tests;

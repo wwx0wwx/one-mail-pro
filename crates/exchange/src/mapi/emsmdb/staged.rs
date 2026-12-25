@@ -722,7 +722,7 @@ pub fn attachment_size(item: &Attachment) -> u64 {
     bag_size(&item.props).saturating_add(data)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/exchange/src/mapi/emsmdb/staged/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/exchange/src/mapi/emsmdb/staged/tests.rs"]
 mod tests;

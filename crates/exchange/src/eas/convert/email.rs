@@ -487,7 +487,7 @@ fn display_names<'a>(addresses: Addresses<'_>) -> Option<Cow<'a, str>> {
     (!out.is_empty()).then_some(Cow::Owned(out))
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/exchange/src/eas/convert/email/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/exchange/src/eas/convert/email/tests.rs"]
 mod tests;

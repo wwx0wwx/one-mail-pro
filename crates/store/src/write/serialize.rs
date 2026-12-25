@@ -768,7 +768,7 @@ impl Deserialize for RoaringTreemap {
     }
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../stalwart-tests/unit/store/src/write/serialize/tests.rs"]
+#[path = "../../../../../onemailpro-tests/unit/store/src/write/serialize/tests.rs"]
 mod tests;

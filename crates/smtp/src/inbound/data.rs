@@ -856,14 +856,14 @@ impl<T: SessionStream> Session<T> {
         let source = if !self.is_authenticated() {
             let dmarc_pass = dmarc_result.is_some_and(|result| result == DmarcResult::Pass);
 
-            #[cfg(stalwart_tests)]
+            #[cfg(onemailpro_tests)]
             {
                 MessageSource::Unauthenticated {
                     dmarc_pass: dmarc_pass || mail_from.address.starts_with("dmarc-"),
                 }
             }
 
-            #[cfg(not(stalwart_tests))]
+            #[cfg(not(onemailpro_tests))]
             {
                 MessageSource::Unauthenticated { dmarc_pass }
             }
@@ -1193,7 +1193,7 @@ impl<T: SessionStream> Session<T> {
         }
         headers.extend_from_slice(b"by ");
         headers.extend_from_slice(self.hostname.as_bytes());
-        headers.extend_from_slice(b" (Stalwart SMTP) with ");
+        headers.extend_from_slice(b" (OnemailPro SMTP) with ");
         headers.extend_from_slice(match (self.stream.is_tls(), !self.is_authenticated()) {
             (true, true) => b"ESMTPS",
             (true, false) => b"ESMTPSA",

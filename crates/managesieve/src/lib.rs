@@ -9,9 +9,9 @@
 pub mod core;
 pub mod op;
 
-static SERVER_GREETING: &str = "Stalwart ManageSieve at your service.";
+static SERVER_GREETING: &str = "OnemailPro ManageSieve at your service.";
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../stalwart-tests/unit/managesieve/src/tests.rs"]
+#[path = "../../../../onemailpro-tests/unit/managesieve/src/tests.rs"]
 mod tests;

@@ -201,7 +201,7 @@ impl<T: SessionStream> Session<T> {
                                         );
 
                                         self.write(b"220 2.0.0 Ready to start TLS.\r\n").await?;
-                                        #[cfg(any(test, stalwart_tests))]
+                                        #[cfg(any(test, onemailpro_tests))]
                                         if self.data.helo_domain.contains("badtls") {
                                             return Err(());
                                         }
@@ -240,7 +240,7 @@ impl<T: SessionStream> Session<T> {
                             Request::Help { .. } => {
                                 trc::event!(Smtp(SmtpEvent::Help), SpanId = self.data.session_id,);
 
-                                self.write(b"250 2.0.0 Help can be found at https://stalw.art\r\n")
+                                self.write(b"250 2.0.0 Help can be found at https://github.com/wwx0wwx/one-mail-pro")
                                     .await?;
                             }
                             Request::Helo { host } => {

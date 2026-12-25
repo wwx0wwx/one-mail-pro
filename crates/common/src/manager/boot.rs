@@ -46,11 +46,11 @@ pub struct IpcReceivers {
 }
 
 const HELP: &str = concat!(
-    "Stalwart Server v",
+    "OnemailPro Server v",
     env!("CARGO_PKG_VERSION"),
     r#"
 
-Usage: stalwart [OPTIONS]
+Usage: onemailpro [OPTIONS]
 
 Options:
   -c, --config <PATH>              Start server with the specified configuration file

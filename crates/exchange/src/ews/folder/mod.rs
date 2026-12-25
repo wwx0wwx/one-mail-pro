@@ -902,7 +902,7 @@ fn saturating_i32(value: usize) -> i32 {
     i32::try_from(value).unwrap_or(i32::MAX)
 }
 
-#[cfg(all(test, stalwart_tests))]
+#[cfg(all(test, onemailpro_tests))]
 #[rustfmt::skip]
-#[path = "../../../../../../stalwart-tests/unit/exchange/src/ews/folder/tests.rs"]
+#[path = "../../../../../../onemailpro-tests/unit/exchange/src/ews/folder/tests.rs"]
 mod tests;
