@@ -100,7 +100,7 @@ impl DkimSignature {
         }
     }
 
-    pub fn is_published(&self) -> bool {
+    pub fn is_retained(&self) -> bool {
         !matches!(self.stage(), DkimRotationStage::Retired)
     }
 

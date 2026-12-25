@@ -1,6 +1,6 @@
 [package]
 name = "common"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 build = "build.rs"
 
@@ -108,6 +108,7 @@ keep = ["store/keep"]
 [build-dependencies]
 flate2 = "1.1"
 blake3 = { version = "1.8", default-features = false, features = ["pure"] }
+sha2 = "0.11"
 
 [dev-dependencies]
 tokio = { version = "1.54", features = ["full"] }

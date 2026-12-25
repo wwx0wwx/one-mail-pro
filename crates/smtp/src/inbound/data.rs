@@ -33,6 +33,10 @@ use common::{
     scripts::ScriptModification,
 };
 use compact_str::{CompactString, ToCompactString};
+use email::{
+    mailbox::lookup::MailboxLookup,
+    message::ingest::{EmailIngest, IngestEmail, IngestSource},
+};
 use mail_auth::{
     AuthenticatedMessage, AuthenticationResults, Dkim2Result, DkimResult, DmarcResult, ReceivedSpf,
     SpfOutput, SpfResult,
@@ -57,6 +61,7 @@ use std::{
     time::{Instant, SystemTime},
 };
 use trc::{LimitEvent, SmtpEvent, SpamEvent};
+use types::special_use::SpecialUse;
 use utils::DomainPart;
 
 const PROCESSING_MEMORY_FACTOR: u64 = 3;
@@ -944,6 +949,63 @@ impl<T: SessionStream> Session<T> {
             QueueOutcome::Queued => {
                 self.state = State::Accepted(queue_id);
                 self.data.messages_sent += 1;
+                if origin == MessageOrigin::Client
+                    && self.is_authenticated()
+                    && let Some(access_token) = self.data.access_token.clone()
+                {
+                    let account_id = access_token.account_id();
+                    match self
+                        .server
+                        .mailbox_id_by_role(account_id, SpecialUse::Sent)
+                        .await
+                    {
+                        Ok(Some(mailbox_id)) => {
+                            let mut sent_message =
+                                Vec::with_capacity(headers.len() + raw_message.len());
+                            sent_message.extend_from_slice(&headers);
+                            sent_message.extend_from_slice(raw_message);
+                            if let Some(parsed_message) = MessageParser::new().parse(&sent_message)
+                            {
+                                if let Err(err) = self
+                                    .server
+                                    .email_ingest(IngestEmail {
+                                        raw_message: &sent_message,
+                                        blob_hash: None,
+                                        message: Some(&parsed_message),
+                                        access_token: &access_token,
+                                        mailbox_ids: vec![mailbox_id],
+                                        keywords: Vec::new(),
+                                        received_at: None,
+                                        source: IngestSource::Jmap {
+                                            train_classifier: false,
+                                        },
+                                        metadata: None,
+                                        session_id: self.data.session_id,
+                                    })
+                                    .await
+                                {
+                                    trc::error!(
+                                        err.span_id(self.data.session_id)
+                                            .details("Failed to save SMTP submission in Sent")
+                                    );
+                                }
+                            } else {
+                                trc::event!(
+                                    Smtp(SmtpEvent::MessageParseFailed),
+                                    SpanId = self.data.session_id,
+                                    Details = "Failed to parse copy for Sent mailbox",
+                                );
+                            }
+                        }
+                        Ok(None) => {}
+                        Err(err) => {
+                            trc::error!(
+                                err.span_id(self.data.session_id)
+                                    .details("Failed to locate Sent mailbox")
+                            );
+                        }
+                    }
+                }
                 format!("250 2.0.0 Message queued with id {queue_id:x}.\r\n")
                     .into_bytes()
                     .into()

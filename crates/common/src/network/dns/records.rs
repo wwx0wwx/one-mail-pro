@@ -82,7 +82,7 @@ impl Server {
                         let Some(key) = self.registry().object::<DkimSignature>(id).await? else {
                             continue;
                         };
-                        if !key.is_published() {
+                        if !key.is_retained() {
                             continue;
                         }
                         records.push(generate_dkim_dns_record(&key, domain_name).await?);

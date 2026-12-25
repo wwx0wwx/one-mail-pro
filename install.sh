@@ -189,7 +189,11 @@ main() {
 
     # Completion message
     local _host _port
-    _host="$(hostname -f 2>/dev/null || hostname)"
+    _host="$(sed -n 's/^ONEMAILPRO_RECOVERY_MODE_BIND=\([^#]*\).*/\1/p' "$_env_file" 2>/dev/null | tail -n 1)"
+    _host="${_host:-127.0.0.1}"
+    case "$_host" in
+        *:*) _host="[${_host}]" ;;
+    esac
     _port="$(sed -n 's/^ONEMAILPRO_RECOVERY_MODE_PORT=\([0-9][0-9]*\).*/\1/p' "$_env_file" 2>/dev/null | tail -n 1)"
     say ""
     if [ -n "$_upgrade" ]; then
@@ -225,6 +229,7 @@ main() {
     say "   ${_env_file} and restart the service to pin a credential."
     say ""
     say "   Finish setup at: http://${_host}:${_port:-8080}/admin"
+    say "   For a remote install, use an SSH tunnel or set ONEMAILPRO_RECOVERY_MODE_BIND=0.0.0.0"
     say ""
     if [ "$_service_type" = "systemd" ]; then
         say_systemd_paths
@@ -279,6 +284,14 @@ write_env_file() {
 
 # HTTP port used in recovery mode. Default: 8080.
 #ONEMAILPRO_RECOVERY_MODE_PORT=9090
+
+# Address used in recovery mode. Default: 127.0.0.1.
+# Set to 0.0.0.0 only when the setup page must be reachable directly over the network.
+#ONEMAILPRO_RECOVERY_MODE_BIND=0.0.0.0
+
+# Default IANA time zone for accounts and polls without an explicit time zone.
+# Default: the host's system time zone.
+#ONEMAILPRO_DEFAULT_TIME_ZONE=UTC
 
 # Fixed administrator credentials — format: username:password
 # Default: a temporary random password is generated and printed to the logs.

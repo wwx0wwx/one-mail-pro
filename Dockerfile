@@ -39,7 +39,7 @@ RUN setcap 'cap_net_bind_service=+ep' /usr/local/bin/onemailpro
 USER onemailpro
 WORKDIR /var/lib/onemailpro
 VOLUME ["/etc/onemailpro", "/var/lib/onemailpro"]
-EXPOSE	443 25 110 587 465 143 993 995 4190 8080
+EXPOSE	443 25 465 993 995 4190 8080
 ENV ONEMAILPRO_HEALTHCHECK_URL=https://127.0.0.1:443/healthz/live
 HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
     CMD curl -fsSk "$ONEMAILPRO_HEALTHCHECK_URL" || curl -fsS http://127.0.0.1:8080/healthz/live || exit 1

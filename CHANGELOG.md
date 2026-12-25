@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented in this file. This project adheres to [Semantic Versioning](http://semver.org/).
 
+## [0.1.1] - 2026-12-25
+
+### Fixed
+- Replaced the remaining old logo with the new OnemailPro mark across the login pages, WebUI, favicon, emails, README and demo image.
+- Fixed the stale UI asset hash and added build-time verification for `ui.hash`, minified CSS references and HTML templates.
+- Fixed the “Powered by OnemailPro” footer leaving a trailing `ro`.
+- Added integrity verification for the bundled WebUI download and pinned it to the matching release.
+- Enabled generic IMAP `HEADER` indexing by default.
+- Saved authenticated SMTP submissions to the Sent mailbox.
+- Made bootstrap and recovery mode bind to loopback by default.
+- Fixed `HEAD` handling for `/poll`, `/book` and `/rsvp`, and added root `/favicon.ico` and `/logo.svg` routes.
+- Allowed loopback `X-Forwarded-For` values from local reverse proxies.
+- Allowed Cloudflare Insights in the visitor-page CSP.
+- Corrected DKIM stage labels, license renewal URL, default directory-query behavior and default time-zone handling.
+- Fixed the WebUI OTP QR image URL and aligned Docker port exposure with the default listeners.
+- Improved release documentation for reverse proxies, DNS, PTR, DANE and WebUI scope.
+
 ## [0.1.0] - 2026-12-25
 
 ### Added

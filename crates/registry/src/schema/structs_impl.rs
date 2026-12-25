@@ -79581,6 +79581,7 @@ impl Default for Search {
                 SearchEmailField::Subject,
                 SearchEmailField::Body,
                 SearchEmailField::Attachment,
+                SearchEmailField::Headers,
             ]),
             // SPDX-SnippetBegin
             // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
@@ -81968,7 +81969,7 @@ impl Pickle for Sharing {
 impl Default for Sharing {
     fn default() -> Self {
         Self {
-            allow_directory_queries: false,
+            allow_directory_queries: true,
             max_shares: 10u64,
             list_mailing_lists: false,
         }

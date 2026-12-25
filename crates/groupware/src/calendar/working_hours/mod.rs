@@ -440,6 +440,12 @@ impl Iterator for Unavailable<'_> {
 pub fn resolve_tz(time_zone: Option<TimeZone>) -> Tz {
     time_zone
         .and_then(|time_zone| Tz::iana(time_zone.as_str()))
+        .or_else(|| {
+            std::env::var("ONEMAILPRO_DEFAULT_TIME_ZONE")
+                .ok()
+                .and_then(|zone| Tz::iana(zone.trim()))
+        })
+        .or_else(|| jiff::tz::TimeZone::system().iana_name().and_then(Tz::iana))
         .unwrap_or(Tz::UTC)
 }
 

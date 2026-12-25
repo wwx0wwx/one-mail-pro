@@ -8,8 +8,8 @@ use crate::{
     HttpSessionManager,
     api::{AuthChallenge, ManagementApi, ToManageHttpResponse},
     assets::{
-        BOOKING_PAGE, LOGIN_PAGE, POLL_PAGE, RSVP_PAGE, ui_asset, visitor_page,
-        visitor_page_with_status,
+        BOOKING_PAGE, LOGIN_PAGE, POLL_PAGE, RSVP_PAGE, favicon, logo, logo_dark, ui_asset,
+        visitor_page, visitor_page_with_status,
     },
     auth::{
         authenticate::{Authenticator, HttpAuthenticated, HttpHeaders},
@@ -684,7 +684,7 @@ impl ParseHttp for Server {
                         .with_no_store());
                 }
             }
-            "rsvp" if req.method() == Method::GET => {
+            "rsvp" if matches!(*req.method(), Method::GET | Method::HEAD) => {
                 self.is_http_anonymous_request_allowed(session.remote_ip)
                     .await?;
                 if self.core.groupware.itip_http_rsvp_url.is_some() {
@@ -865,6 +865,21 @@ impl ParseHttp for Server {
                 }
                 _ => (),
             },
+            "favicon.ico"
+                if matches!(*req.method(), Method::GET | Method::HEAD) && path.next().is_none() =>
+            {
+                return Ok(favicon());
+            }
+            "logo.svg"
+                if matches!(*req.method(), Method::GET | Method::HEAD) && path.next().is_none() =>
+            {
+                return Ok(logo());
+            }
+            "logo-dark.svg"
+                if matches!(*req.method(), Method::GET | Method::HEAD) && path.next().is_none() =>
+            {
+                return Ok(logo_dark());
+            }
             // SPDX-SnippetBegin
             // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
@@ -896,7 +911,7 @@ impl ParseHttp for Server {
                     }
                 }
             }
-            "book" if req.method() == Method::GET => {
+            "book" if matches!(*req.method(), Method::GET | Method::HEAD) => {
                 if req.uri().path() == PAGES_CLIENT_PATH {
                     return Ok(
                         match self
@@ -913,7 +928,7 @@ impl ParseHttp for Server {
                 }
                 return Ok(visitor_page(BOOKING_PAGE));
             }
-            "poll" if req.method() == Method::GET => {
+            "poll" if matches!(*req.method(), Method::GET | Method::HEAD) => {
                 return Ok(visitor_page(POLL_PAGE));
             }
             "video" if req.method() == Method::GET => {

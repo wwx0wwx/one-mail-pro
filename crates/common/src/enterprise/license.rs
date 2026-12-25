@@ -33,7 +33,7 @@ use store::write::now;
 use trc::ServerEvent;
 
 //const LICENSING_API: &str = "https://localhost:444/api/license/";
-const LICENSING_API: &str = "https://github.com/wwx0wwx/one-mail-pro";
+const LICENSING_API: &str = "https://license.stalw.art/api/license/";
 const RENEW_THRESHOLD: u64 = 60 * 60 * 24 * 4; // 4 days
 
 pub struct LicenseValidator {

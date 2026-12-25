@@ -20,6 +20,7 @@ use bytes::Bytes;
 use compact_str::{CompactString, format_compact};
 use registry::schema::structs::Application;
 use serde::Deserialize;
+use sha2::{Digest, Sha256};
 use std::{
     borrow::Cow,
     io::{self, Cursor, Read, Seek},
@@ -559,7 +560,7 @@ impl WebApplicationManager {
     }
 
     async fn fetch(&self) -> trc::Result<Vec<u8>> {
-        fetch_resource(
+        let bundle = fetch_resource(
             &self.url,
             None,
             Duration::from_secs(60),
@@ -573,7 +574,23 @@ impl WebApplicationManager {
                 .ctx(Key::Url, self.url.clone())
                 .reason(err)
                 .details("Failed to fetch application bundle")
-        })
+        })?;
+
+        if self.url == crate::webui::WEBUI_URL {
+            let digest = Sha256::digest(&bundle);
+            let hash: String = digest.iter().map(|byte| format!("{byte:02x}")).collect();
+            if hash != crate::webui::WEBUI_SHA256 {
+                return Err(trc::ResourceEvent::Error
+                    .caused_by(trc::location!())
+                    .ctx(Key::Url, self.url.clone())
+                    .details(format!(
+                        "Application bundle checksum mismatch: expected {}, got {hash}",
+                        crate::webui::WEBUI_SHA256
+                    )));
+            }
+        }
+
+        Ok(bundle)
     }
 
     async fn cache(&self, server: &Server, bundle: &[u8]) -> trc::Result<()> {

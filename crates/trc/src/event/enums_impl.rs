@@ -5624,7 +5624,9 @@ impl EventType {
             EventType::Cluster(ClusterEvent::SubscriberDisconnected) => {
                 "onemailpro.cluster.subscriber_disconnected"
             }
-            EventType::Cluster(ClusterEvent::PublisherError) => "onemailpro.cluster.publisher_error",
+            EventType::Cluster(ClusterEvent::PublisherError) => {
+                "onemailpro.cluster.publisher_error"
+            }
             EventType::Dane(DaneEvent::AuthenticationSuccess) => {
                 "onemailpro.dane.authentication_success"
             }
@@ -5640,7 +5642,9 @@ impl EventType {
             EventType::Dane(DaneEvent::TlsaRecordFetchError) => {
                 "onemailpro.dane.tlsa_record_fetch_error"
             }
-            EventType::Dane(DaneEvent::TlsaRecordNotFound) => "onemailpro.dane.tlsa_record_not_found",
+            EventType::Dane(DaneEvent::TlsaRecordNotFound) => {
+                "onemailpro.dane.tlsa_record_not_found"
+            }
             EventType::Dane(DaneEvent::TlsaRecordNotDnssecSigned) => {
                 "onemailpro.dane.tlsa_record_not_dnssec_signed"
             }
@@ -5668,7 +5672,9 @@ impl EventType {
             EventType::Delivery(DeliveryEvent::RcptToRejected) => {
                 "onemailpro.delivery.rcpt_to_rejected"
             }
-            EventType::Delivery(DeliveryEvent::RcptToFailed) => "onemailpro.delivery.rcpt_to_failed",
+            EventType::Delivery(DeliveryEvent::RcptToFailed) => {
+                "onemailpro.delivery.rcpt_to_failed"
+            }
             EventType::Delivery(DeliveryEvent::MessageRejected) => {
                 "onemailpro.delivery.message_rejected"
             }
@@ -5725,8 +5731,12 @@ impl EventType {
             EventType::Dmarc(DmarcEvent::PermError) => "onemailpro.dmarc.perm_error",
             EventType::Dmarc(DmarcEvent::TempError) => "onemailpro.dmarc.temp_error",
             EventType::Dmarc(DmarcEvent::None) => "onemailpro.dmarc.none",
-            EventType::Dns(DnsEvent::RecordCreationFailed) => "onemailpro.dns.record_creation_failed",
-            EventType::Dns(DnsEvent::RecordDeletionFailed) => "onemailpro.dns.record_deletion_failed",
+            EventType::Dns(DnsEvent::RecordCreationFailed) => {
+                "onemailpro.dns.record_creation_failed"
+            }
+            EventType::Dns(DnsEvent::RecordDeletionFailed) => {
+                "onemailpro.dns.record_deletion_failed"
+            }
             EventType::Dns(DnsEvent::RecordLookupFailed) => "onemailpro.dns.record_lookup_failed",
             EventType::Dns(DnsEvent::RecordPropagationTimeout) => {
                 "onemailpro.dns.record_propagation_timeout"
@@ -5832,7 +5842,9 @@ impl EventType {
             EventType::Limit(LimitEvent::SizeRequest) => "onemailpro.limit.size_request",
             EventType::Limit(LimitEvent::SizeUpload) => "onemailpro.limit.size_upload",
             EventType::Limit(LimitEvent::CallsIn) => "onemailpro.limit.calls_in",
-            EventType::Limit(LimitEvent::ConcurrentRequest) => "onemailpro.limit.concurrent_request",
+            EventType::Limit(LimitEvent::ConcurrentRequest) => {
+                "onemailpro.limit.concurrent_request"
+            }
             EventType::Limit(LimitEvent::ConcurrentUpload) => "onemailpro.limit.concurrent_upload",
             EventType::Limit(LimitEvent::ConcurrentConnection) => {
                 "onemailpro.limit.concurrent_connection"
@@ -5884,12 +5896,16 @@ impl EventType {
             EventType::MessageIngest(MessageIngestEvent::Duplicate) => {
                 "onemailpro.message_ingest.duplicate"
             }
-            EventType::MessageIngest(MessageIngestEvent::Error) => "onemailpro.message_ingest.error",
+            EventType::MessageIngest(MessageIngestEvent::Error) => {
+                "onemailpro.message_ingest.error"
+            }
             EventType::Milter(MilterEvent::ActionAccept) => "onemailpro.milter.action_accept",
             EventType::Milter(MilterEvent::ActionDiscard) => "onemailpro.milter.action_discard",
             EventType::Milter(MilterEvent::ActionReject) => "onemailpro.milter.action_reject",
             EventType::Milter(MilterEvent::ActionTempFail) => "onemailpro.milter.action_temp_fail",
-            EventType::Milter(MilterEvent::ActionReplyCode) => "onemailpro.milter.action_reply_code",
+            EventType::Milter(MilterEvent::ActionReplyCode) => {
+                "onemailpro.milter.action_reply_code"
+            }
             EventType::Milter(MilterEvent::ActionConnectionFailure) => {
                 "onemailpro.milter.action_connection_failure"
             }
@@ -5969,14 +5985,18 @@ impl EventType {
             }
             EventType::Queue(QueueEvent::Rescheduled) => "onemailpro.queue.rescheduled",
             EventType::Queue(QueueEvent::BlobNotFound) => "onemailpro.queue.blob_not_found",
-            EventType::Queue(QueueEvent::RateLimitExceeded) => "onemailpro.queue.rate_limit_exceeded",
+            EventType::Queue(QueueEvent::RateLimitExceeded) => {
+                "onemailpro.queue.rate_limit_exceeded"
+            }
             EventType::Queue(QueueEvent::ConcurrencyLimitExceeded) => {
                 "onemailpro.queue.concurrency_limit_exceeded"
             }
             EventType::Queue(QueueEvent::QuotaExceeded) => "onemailpro.queue.quota_exceeded",
             EventType::Queue(QueueEvent::BackPressure) => "onemailpro.queue.back_pressure",
             EventType::Resource(ResourceEvent::NotFound) => "onemailpro.resource.not_found",
-            EventType::Resource(ResourceEvent::BadParameters) => "onemailpro.resource.bad_parameters",
+            EventType::Resource(ResourceEvent::BadParameters) => {
+                "onemailpro.resource.bad_parameters"
+            }
             EventType::Resource(ResourceEvent::Error) => "onemailpro.resource.error",
             EventType::SearchIndex(SearchIndexEvent::PartitionRetry) => {
                 "onemailpro.search_index.partition_retry"
@@ -6019,7 +6039,9 @@ impl EventType {
             }
             EventType::Smtp(SmtpEvent::RateLimitExceeded) => "onemailpro.smtp.rate_limit_exceeded",
             EventType::Smtp(SmtpEvent::TimeLimitExceeded) => "onemailpro.smtp.time_limit_exceeded",
-            EventType::Smtp(SmtpEvent::MessageParseFailed) => "onemailpro.smtp.message_parse_failed",
+            EventType::Smtp(SmtpEvent::MessageParseFailed) => {
+                "onemailpro.smtp.message_parse_failed"
+            }
             EventType::Smtp(SmtpEvent::MessageTooLarge) => "onemailpro.smtp.message_too_large",
             EventType::Smtp(SmtpEvent::LoopDetected) => "onemailpro.smtp.loop_detected",
             EventType::Smtp(SmtpEvent::MultipleFromDomains) => {
@@ -6058,7 +6080,9 @@ impl EventType {
             EventType::Smtp(SmtpEvent::RcptToDuplicate) => "onemailpro.smtp.rcpt_to_duplicate",
             EventType::Smtp(SmtpEvent::RcptToMissing) => "onemailpro.smtp.rcpt_to_missing",
             EventType::Smtp(SmtpEvent::TooManyRecipients) => "onemailpro.smtp.too_many_recipients",
-            EventType::Smtp(SmtpEvent::TooManyInvalidRcpt) => "onemailpro.smtp.too_many_invalid_rcpt",
+            EventType::Smtp(SmtpEvent::TooManyInvalidRcpt) => {
+                "onemailpro.smtp.too_many_invalid_rcpt"
+            }
             EventType::Smtp(SmtpEvent::AuthMechanismNotSupported) => {
                 "onemailpro.smtp.auth_mechanism_not_supported"
             }
@@ -6084,8 +6108,12 @@ impl EventType {
             EventType::Spf(SpfEvent::TempError) => "onemailpro.spf.temp_error",
             EventType::Spf(SpfEvent::PermError) => "onemailpro.spf.perm_error",
             EventType::Spf(SpfEvent::None) => "onemailpro.spf.none",
-            EventType::Store(StoreEvent::AssertValueFailed) => "onemailpro.store.assert_value_failed",
-            EventType::Store(StoreEvent::FoundationdbError) => "onemailpro.store.foundationdb_error",
+            EventType::Store(StoreEvent::AssertValueFailed) => {
+                "onemailpro.store.assert_value_failed"
+            }
+            EventType::Store(StoreEvent::FoundationdbError) => {
+                "onemailpro.store.foundationdb_error"
+            }
             EventType::Store(StoreEvent::MysqlError) => "onemailpro.store.mysql_error",
             EventType::Store(StoreEvent::PostgresqlError) => "onemailpro.store.postgresql_error",
             EventType::Store(StoreEvent::RocksdbError) => "onemailpro.store.rocksdb_error",
@@ -6109,7 +6137,9 @@ impl EventType {
             EventType::Store(StoreEvent::UnexpectedError) => "onemailpro.store.unexpected_error",
             EventType::Store(StoreEvent::CryptoError) => "onemailpro.store.crypto_error",
             EventType::Store(StoreEvent::HttpStoreError) => "onemailpro.store.http_store_error",
-            EventType::Store(StoreEvent::BlobMissingMarker) => "onemailpro.store.blob_missing_marker",
+            EventType::Store(StoreEvent::BlobMissingMarker) => {
+                "onemailpro.store.blob_missing_marker"
+            }
             EventType::Store(StoreEvent::DataWrite) => "onemailpro.store.data_write",
             EventType::Store(StoreEvent::DataIterate) => "onemailpro.store.data_iterate",
             EventType::Store(StoreEvent::BlobRead) => "onemailpro.store.blob_read",
@@ -6121,7 +6151,9 @@ impl EventType {
             #[cfg(feature = "enterprise")]
             EventType::Store(StoreEvent::BlobMirrorDown) => "onemailpro.store.blob_mirror_down",
             #[cfg(feature = "enterprise")]
-            EventType::Store(StoreEvent::BlobMirrorTimeout) => "onemailpro.store.blob_mirror_timeout",
+            EventType::Store(StoreEvent::BlobMirrorTimeout) => {
+                "onemailpro.store.blob_mirror_timeout"
+            }
             #[cfg(feature = "enterprise")]
             EventType::Store(StoreEvent::BlobMirrorLost) => "onemailpro.store.blob_mirror_lost",
             // SPDX-SnippetEnd
@@ -6210,7 +6242,9 @@ impl EventType {
             EventType::Arc(ArcEvent::HashMismatch) => "onemailpro_arc_hash_mismatch_total",
             EventType::Auth(AuthEvent::Success) => "onemailpro_auth_success_total",
             EventType::Auth(AuthEvent::Failed) => "onemailpro_auth_failed_total",
-            EventType::Auth(AuthEvent::TooManyAttempts) => "onemailpro_auth_too_many_attempts_total",
+            EventType::Auth(AuthEvent::TooManyAttempts) => {
+                "onemailpro_auth_too_many_attempts_total"
+            }
             EventType::Auth(AuthEvent::Error) => "onemailpro_auth_error_total",
             EventType::Cache(CacheEvent::Miss) => "onemailpro_cache_miss_total",
             EventType::Cache(CacheEvent::Hit) => "onemailpro_cache_hit_total",
@@ -6272,7 +6306,9 @@ impl EventType {
             EventType::Delivery(DeliveryEvent::AttemptStart) => {
                 "onemailpro_delivery_attempt_start_total"
             }
-            EventType::Delivery(DeliveryEvent::AttemptEnd) => "onemailpro_delivery_attempt_end_total",
+            EventType::Delivery(DeliveryEvent::AttemptEnd) => {
+                "onemailpro_delivery_attempt_end_total"
+            }
             EventType::Delivery(DeliveryEvent::Completed) => "onemailpro_delivery_completed_total",
             EventType::Delivery(DeliveryEvent::MxLookupFailed) => {
                 "onemailpro_delivery_mx_lookup_failed_total"
@@ -6287,7 +6323,9 @@ impl EventType {
             EventType::Delivery(DeliveryEvent::EhloRejected) => {
                 "onemailpro_delivery_ehlo_rejected_total"
             }
-            EventType::Delivery(DeliveryEvent::AuthFailed) => "onemailpro_delivery_auth_failed_total",
+            EventType::Delivery(DeliveryEvent::AuthFailed) => {
+                "onemailpro_delivery_auth_failed_total"
+            }
             EventType::Delivery(DeliveryEvent::MailFromRejected) => {
                 "onemailpro_delivery_mail_from_rejected_total"
             }
@@ -6322,7 +6360,9 @@ impl EventType {
             EventType::Delivery(DeliveryEvent::DoubleBounce) => {
                 "onemailpro_delivery_double_bounce_total"
             }
-            EventType::Delivery(DeliveryEvent::DsnSuccess) => "onemailpro_delivery_dsn_success_total",
+            EventType::Delivery(DeliveryEvent::DsnSuccess) => {
+                "onemailpro_delivery_dsn_success_total"
+            }
             EventType::Delivery(DeliveryEvent::DsnTempFail) => {
                 "onemailpro_delivery_dsn_temp_fail_total"
             }
@@ -6335,7 +6375,9 @@ impl EventType {
             EventType::Dkim(DkimEvent::PermError) => "onemailpro_dkim_perm_error_total",
             EventType::Dkim(DkimEvent::TempError) => "onemailpro_dkim_temp_error_total",
             EventType::Dkim(DkimEvent::None) => "onemailpro_dkim_none_total",
-            EventType::Dkim(DkimEvent::SignatureInvalid) => "onemailpro_dkim_signature_invalid_total",
+            EventType::Dkim(DkimEvent::SignatureInvalid) => {
+                "onemailpro_dkim_signature_invalid_total"
+            }
             EventType::Dkim(DkimEvent::PublicKeyError) => "onemailpro_dkim_public_key_error_total",
             EventType::Dkim(DkimEvent::VerificationFailed) => {
                 "onemailpro_dkim_verification_failed_total"
@@ -6356,7 +6398,9 @@ impl EventType {
                 "onemailpro_dkim2_envelope_mismatch_total"
             }
             EventType::Dkim2(Dkim2Event::CustodyBroken) => "onemailpro_dkim2_custody_broken_total",
-            EventType::Dkim2(Dkim2Event::PublicKeyError) => "onemailpro_dkim2_public_key_error_total",
+            EventType::Dkim2(Dkim2Event::PublicKeyError) => {
+                "onemailpro_dkim2_public_key_error_total"
+            }
             EventType::Dkim2(Dkim2Event::VerificationFailed) => {
                 "onemailpro_dkim2_verification_failed_total"
             }
@@ -6480,8 +6524,12 @@ impl EventType {
             EventType::Iprev(IprevEvent::TempError) => "onemailpro_iprev_temp_error_total",
             EventType::Iprev(IprevEvent::None) => "onemailpro_iprev_none_total",
             EventType::Jmap(JmapEvent::MethodCall) => "onemailpro_jmap_method_call_total",
-            EventType::Jmap(JmapEvent::InvalidArguments) => "onemailpro_jmap_invalid_arguments_total",
-            EventType::Jmap(JmapEvent::RequestTooLarge) => "onemailpro_jmap_request_too_large_total",
+            EventType::Jmap(JmapEvent::InvalidArguments) => {
+                "onemailpro_jmap_invalid_arguments_total"
+            }
+            EventType::Jmap(JmapEvent::RequestTooLarge) => {
+                "onemailpro_jmap_request_too_large_total"
+            }
             EventType::Jmap(JmapEvent::UnsupportedFilter) => {
                 "onemailpro_jmap_unsupported_filter_total"
             }
@@ -6563,7 +6611,9 @@ impl EventType {
                 "onemailpro_message_ingest_error_total"
             }
             EventType::Milter(MilterEvent::ActionAccept) => "onemailpro_milter_action_accept_total",
-            EventType::Milter(MilterEvent::ActionDiscard) => "onemailpro_milter_action_discard_total",
+            EventType::Milter(MilterEvent::ActionDiscard) => {
+                "onemailpro_milter_action_discard_total"
+            }
             EventType::Milter(MilterEvent::ActionReject) => "onemailpro_milter_action_reject_total",
             EventType::Milter(MilterEvent::ActionTempFail) => {
                 "onemailpro_milter_action_temp_fail_total"
@@ -6729,7 +6779,9 @@ impl EventType {
             EventType::Smtp(SmtpEvent::MessageParseFailed) => {
                 "onemailpro_smtp_message_parse_failed_total"
             }
-            EventType::Smtp(SmtpEvent::MessageTooLarge) => "onemailpro_smtp_message_too_large_total",
+            EventType::Smtp(SmtpEvent::MessageTooLarge) => {
+                "onemailpro_smtp_message_too_large_total"
+            }
             EventType::Smtp(SmtpEvent::LoopDetected) => "onemailpro_smtp_loop_detected_total",
             EventType::Smtp(SmtpEvent::MultipleFromDomains) => {
                 "onemailpro_smtp_multiple_from_domains_total"
@@ -6751,7 +6803,9 @@ impl EventType {
             EventType::Smtp(SmtpEvent::DmarcFail) => "onemailpro_smtp_dmarc_fail_total",
             EventType::Smtp(SmtpEvent::IprevPass) => "onemailpro_smtp_iprev_pass_total",
             EventType::Smtp(SmtpEvent::IprevFail) => "onemailpro_smtp_iprev_fail_total",
-            EventType::Smtp(SmtpEvent::TooManyMessages) => "onemailpro_smtp_too_many_messages_total",
+            EventType::Smtp(SmtpEvent::TooManyMessages) => {
+                "onemailpro_smtp_too_many_messages_total"
+            }
             EventType::Smtp(SmtpEvent::InvalidEhlo) => "onemailpro_smtp_invalid_ehlo_total",
             EventType::Smtp(SmtpEvent::DidNotSayEhlo) => "onemailpro_smtp_did_not_say_ehlo_total",
             EventType::Smtp(SmtpEvent::MailFromUnauthenticated) => {
@@ -6760,15 +6814,21 @@ impl EventType {
             EventType::Smtp(SmtpEvent::MailFromUnauthorized) => {
                 "onemailpro_smtp_mail_from_unauthorized_total"
             }
-            EventType::Smtp(SmtpEvent::MailFromMissing) => "onemailpro_smtp_mail_from_missing_total",
+            EventType::Smtp(SmtpEvent::MailFromMissing) => {
+                "onemailpro_smtp_mail_from_missing_total"
+            }
             EventType::Smtp(SmtpEvent::MultipleMailFrom) => {
                 "onemailpro_smtp_multiple_mail_from_total"
             }
             EventType::Smtp(SmtpEvent::MailboxDoesNotExist) => {
                 "onemailpro_smtp_mailbox_does_not_exist_total"
             }
-            EventType::Smtp(SmtpEvent::RelayNotAllowed) => "onemailpro_smtp_relay_not_allowed_total",
-            EventType::Smtp(SmtpEvent::RcptToDuplicate) => "onemailpro_smtp_rcpt_to_duplicate_total",
+            EventType::Smtp(SmtpEvent::RelayNotAllowed) => {
+                "onemailpro_smtp_relay_not_allowed_total"
+            }
+            EventType::Smtp(SmtpEvent::RcptToDuplicate) => {
+                "onemailpro_smtp_rcpt_to_duplicate_total"
+            }
             EventType::Smtp(SmtpEvent::RcptToMissing) => "onemailpro_smtp_rcpt_to_missing_total",
             EventType::Smtp(SmtpEvent::TooManyRecipients) => {
                 "onemailpro_smtp_too_many_recipients_total"
@@ -6787,7 +6847,9 @@ impl EventType {
             }
             EventType::Smtp(SmtpEvent::InvalidCommand) => "onemailpro_smtp_invalid_command_total",
             EventType::Smtp(SmtpEvent::SyntaxError) => "onemailpro_smtp_syntax_error_total",
-            EventType::Smtp(SmtpEvent::RequestTooLarge) => "onemailpro_smtp_request_too_large_total",
+            EventType::Smtp(SmtpEvent::RequestTooLarge) => {
+                "onemailpro_smtp_request_too_large_total"
+            }
             EventType::Spam(SpamEvent::PyzorError) => "onemailpro_spam_pyzor_error_total",
             EventType::Spam(SpamEvent::DnsblError) => "onemailpro_spam_dnsbl_error_total",
             EventType::Spam(SpamEvent::TrainCompleted) => "onemailpro_spam_train_completed_total",
@@ -6826,7 +6888,9 @@ impl EventType {
                 "onemailpro_store_filesystem_error_total"
             }
             EventType::Store(StoreEvent::PoolError) => "onemailpro_store_pool_error_total",
-            EventType::Store(StoreEvent::DataCorruption) => "onemailpro_store_data_corruption_total",
+            EventType::Store(StoreEvent::DataCorruption) => {
+                "onemailpro_store_data_corruption_total"
+            }
             EventType::Store(StoreEvent::DecompressError) => {
                 "onemailpro_store_decompress_error_total"
             }
@@ -6841,7 +6905,9 @@ impl EventType {
                 "onemailpro_store_unexpected_error_total"
             }
             EventType::Store(StoreEvent::CryptoError) => "onemailpro_store_crypto_error_total",
-            EventType::Store(StoreEvent::HttpStoreError) => "onemailpro_store_http_store_error_total",
+            EventType::Store(StoreEvent::HttpStoreError) => {
+                "onemailpro_store_http_store_error_total"
+            }
             EventType::Store(StoreEvent::BlobMissingMarker) => {
                 "onemailpro_store_blob_missing_marker_total"
             }
@@ -6854,13 +6920,17 @@ impl EventType {
             // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
-            EventType::Store(StoreEvent::BlobMirrorDown) => "onemailpro_store_blob_mirror_down_total",
+            EventType::Store(StoreEvent::BlobMirrorDown) => {
+                "onemailpro_store_blob_mirror_down_total"
+            }
             #[cfg(feature = "enterprise")]
             EventType::Store(StoreEvent::BlobMirrorTimeout) => {
                 "onemailpro_store_blob_mirror_timeout_total"
             }
             #[cfg(feature = "enterprise")]
-            EventType::Store(StoreEvent::BlobMirrorLost) => "onemailpro_store_blob_mirror_lost_total",
+            EventType::Store(StoreEvent::BlobMirrorLost) => {
+                "onemailpro_store_blob_mirror_lost_total"
+            }
             // SPDX-SnippetEnd
             EventType::TaskManager(TaskManagerEvent::TaskFailed) => {
                 "onemailpro_task_manager_task_failed_total"
@@ -6892,7 +6962,9 @@ impl EventType {
                 "onemailpro_telemetry_alert_message_total"
             }
             // SPDX-SnippetEnd
-            EventType::Telemetry(TelemetryEvent::LogError) => "onemailpro_telemetry_log_error_total",
+            EventType::Telemetry(TelemetryEvent::LogError) => {
+                "onemailpro_telemetry_log_error_total"
+            }
             EventType::Telemetry(TelemetryEvent::WebhookError) => {
                 "onemailpro_telemetry_webhook_error_total"
             }

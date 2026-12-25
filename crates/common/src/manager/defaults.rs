@@ -62,9 +62,7 @@ async fn insert_safe_defaults(bp: &mut Bootstrap) -> trc::Result<()> {
                     description: "OnemailPro Web Interface".to_string(),
                     enable: true,
                     #[cfg(not(feature = "dev_mode"))]
-                    resource_url:
-                        "https://github.com/wwx0wwx/one-mail-pro/releases/latest/download/webui.zip"
-                            .into(),
+                    resource_url: crate::webui::WEBUI_URL.into(),
                     #[cfg(feature = "dev_mode")]
                     resource_url: "file://../webui/.ignore/webui.zip".into(),
                     url_prefix: Map::new(vec!["/admin".into(), "/account".into()]),

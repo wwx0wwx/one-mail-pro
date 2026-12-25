@@ -331,6 +331,31 @@ a {
     width: auto;
 }
 
+.powered-mark img {
+    display: block;
+    height: 0.875rem;
+    width: auto;
+}
+
+.powered-mark .logo-dark,
+.dark .powered-mark .logo-light {
+    display: none;
+}
+
+.dark .powered-mark .logo-dark {
+    display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not(.light) .powered-mark .logo-light {
+        display: none;
+    }
+
+    :root:not(.light) .powered-mark .logo-dark {
+        display: block;
+    }
+}
+
 .powered-mark .symbol {
     fill: #db2d54;
 }

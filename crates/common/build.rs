@@ -1,4 +1,5 @@
 use flate2::{Compression, write::GzEncoder};
+use sha2::{Digest, Sha256};
 use std::collections::{BTreeMap, BTreeSet, HashSet};
 use std::env;
 use std::fs;
@@ -25,6 +26,7 @@ fn main() {
     );
 
     fs::write(&dest_path, generated_code).expect("Failed to write generated locales.");
+    write_webui_constants(&repo_root, Path::new(&out_dir));
 
     println!("cargo:rerun-if-changed={}", yaml_path.display());
 }
@@ -64,6 +66,7 @@ const WEB_PREFIX: &str = "web_";
 const WEB_SHARED: [(&str, &str); 2] = [("calendar_", "rrule_"), ("", "brand_")];
 const WEB_PAGES: [&str; 5] = ["login", "calendar-rsvp", "booking", "poll", "signed-out"];
 const WEB_HASH_PLACEHOLDER: &str = "L10N-HASH";
+const UI_HASH_PLACEHOLDER: &str = "UI-HASH";
 const WEB_HASH_LEN: usize = 12;
 const WEB_KEY_ATTRIBUTE: &str = "data-t=\"";
 
@@ -229,6 +232,7 @@ fn write_web_pages(
     templates_dir: &Path,
     out_dir: &Path,
     hash: &str,
+    ui_hash: &str,
     web_keys: &BTreeSet<&str>,
     code: &mut String,
 ) {
@@ -242,9 +246,14 @@ fn write_web_pages(
         }
         check_page_keys(page, &html, web_keys);
         let file_name = format!("{page}.html.gz");
+        let ui_asset_hash = format!("ui-{ui_hash}");
         fs::write(
             out_dir.join(&file_name),
-            gzip(html.replace(WEB_HASH_PLACEHOLDER, hash).as_bytes()),
+            gzip(
+                html.replace(WEB_HASH_PLACEHOLDER, hash)
+                    .replace(UI_HASH_PLACEHOLDER, &ui_asset_hash)
+                    .as_bytes(),
+            ),
         )
         .expect("Failed to write web page.");
         code.push_str(&format!(
@@ -325,11 +334,13 @@ fn generate_locale_code(
     }
 
     let hash = hasher.finalize().to_hex();
+    let ui_hash = ui_asset_hash(templates_dir);
     let web_keys = locales.keys().filter_map(|key| web_name(key)).collect();
     write_web_pages(
         templates_dir,
         out_dir,
         &hash[..WEB_HASH_LEN],
+        &ui_hash,
         &web_keys,
         &mut code,
     );
@@ -375,4 +386,56 @@ fn generate_locale_code(
     code.push_str("    )\n    .copied()\n");
     code.push_str("}\n");
     code
+}
+
+fn ui_asset_hash(templates_dir: &Path) -> String {
+    let asset_path = templates_dir.join("ui.js.min.gz");
+    println!("cargo:rerun-if-changed={}", asset_path.display());
+    let asset = fs::read(&asset_path).unwrap_or_else(|_| panic!("Failed to read {asset_path:?}"));
+    let digest = Sha256::digest(asset);
+    let hash: String = digest.iter().map(|byte| format!("{byte:02x}")).collect();
+    let hash = hash[..WEB_HASH_LEN].to_string();
+
+    let hash_path = templates_dir.join("ui.hash");
+    println!("cargo:rerun-if-changed={}", hash_path.display());
+    let recorded = fs::read_to_string(&hash_path)
+        .unwrap_or_else(|_| panic!("Failed to read {hash_path:?}"))
+        .trim()
+        .to_string();
+    assert_eq!(
+        recorded, hash,
+        "ui.hash is stale; run resources/scripts/update_ui_hash.py"
+    );
+
+    hash
+}
+
+fn write_webui_constants(repo_root: &Path, out_dir: &Path) {
+    let bundle_path = repo_root.join("resources/webui.zip");
+    let checksum_path = repo_root.join("resources/webui.zip.sha256");
+    println!("cargo:rerun-if-changed={}", bundle_path.display());
+    println!("cargo:rerun-if-changed={}", checksum_path.display());
+
+    let bundle =
+        fs::read(&bundle_path).unwrap_or_else(|_| panic!("Failed to read {bundle_path:?}"));
+    let digest = Sha256::digest(bundle);
+    let hash: String = digest.iter().map(|byte| format!("{byte:02x}")).collect();
+    let recorded = fs::read_to_string(&checksum_path)
+        .unwrap_or_else(|_| panic!("Failed to read {checksum_path:?}"));
+    let recorded = recorded.split_whitespace().next().unwrap_or_default();
+    assert_eq!(
+        recorded, hash,
+        "resources/webui.zip.sha256 is stale; regenerate it after updating webui.zip"
+    );
+
+    fs::write(
+        out_dir.join("webui.rs"),
+        format!(
+            "pub const WEBUI_URL: &str = concat!(\
+             \"https://github.com/wwx0wwx/one-mail-pro/releases/download/v\",\
+             env!(\"CARGO_PKG_VERSION\"),\"/webui.zip\");\n\
+             pub const WEBUI_SHA256: &str = \"{hash}\";\n"
+        ),
+    )
+    .expect("Failed to write generated webui constants.");
 }

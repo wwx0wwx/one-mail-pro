@@ -1,6 +1,6 @@
 <p align="center">
     <a href="https://github.com/wwx0wwx/one-mail-pro">
-    <img src="./img/logo-red.svg" height="150" alt="OnemailPro">
+    <img src="./img/logo.svg" height="120" alt="OnemailPro">
     </a>
 </p>
 
@@ -49,7 +49,7 @@ Key features:
   - IMAP:
     * [IMAP4rev2](https://datatracker.ietf.org/doc/html/rfc9051) and [IMAP4rev1](https://datatracker.ietf.org/doc/html/rfc3501) server.
     * [ManageSieve](https://datatracker.ietf.org/doc/html/rfc5804) server.
-    * Numerous [extensions](https://github.com/wwx0wwx/one-mail-pro/blob/main/README.md) supported.
+    * Numerous [extensions](https://stalw.art/docs/development/rfcs#imap4-and-extensions) supported.
   - POP3:
     - [POP3](https://datatracker.ietf.org/doc/html/rfc1939) server.
     - [STLS](https://datatracker.ietf.org/doc/html/rfc2595) and [SASL](https://datatracker.ietf.org/doc/html/rfc5034) support as well as other [extensions](https://datatracker.ietf.org/doc/html/rfc2449).
@@ -118,7 +118,7 @@ Key features:
   - Automated blocking of IP addresses that attack, abuse or scan the server for exploits.
   - SSRF protection for outbound requests.
   - Rate limiting.
-  - Security audited (read the [report](https://github.com/wwx0wwx/one-mail-pro)).
+  - Security audited (read the [report](https://stalw.art/blog/security-audit)).
   - Memory safe (thanks to Rust).
 - **Scalable and fault-tolerant**:
   - Designed to handle growth seamlessly, from small setups to large-scale deployments of thousands of nodes.
@@ -185,7 +185,17 @@ cd one-mail-pro
 cargo build --release -p onemailpro
 ```
 
-No license key is required. On first start with a missing configuration file, OnemailPro enters bootstrap mode on port `8080` and prints a temporary administrator password to the logs.
+No license key is required. On first start with a missing configuration file, OnemailPro enters bootstrap mode on `127.0.0.1:8080` and prints a temporary administrator password to the logs. For a remote installer, use an SSH tunnel or set `ONEMAILPRO_RECOVERY_MODE_BIND=0.0.0.0` before starting the service.
+
+The bundled WebUI is an administration and account console. Reading, composing and searching mail is done through JMAP, IMAP or an Exchange-compatible client.
+
+### Reverse proxy and DNS notes
+
+- OnemailPro's default listener set includes HTTPS on `443`. When Nginx, Caddy, Traefik or another proxy owns public port `443`, disable or move the OnemailPro HTTPS listener and keep the proxy pointed at the loopback HTTP listener.
+- Set the public IP's PTR record to the mail hostname (for example, `mail.example.com`).
+- Publish `_mta-sts`, `mta-sts`, `autoconfig`, `autodiscover`, TLSA and DKIM records before advertising those services.
+- DANE requires a DNSSEC-signed zone and a DNSSEC-validating resolver. OnemailPro disables DANE when its resolver cannot validate DNSSEC.
+- Set `ONEMAILPRO_DEFAULT_TIME_ZONE` to an IANA zone when accounts and polls without an explicit time zone should not use the host's system time zone.
 
 ## Support
 

@@ -27,7 +27,7 @@ use rustls::{
 use socket2::SockRef;
 use std::{
     iter,
-    net::{IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr as StdSocketAddr},
+    net::{IpAddr, Ipv4Addr, SocketAddr as StdSocketAddr},
     sync::Arc,
 };
 use store::registry::{RegistryObject, bootstrap::Bootstrap};
@@ -48,7 +48,7 @@ pub fn recovery_mode_addr() -> StdSocketAddr {
                 "Invalid ONEMAILPRO_RECOVERY_MODE_BIND value {ip:?}: expected an IP address."
             ))
         }),
-        None => IpAddr::V6(Ipv6Addr::UNSPECIFIED),
+        None => IpAddr::V4(Ipv4Addr::LOCALHOST),
     };
     let port = match std::env::var("ONEMAILPRO_RECOVERY_MODE_PORT")
         .ok()

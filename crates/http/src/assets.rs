@@ -26,7 +26,8 @@ pub(crate) use i18n::{
 };
 
 const VISITOR_PAGE_POLICY: &str = "default-src 'self'; img-src 'self' data: https:; \
-    style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; object-src 'none'; \
+    style-src 'self' 'unsafe-inline'; script-src 'self' https://static.cloudflareinsights.com; \
+    connect-src 'self' https://cloudflareinsights.com; object-src 'none'; \
     base-uri 'none'; form-action 'self'; frame-ancestors 'none'";
 
 pub(crate) fn visitor_page(body: &'static [u8]) -> HttpResponse {
@@ -42,6 +43,27 @@ pub(crate) fn visitor_page_with_status(status: StatusCode, body: &'static [u8]) 
         .with_header(CONTENT_SECURITY_POLICY, VISITOR_PAGE_POLICY)
         .with_no_store()
         .with_binary_body(body)
+}
+
+pub(crate) fn favicon() -> HttpResponse {
+    HttpResponse::new(StatusCode::OK)
+        .with_content_type("image/x-icon")
+        .with_no_cache()
+        .with_binary_body(template!("favicon.ico").as_slice())
+}
+
+pub(crate) fn logo() -> HttpResponse {
+    HttpResponse::new(StatusCode::OK)
+        .with_content_type("image/svg+xml")
+        .with_no_cache()
+        .with_binary_body(template!("logo.svg").as_slice())
+}
+
+pub(crate) fn logo_dark() -> HttpResponse {
+    HttpResponse::new(StatusCode::OK)
+        .with_content_type("image/svg+xml")
+        .with_no_cache()
+        .with_binary_body(template!("logo-dark.svg").as_slice())
 }
 
 const UI_ASSET_PREFIX: &str = concat!(

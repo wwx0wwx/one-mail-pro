@@ -8,10 +8,8 @@
     root.classList.add('l10n-pending');
     var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 
-    var LOGO = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="95 84 500 90" role="img" aria-label="OnemailPro">'
-        + '<text class="wordmark" x="215" y="155" font-family="Inter, Arial, Helvetica, sans-serif" font-size="56" font-weight="700">OnemailPro</text>'
-        + '<path class="symbol" d="M149.1 84.7h-4.8l-44.8 25.9v8.3l44.8 25.9h4.8l44.8-25.9v-8.3l-44.8-25.9zm32.9 30h-35.3V94.4l35.3 20.3zm-35.3 20.4-35.3-20.4 27-15.6v20.2l6.3 3.6h22.9l-20.9 12.2zM99.5 129.9v11l44.8 25.9h4.8l44.8-25.9v-11l-47.2 27.3zM187.3 166.8l6.6-3.8v-11l-25.7 14.8zM99.5 163l6.6 3.8h19.1L99.5 152z"/>'
-        + '</svg>';
+    var LOGO = '<img class="logo-light" src="/logo.svg" alt="OnemailPro">'
+        + '<img class="logo-dark" src="/logo-dark.svg" alt="OnemailPro">';
 
     function readStore() {
         try {

@@ -116,12 +116,22 @@ fn parse_node(node: &[u8]) -> Option<IpAddr> {
                 .map(IpAddr::V6)
         })?
         .to_canonical();
-    (!is_loopback_claim(ip)).then_some(ip)
+    Some(ip)
 }
 
-fn is_loopback_claim(ip: IpAddr) -> bool {
-    ip.is_loopback()
-        || matches!(ip, IpAddr::V6(ip) if matches!(ip.octets(), [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 127, ..]))
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::net::{Ipv4Addr, Ipv6Addr};
+
+    #[test]
+    fn accepts_loopback_forwarded_nodes() {
+        assert_eq!(
+            parse_node(b"127.0.0.1"),
+            Some(IpAddr::V4(Ipv4Addr::LOCALHOST))
+        );
+        assert_eq!(parse_node(b"::1"), Some(IpAddr::V6(Ipv6Addr::LOCALHOST)));
+    }
 }
 
 struct RSplitUnquoted<'x> {
