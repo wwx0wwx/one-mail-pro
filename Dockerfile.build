@@ -58,6 +58,7 @@ RUN cargo chef prepare --recipe-path recipe.json
 FROM base AS builder
 WORKDIR /app
 COPY --from=planner /app/recipe.json recipe.json
+COPY vendor /app/vendor
 ARG TARGET
 ARG BUILD_ENV
 ARG GLIBC_VERSION=2.28
