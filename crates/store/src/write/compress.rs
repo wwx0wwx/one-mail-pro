@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2020 OnemailPro
  *
  * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
  */
@@ -20,20 +20,33 @@ pub const COMPRESS_WATERMARK: usize = 256;
 pub const COMPRESS_WATERMARK_DICTIONARY: usize = 64;
 pub const MAX_ARCHIVE_SIZE: usize = 64 * 1024 * 1024;
 
-const DICTIONARIES: [&[u8]; 6] = [
-    include_bytes!("../../../../resources/zstd/common-v1.dict"),
-    include_bytes!("../../../../resources/zstd/email-v1.dict"),
-    include_bytes!("../../../../resources/zstd/calendar-v1.dict"),
-    include_bytes!("../../../../resources/zstd/contact-v1.dict"),
-    include_bytes!("../../../../resources/zstd/sieve-v1.dict"),
-    include_bytes!("../../../../resources/zstd/term-v1.dict"),
-];
+const EMAIL_V1_DICTIONARY: &[u8] = include_bytes!("../../../../resources/zstd/email-v1.dict.zst");
+const SIEVE_V1_DICTIONARY: &[u8] = include_bytes!("../../../../resources/zstd/sieve-v1.dict.zst");
+const EMAIL_V1_SIZE: usize = 114179;
+const SIEVE_V1_SIZE: usize = 65536;
 
-const ALL_DICTIONARIES: [Dictionary; DICTIONARIES.len()] = [
+static DICTIONARIES: LazyLock<Vec<Vec<u8>>> = LazyLock::new(|| {
+    vec![
+        include_bytes!("../../../../resources/zstd/common-v1.dict").to_vec(),
+        zstd::bulk::decompress(EMAIL_V1_DICTIONARY, EMAIL_V1_SIZE)
+            .expect("email-v1 compression dictionary is corrupt"),
+        include_bytes!("../../../../resources/zstd/email-v2.dict").to_vec(),
+        include_bytes!("../../../../resources/zstd/calendar-v1.dict").to_vec(),
+        include_bytes!("../../../../resources/zstd/contact-v1.dict").to_vec(),
+        zstd::bulk::decompress(SIEVE_V1_DICTIONARY, SIEVE_V1_SIZE)
+            .expect("sieve-v1 compression dictionary is corrupt"),
+        include_bytes!("../../../../resources/zstd/sieve-v2.dict").to_vec(),
+        include_bytes!("../../../../resources/zstd/term-v1.dict").to_vec(),
+    ]
+});
+
+const ALL_DICTIONARIES: [Dictionary; 8] = [
     Dictionary::Common,
+    Dictionary::Email,
     Dictionary::Email,
     Dictionary::Calendar,
     Dictionary::Contact,
+    Dictionary::Sieve,
     Dictionary::Sieve,
     Dictionary::Term,
 ];
@@ -67,11 +80,11 @@ impl Dictionary {
     fn index(self) -> usize {
         match self {
             Dictionary::Common => 0,
-            Dictionary::Email => 1,
-            Dictionary::Calendar => 2,
-            Dictionary::Contact => 3,
-            Dictionary::Sieve => 4,
-            Dictionary::Term => 5,
+            Dictionary::Email => 2,
+            Dictionary::Calendar => 3,
+            Dictionary::Contact => 4,
+            Dictionary::Sieve => 6,
+            Dictionary::Term => 7,
         }
     }
 
@@ -97,7 +110,7 @@ static ENCODER_DICTIONARIES: LazyLock<Vec<EncoderDictionary<'static>>> = LazyLoc
     DICTIONARIES
         .iter()
         .zip(ALL_DICTIONARIES)
-        .map(|(dict, dictionary)| EncoderDictionary::copy(dict, dictionary.level()))
+        .map(|(dict, dictionary)| EncoderDictionary::copy(dict.as_slice(), dictionary.level()))
         .collect()
 });
 
@@ -105,12 +118,12 @@ static DECODER_DICTIONARIES: LazyLock<Vec<(u32, DecoderDictionary<'static>)>> =
     LazyLock::new(|| {
         let mut dictionaries: Vec<(u32, DecoderDictionary<'static>)> =
             Vec::with_capacity(DICTIONARIES.len());
-        for dict in DICTIONARIES {
-            let id = get_dict_id_from_dict(dict)
+        for dict in DICTIONARIES.iter() {
+            let id = get_dict_id_from_dict(dict.as_slice())
                 .expect("shipped compression dictionary carries no identifier")
                 .get();
             if !dictionaries.iter().any(|(known, _)| *known == id) {
-                dictionaries.push((id, DecoderDictionary::copy(dict)));
+                dictionaries.push((id, DecoderDictionary::copy(dict.as_slice())));
             }
         }
         dictionaries
@@ -121,7 +134,7 @@ pub fn init() {
     LazyLock::force(&DECODER_DICTIONARIES);
 }
 
-const CODEC_SLOTS: usize = DICTIONARIES.len() + 1;
+const CODEC_SLOTS: usize = 9;
 
 thread_local! {
     static COMPRESSORS: RefCell<[Option<Compressor<'static>>; CODEC_SLOTS]> =
@@ -232,4 +245,34 @@ pub fn decompress_into(frame: &[u8], output: &mut Vec<u8>, limit: usize) -> std:
         decompressor.decompress_to_buffer(frame, output)
     })
     .map(|_| ())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn legacy_and_current_dictionaries_round_trip() {
+        let input = b"legacy message body with headers, addresses and routing metadata";
+
+        let mut legacy = Compressor::with_prepared_dictionary(&EncoderDictionary::copy(
+            &DICTIONARIES[1],
+            COMPRESSION_LEVEL,
+        ))
+        .unwrap();
+        legacy
+            .set_parameter(CParameter::ChecksumFlag(true))
+            .unwrap();
+        legacy
+            .set_parameter(CParameter::ContentSizeFlag(true))
+            .unwrap();
+        let mut legacy_frame = Vec::with_capacity(compress_bound(input.len()));
+        legacy.compress_to_buffer(input, &mut legacy_frame).unwrap();
+        assert_eq!(get_dict_id_from_frame(&legacy_frame).unwrap().get(), 40287);
+        assert_eq!(decompress(&legacy_frame).unwrap(), input);
+
+        let current_frame = compress(Some(Dictionary::Email), input, 0).unwrap();
+        assert_eq!(get_dict_id_from_frame(&current_frame).unwrap().get(), 40288);
+        assert_eq!(decompress(&current_frame).unwrap(), input);
+    }
 }

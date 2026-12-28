@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2020 OnemailPro
  *
  * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
  */
@@ -336,7 +336,7 @@ impl DavAclHandler for Server {
         }
         let mut grants = Vec::with_capacity(acl.aces.len());
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 OnemailPro
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         let mut owner_tenant_id = None;
@@ -491,7 +491,7 @@ impl DavAclHandler for Server {
                 })?;
 
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 OnemailPro
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             {

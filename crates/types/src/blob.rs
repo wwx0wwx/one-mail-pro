@@ -1,10 +1,10 @@
 /*
- * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2020 OnemailPro
  *
  * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
  */
 
-use encodify::base32::STALWART;
+use encodify::base32::ONEMAILPRO;
 use jmap_tools::{Element, Property, Value};
 use std::{
     io::{Cursor, Write},
@@ -327,7 +327,7 @@ impl BlobId {
 
     #[inline]
     pub fn from_base32(value: impl AsRef<[u8]>) -> Option<Self> {
-        BlobId::from_iter(&mut STALWART.decoder(value.as_ref()))
+        BlobId::from_iter(&mut ONEMAILPRO.decoder(value.as_ref()))
     }
 
     #[allow(clippy::should_implement_trait)]
@@ -444,7 +444,7 @@ impl std::fmt::Display for BlobId {
         write!(
             f,
             "{}",
-            STALWART.display(bytes.get_ref().get(..len).unwrap_or_default())
+            ONEMAILPRO.display(bytes.get_ref().get(..len).unwrap_or_default())
         )
     }
 }

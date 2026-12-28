@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2020 OnemailPro
  *
  * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
  */
@@ -57,7 +57,7 @@ impl Server {
         match account {
             Account::User(account) => {
                 // SPDX-SnippetBegin
-                // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+                // SPDX-FileCopyrightText: 2020 OnemailPro
                 // SPDX-License-Identifier: LicenseRef-SEL
                 #[cfg(feature = "enterprise")]
                 let tenant_id = account.member_tenant_id.map(|t| t.id() as u32);
@@ -146,7 +146,7 @@ impl Server {
                     credential_version,
                     account_id,
                     // SPDX-SnippetBegin
-                    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+                    // SPDX-FileCopyrightText: 2020 OnemailPro
                     // SPDX-License-Identifier: LicenseRef-SEL
                     #[cfg(feature = "enterprise")]
                     tenant_id,
@@ -164,7 +164,7 @@ impl Server {
                 roles,
                 permissions,
                 // SPDX-SnippetBegin
-                // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+                // SPDX-FileCopyrightText: 2020 OnemailPro
                 // SPDX-License-Identifier: LicenseRef-SEL
                 #[cfg(feature = "enterprise")]
                 member_tenant_id,
@@ -175,7 +175,7 @@ impl Server {
                 roles,
                 permissions,
                 // SPDX-SnippetBegin
-                // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+                // SPDX-FileCopyrightText: 2020 OnemailPro
                 // SPDX-License-Identifier: LicenseRef-SEL
                 #[cfg(feature = "enterprise")]
                 member_tenant_id,
@@ -186,7 +186,7 @@ impl Server {
                     .role_ids()
                     .unwrap_or(self.core.network.security.default_role_ids_group.as_slice());
                 // SPDX-SnippetBegin
-                // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+                // SPDX-FileCopyrightText: 2020 OnemailPro
                 // SPDX-License-Identifier: LicenseRef-SEL
                 #[cfg(feature = "enterprise")]
                 let tenant_id = member_tenant_id.map(|t| t.id() as u32);
@@ -206,7 +206,7 @@ impl Server {
                     credential_version: 0,
                     account_id,
                     // SPDX-SnippetBegin
-                    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+                    // SPDX-FileCopyrightText: 2020 OnemailPro
                     // SPDX-License-Identifier: LicenseRef-SEL
                     #[cfg(feature = "enterprise")]
                     tenant_id,
@@ -608,7 +608,7 @@ impl AccessToken {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 OnemailPro
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     #[inline(always)]
@@ -658,7 +658,7 @@ impl AccessToken {
 
     pub fn may_query_any_account(&self) -> bool {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 OnemailPro
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if self.inner.tenant_id.is_some() {
@@ -772,7 +772,7 @@ impl AccessToken {
                     scopes: scopes.into_boxed_slice(),
                     account_id: old_inner.account_id,
                     // SPDX-SnippetBegin
-                    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+                    // SPDX-FileCopyrightText: 2020 OnemailPro
                     // SPDX-License-Identifier: LicenseRef-SEL
                     #[cfg(feature = "enterprise")]
                     tenant_id: old_inner.tenant_id,
@@ -951,7 +951,7 @@ impl AccessToken {
         ChangedBy {
             account_id: self.account_id(),
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 OnemailPro
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             tenant_id: self.tenant_id(),
@@ -983,7 +983,7 @@ impl AccessToken {
             inner: Arc::new(AccessTokenInner {
                 account_id,
                 // SPDX-SnippetBegin
-                // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+                // SPDX-FileCopyrightText: 2020 OnemailPro
                 // SPDX-License-Identifier: LicenseRef-SEL
                 #[cfg(feature = "enterprise")]
                 tenant_id: Default::default(),
@@ -1022,7 +1022,7 @@ impl AccessTokenInner {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 OnemailPro
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     pub fn with_tenant_id(mut self, tenant_id: Option<u32>) -> Self {
@@ -1081,7 +1081,7 @@ impl AccessTokenInner {
         AccessTokenInner {
             account_id: RECOVERY_ADMIN_ID,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 OnemailPro
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             tenant_id: Default::default(),
@@ -1203,7 +1203,7 @@ fn hash_account(account: &Account) -> u64 {
     match account {
         Account::User(account) => {
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 OnemailPro
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             account.member_tenant_id.hash(&mut s);
@@ -1238,7 +1238,7 @@ fn hash_account(account: &Account) -> u64 {
             roles,
             permissions,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 OnemailPro
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id,
@@ -1249,7 +1249,7 @@ fn hash_account(account: &Account) -> u64 {
             roles,
             permissions,
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 OnemailPro
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id,
@@ -1257,7 +1257,7 @@ fn hash_account(account: &Account) -> u64 {
             ..
         }) => {
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 OnemailPro
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             member_tenant_id.hash(&mut s);

@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2020 OnemailPro
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
@@ -179,7 +179,7 @@ async fn target_account(
         Err(err) => return Err(err),
     };
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 OnemailPro
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     if caller

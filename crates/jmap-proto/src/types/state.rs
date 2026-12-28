@@ -1,10 +1,10 @@
 /*
- * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2020 OnemailPro
  *
  * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
  */
 
-use encodify::base32::STALWART;
+use encodify::base32::ONEMAILPRO;
 use std::{
     borrow::Cow,
     fmt::{self, Write},
@@ -46,13 +46,13 @@ impl State {
         match it.next()? {
             b'n' => Some(State::Initial),
             b's' => {
-                let mut reader = STALWART.decoder_from_iter(it);
+                let mut reader = ONEMAILPRO.decoder_from_iter(it);
                 reader
                     .next_leb128::<ChangeId>()
                     .map(|change_id| (change_id != 0).then_some(change_id).into())
             }
             b'r' => {
-                let mut it = STALWART.decoder_from_iter(it);
+                let mut it = ONEMAILPRO.decoder_from_iter(it);
 
                 if let (Some(from_id), Some(to_id), Some(items_sent)) = (
                     it.next_leb128::<ChangeId>(),
@@ -168,7 +168,7 @@ impl fmt::Display for State {
         write!(
             f,
             "{}",
-            STALWART.display(bytes.get_ref().get(..len).unwrap_or_default())
+            ONEMAILPRO.display(bytes.get_ref().get(..len).unwrap_or_default())
         )
     }
 }

@@ -1,11 +1,11 @@
 /*
- * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2020 OnemailPro
  *
  * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
  */
 
 use crate::DocumentId;
-use encodify::base32::{STALWART, U64Text};
+use encodify::base32::{ONEMAILPRO, U64Text};
 use jmap_tools::{Element, Property, Value};
 use std::{ops::Deref, str::FromStr};
 
@@ -36,7 +36,7 @@ impl FromStr for Id {
     type Err = ();
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
-        STALWART.decode_u64(s).map(Id).map_err(|_| ())
+        ONEMAILPRO.decode_u64(s).map(Id).map_err(|_| ())
     }
 }
 
@@ -60,7 +60,7 @@ impl Id {
     }
 
     pub fn text(&self) -> U64Text {
-        STALWART.encode_u64(self.0)
+        ONEMAILPRO.encode_u64(self.0)
     }
 
     #[inline(always)]

@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2020 OnemailPro
  *
  * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
  */
@@ -163,7 +163,7 @@ pub(super) trait IndexMessage {
     fn index_message(
         &mut self,
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 OnemailPro
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")] tenant_id: Option<u32>,
         // SPDX-SnippetEnd

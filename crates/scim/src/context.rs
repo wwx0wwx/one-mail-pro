@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2020 OnemailPro
  *
  * SPDX-License-Identifier: LicenseRef-SEL
  */
@@ -268,7 +268,7 @@ impl ScimContext<'_> {
                 let mut invalidator = CacheInvalidationBuilder::default();
                 invalidator.process_update(id, old_object, object);
                 // SPDX-SnippetBegin
-                // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+                // SPDX-FileCopyrightText: 2020 OnemailPro
                 // SPDX-License-Identifier: LicenseRef-SEL
                 #[cfg(feature = "enterprise")]
                 self.server

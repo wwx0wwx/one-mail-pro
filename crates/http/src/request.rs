@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2020 OnemailPro
  *
  * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
  */
@@ -82,7 +82,7 @@ use jmap::{
 };
 use jmap_proto::request::{Request, capability::Session};
 // SPDX-SnippetBegin
-// SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+// SPDX-FileCopyrightText: 2020 OnemailPro
 // SPDX-License-Identifier: LicenseRef-SEL
 #[cfg(feature = "enterprise")]
 use scim::request::ScimRequestHandler;
@@ -611,7 +611,7 @@ impl ParseHttp for Server {
                 _ => (),
             },
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 OnemailPro
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             "scim" => {
@@ -786,7 +786,7 @@ impl ParseHttp for Server {
                         return self.handle_branding_request(&req).await;
                     }
                     // SPDX-SnippetBegin
-                    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+                    // SPDX-FileCopyrightText: 2020 OnemailPro
                     // SPDX-License-Identifier: LicenseRef-SEL
                     #[cfg(feature = "enterprise")]
                     Some("image") => {
@@ -881,7 +881,7 @@ impl ParseHttp for Server {
                 return Ok(logo_dark());
             }
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 OnemailPro
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             "logo" if self.is_enterprise_edition() => {

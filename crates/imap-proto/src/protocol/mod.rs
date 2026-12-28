@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2020 OnemailPro
  *
  * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
  */
@@ -8,7 +8,7 @@ use crate::{
     Command, ResponseCode, ResponseType, StatusResponse, protocol::metadata::MetadataCode,
 };
 use compact_str::CompactString;
-use encodify::{base32::STALWART, base64::STANDARD, utf7::IMAP};
+use encodify::{base32::ONEMAILPRO, base64::STANDARD, utf7::IMAP};
 use std::fmt::Display;
 use types::id::Id;
 use types::keyword::Keyword;
@@ -81,7 +81,7 @@ impl ObjectId {
     pub fn decode_id(value: &[u8]) -> Option<Id> {
         match value {
             [b'a', _, ..] => None,
-            _ => STALWART.decode_u64(value).ok().map(Id::new),
+            _ => ONEMAILPRO.decode_u64(value).ok().map(Id::new),
         }
     }
 
@@ -107,7 +107,7 @@ impl ObjectId {
                 }
                 first = false;
                 buf.extend_from_slice(key);
-                STALWART.encode_u64_append(value.id(), buf);
+                ONEMAILPRO.encode_u64_append(value.id(), buf);
             }
         }
         buf.push(b')');

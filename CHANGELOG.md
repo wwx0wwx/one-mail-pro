@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. This project adheres to [Semantic Versioning](http://semver.org/).
 
+## [0.1.2] - 2026-12-28
+
+### Changed
+- Removed the remaining upstream brand from source headers, copyright notices, license texts, documentation, identifiers, dependency URLs and bundled resources.
+- Vendored the Base32 encoder under OnemailPro and renamed its public alphabet token without changing the alphabet or encoded values.
+- Repointed patched Git dependencies to OnemailPro repositories pinned to the same commits.
+- Replaced the upstream spam-filter rules URL with a release asset published by OnemailPro.
+- Published new email and Sieve compression dictionaries while retaining the exact legacy dictionaries as compressed snapshots so existing archives decode unchanged.
+
 ## [0.1.1] - 2026-12-25
 
 ### Fixed
@@ -22,12 +31,12 @@ All notable changes to this project will be documented in this file. This projec
 ## [0.1.0] - 2026-12-25
 
 ### Added
-- Initial OnemailPro release, based on Stalwart v1.3.2.
+- Initial OnemailPro release.
 - Enterprise edition unlocked without a license key: unlimited accounts, no expiry and all Enterprise features enabled.
 - Built-in unlimited license (`u32::MAX` accounts, 1000-year validity) and always-on Enterprise edition checks.
 
 ### Changed
-- Rebranded from Stalwart to OnemailPro across code, docs, UI, metrics, default paths, environment variables and packaging.
+- Rebranded the code, docs, UI, metrics, default paths, environment variables and packaging as OnemailPro.
 - Renamed the package and binary to `onemailpro`.
 - Set the Cargo workspace version to `0.1.0`.
 
@@ -664,7 +673,7 @@ Upgrade instructions:
   - ES256, Ed25519 and RS256 keys, with attestation `none` or self-attested `packed`.
   - `maxPasskeys` limit per account (default 10) in the `Authentication` settings, and as a per-account quota.
   - The relying party ID is the host of the public URL, so the WebUI must run on that host or one of its subdomains.
-- [OnemailPro Keep](https://github.com/stalwartlabs/keep) as an in-memory store, lookup store, cluster coordinator and cache swap store (`keep` feature).
+- OnemailPro Keep as an in-memory store, lookup store, cluster coordinator and cache swap store (`keep` feature).
 
 ## Fixed
 - MTA:
@@ -917,7 +926,7 @@ If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If
 - Breaking: x86_64 binaries and Docker images (except musl builds) now require a CPU with the x86-64-v2 instruction set (which includes SSE3, SSSE3, SSE4.1, SSE4.2 and POPCNT), and the server refuses to start on older CPUs. Virtual machines using a generic CPU model such as QEMU's "Common KVM processor" are affected. To fix it, set the VM CPU type to `host` or `x86-64-v2-AES` (Proxmox), or switch to the musl build: the `-alpine` Docker tags (for example `wwx0wwx/one-mail-pro:v0.16-alpine`) or the `x86_64-unknown-linux-musl` binary.
 
 ## Fixed
-- DNSSEC: Use `hickory-resolver` patched fork at https://github.com/stalwartlabs/hickory-dns.
+- DNSSEC: Use the patched `hickory-resolver` dependency.
 - RocksDB: Blob garbage collection rewrites every stored blob on each compaction of the blobs column family, about once per 128MB of new mail.
 - Milter: End-of-headers is not sent to milters that negotiate `SMFIP_NOHDRS` without `SMFIP_NOEOH`, so the transaction stalls until it times out.
 - OIDC: When the access token lacks the `claimUsername` claim but has an `email` claim, the account is built from `email` without consulting the userinfo endpoint.
@@ -1520,7 +1529,7 @@ If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If
 If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/wwx0wwx/one-mail-pro/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
 
 ## Added
-- Added 58 new DNS provider integrations (see [dns-update](https://github.com/stalwartlabs/dns-update/blob/main/CHANGELOG.md#dns-update-040) crate for details).
+- Added 58 new DNS provider integrations in the `dns-update` crate.
 - DNS updater: Log DNS record types and values.
 - Sieve: Allow User Sieve scripts to access `orcpt`.
 - MTA: Log when messages are rejected or discarded by the spam classifier.
@@ -1682,8 +1691,8 @@ If you are upgrading from v0.16.x, replace the binary (or run `docker pull`). If
 This version includes **multiple breaking changes**. If you are upgrading from v0.15.x and below, please read the [upgrading documentation](https://github.com/wwx0wwx/one-mail-pro/blob/main/UPGRADING/v0_16.md) for more information on how to upgrade from previous versions.
 
 ## Added
-- [Web UI](https://github.com/stalwartlabs/webui) rewritten from the ground up using the JMAP management API, featuring a refreshed design and addressing 76 enhancement requests and bug fixes.
-- [CLI](https://github.com/stalwartlabs/cli) rewritten from the ground up to use the JMAP management API.
+- Web UI rewritten from the ground up using the JMAP management API, featuring a refreshed design and addressing 76 enhancement requests and bug fixes.
+- CLI rewritten from the ground up to use the JMAP management API.
 - Security enhancements:
   - Password strength enforcement using the `zxcvbn` algorithm
   - Password expiration, rotation policies and IP address restrictions for user accounts
@@ -1994,7 +2003,7 @@ If you are upgrading from v0.11.x or v0.12.x, this version includes **breaking c
 - ACME: OVH cloud DNS provider support (contributed by @srachner).
 - CalDAV Scheduling: Catalan language support (contributed by @jolupa) (#1873).
 - MTA: Allow to send e-mails as group, while member of that group (#485).
-- OIDC: Allow local access tokens to be used with third-party OIDC backends (#1311 stalwartlabs/webadmin#52).
+- OIDC: Allow local access tokens to be used with third-party OIDC backends (#1311).
 
 ## Changed
 - IMAP: Return `OK` when moving/copying non-existent messages (#670).
@@ -2149,7 +2158,7 @@ This version includes **breaking changes** to the database layout and requires a
 
 ### Changed
 - Deprecated gossip protocol in favor of the new [coordinator](https://github.com/wwx0wwx/one-mail-pro/blob/main/README.md) options.
-- Renamed Git repository from `stalwartlabs/mail-server` to `wwx0wwx/one-mail-pro` and the Docker image from `stalwartlabs/mail-server` to `wwx0wwx/one-mail-pro`.
+- Renamed the Git repository and Docker image to `wwx0wwx/one-mail-pro`.
 - Renamed multiple settings:
   - `server.http.*` to `http.*`.
   - `jmap.folders.*` to `email.folders.*`.

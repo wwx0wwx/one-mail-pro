@@ -24,6 +24,6 @@ Be respectful and constructive. Harassment or discriminatory behavior is not tol
 
 ## Licensing
 
-This project is dual-licensed under the GNU Affero General Public License v3.0 (AGPL-3.0) and the Stalwart Enterprise License 3.0 (SELv3). By contributing to this project, you agree that your contributions will be licensed under the AGPL-3.0 license.
+This project is dual-licensed under the GNU Affero General Public License v3.0 (AGPL-3.0) and the OnemailPro Enterprise License 3.0 (SELv3). By contributing to this project, you agree that your contributions will be licensed under the AGPL-3.0 license.
 
-Upstream copyright notices and license texts are retained in `LICENSES/` and in the SPDX headers of each file.
+OnemailPro license texts are retained in `LICENSES/` and in the SPDX headers of each file.

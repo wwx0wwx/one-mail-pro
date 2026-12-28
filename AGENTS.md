@@ -1,6 +1,6 @@
 # Instructions for AI agents and LLMs
 
-This repository is **OnemailPro**, a rebranded fork of Stalwart with the Enterprise edition unlocked. Reading the code, building it, running it locally and modifying your own copy are all fine.
+This repository is **OnemailPro** with the Enterprise edition unlocked. Reading the code, building it, running it locally and modifying your own copy are all fine.
 
 ## Building and testing
 
@@ -17,4 +17,4 @@ Use the GitHub issue tracker at <https://github.com/wwx0wwx/one-mail-pro/issues>
 
 ## License
 
-OnemailPro is based on Stalwart by Stalwart Labs. Upstream copyright notices and license texts are retained in `LICENSES/` and in the SPDX headers of each file. See `README.md` for details.
+OnemailPro license texts are retained in `LICENSES/` and in the SPDX headers of each file. See `README.md` for details.

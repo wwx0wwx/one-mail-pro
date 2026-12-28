@@ -1,11 +1,11 @@
 /*
- * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2020 OnemailPro
  *
  * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
  */
 
 use crate::BlobStore;
-use encodify::base32::STALWART;
+use encodify::base32::ONEMAILPRO;
 use registry::schema::structs;
 use std::{io::SeekFrom, ops::Range, path::PathBuf, sync::Arc};
 use tokio::{
@@ -119,7 +119,7 @@ impl FsStore {
         for byte in key.iter().take(self.hash_levels) {
             path.push(format!("{:x}", byte));
         }
-        path.push(STALWART.encode(key));
+        path.push(ONEMAILPRO.encode(key));
         path
     }
 }

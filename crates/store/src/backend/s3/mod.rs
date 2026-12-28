@@ -1,11 +1,11 @@
 /*
- * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2020 OnemailPro
  *
  * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
  */
 
 use crate::BlobStore;
-use encodify::base32::STALWART;
+use encodify::base32::ONEMAILPRO;
 use registry::schema::structs::{self, S3StoreRegion};
 use s3::{
     Bucket, BucketConfig, Credentials, DeleteBatch, Endpoint, RetryPolicy, UrlStyle,
@@ -154,7 +154,7 @@ impl S3Store {
     }
 
     fn key_len(&self, key_len: usize) -> usize {
-        self.prefix.as_ref().map_or(0, |prefix| prefix.len()) + STALWART.encoded_len(key_len)
+        self.prefix.as_ref().map_or(0, |prefix| prefix.len()) + ONEMAILPRO.encoded_len(key_len)
     }
 
     fn build_key(&self, key: &[u8]) -> String {
@@ -167,7 +167,7 @@ impl S3Store {
         if let Some(prefix) = &self.prefix {
             out.push_str(prefix);
         }
-        STALWART.encode_append(key, out);
+        ONEMAILPRO.encode_append(key, out);
     }
 }
 

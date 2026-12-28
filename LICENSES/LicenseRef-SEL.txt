@@ -1,20 +1,20 @@
-# Stalwart Enterprise License 3.0 (SELv3) Agreement
+# OnemailPro Enterprise License 3.0 (SELv3) Agreement
 
 *Last Update: December 8, 2026*
 
-**Please read this Stalwart Enterprise License Agreement ("Agreement") carefully. It is a legally binding agreement between Stalwart Labs S.L. and the business, organization or professional that purchases a Subscription, and it governs the use of the Software (defined below). The Software is licensed only for business and professional purposes and is not offered to consumers. If you accept this Agreement on behalf of a legal entity, you represent that you have authority to bind that entity. If you do not agree with this Agreement, or do not have such authority, do not use the Software.**
+**Please read this OnemailPro Enterprise License Agreement ("Agreement") carefully. It is a legally binding agreement between OnemailPro and the business, organization or professional that purchases a Subscription, and it governs the use of the Software (defined below). The Software is licensed only for business and professional purposes and is not offered to consumers. If you accept this Agreement on behalf of a legal entity, you represent that you have authority to bind that entity. If you do not agree with this Agreement, or do not have such authority, do not use the Software.**
 
-This Agreement is entered into by and between Stalwart Labs S.L., a Spanish limited liability company (*sociedad limitada*) with its registered office at Pedro Asua Kalea 69, 01008 Vitoria-Gasteiz, Spain, tax identification number (NIF) B05835616, registered in the Commercial Registry (*Registro Mercantil*) on sheet VI-00023353, electronic folio (IRUS) 1000481890164, and the Licensee.
+This Agreement is entered into by and between OnemailPro, a Spanish limited liability company (*sociedad limitada*) with its registered office at Pedro Asua Kalea 69, 01008 Vitoria-Gasteiz, Spain, tax identification number (NIF) B05835616, registered in the Commercial Registry (*Registro Mercantil*) on sheet VI-00023353, electronic folio (IRUS) 1000481890164, and the Licensee.
 
 ---
 
 ## 1. DEFINITIONS
 
-1.1. "Software" refers to the Stalwart Server Enterprise Edition software, including all its versions, updates and modifications made by or for Licensor, accompanying documentation, and related materials, but excluding the Exchange Components. The Software is self-hosted by Licensee on infrastructure that Licensee operates or controls.
+1.1. "Software" refers to the OnemailPro Server Enterprise Edition software, including all its versions, updates and modifications made by or for Licensor, accompanying documentation, and related materials, but excluding the Exchange Components. The Software is self-hosted by Licensee on infrastructure that Licensee operates or controls.
 
 1.2. "Subscription" refers to the paid access to the Software provided by Licensor to Licensee, billed on a monthly or annual basis.
 
-1.3. "Licensor" refers to Stalwart Labs S.L., the entity providing the Software.
+1.3. "Licensor" refers to OnemailPro, the entity providing the Software.
 
 1.4. "Licensee" refers to the legal entity, public body or individual acting for purposes relating to its trade, business, craft or profession that accepts this Agreement and holds a valid Subscription or a trial License Key, or that copies or modifies the Source Code under Section 5.5.
 
@@ -32,11 +32,11 @@ This Agreement is entered into by and between Stalwart Labs S.L., a Spanish limi
 
 1.11. "Business Day" refers to any day other than a Saturday, a Sunday or a public holiday in Vitoria-Gasteiz, Spain.
 
-1.12. "Community Edition" refers to the edition of Stalwart Server that Licensor makes available under an open source license and that does not require a License Key.
+1.12. "Community Edition" refers to the edition of OnemailPro Server that Licensor makes available under an open source license and that does not require a License Key.
 
 1.13. "Authorized Partner" refers to a reseller or distributor authorized by Licensor to resell Subscriptions, including a reseller appointed by such a distributor and authorized by Licensor under its agreement with that distributor.
 
-1.14. "Exchange Components" refers to the software, in source or object form, that implements on the server side the Exchange ActiveSync, Exchange Web Services, MAPI over HTTP (including its NSPI and EMSMDB interfaces), Exchange Autodiscover and Offline Address Book protocols, as published by Licensor or its affiliates in the "exchange" and "exchange-proto" components of the Stalwart Server source code repository or in any component that replaces them, together with the documentation that describes them, whether distributed with the Software or separately. The automatic configuration and Autodiscover services that the Software provides for IMAP, POP3, SMTP, JMAP, CalDAV and CardDAV clients are not Exchange Components. Microsoft and Exchange are trademarks of Microsoft Corporation and are used in this Agreement only to identify the protocols concerned.
+1.14. "Exchange Components" refers to the software, in source or object form, that implements on the server side the Exchange ActiveSync, Exchange Web Services, MAPI over HTTP (including its NSPI and EMSMDB interfaces), Exchange Autodiscover and Offline Address Book protocols, as published by Licensor or its affiliates in the "exchange" and "exchange-proto" components of the OnemailPro Server source code repository or in any component that replaces them, together with the documentation that describes them, whether distributed with the Software or separately. The automatic configuration and Autodiscover services that the Software provides for IMAP, POP3, SMTP, JMAP, CalDAV and CardDAV clients are not Exchange Components. Microsoft and Exchange are trademarks of Microsoft Corporation and are used in this Agreement only to identify the protocols concerned.
 
 ## 2. ELIGIBILITY AND END USERS
 
@@ -124,7 +124,7 @@ This Agreement is entered into by and between Stalwart Labs S.L., a Spanish limi
 
 8.2. Every Licensee with an active Subscription is entitled to Premium Support, which consists of (a) email support at the address designated by Licensor, and (b) access to the priority support area of Licensor's support portal, where requests are answered ahead of community requests. Premium Support is provided in English during Licensor's business hours (09:00 to 18:00 CET/CEST, Monday to Friday, excluding public holidays) and does not include any guaranteed response time.
 
-8.3. Licensee may purchase, with a yearly Subscription, an incident pack ("Incident Pack") or a service-level agreement plan ("SLA Plan") that provides guaranteed initial response times. The scope, response times, severity definitions and hours of each Incident Pack and SLA Plan are those published on Licensor's support plans page at https://stalw.art/support on the date of purchase, which form part of this Agreement for the term of that purchase. Licensor will provide Licensee with a copy of those terms, in a form that Licensee can store and reproduce, at the time of purchase.
+8.3. Licensee may purchase, with a yearly Subscription, an incident pack ("Incident Pack") or a service-level agreement plan ("SLA Plan") that provides guaranteed initial response times. The scope, response times, severity definitions and hours of each Incident Pack and SLA Plan are those published on Licensor's support plans page at https://github.com/wwx0wwx/one-mail-pro/issues on the date of purchase, which form part of this Agreement for the term of that purchase. Licensor will provide Licensee with a copy of those terms, in a form that Licensee can store and reproduce, at the time of purchase.
 
 8.4. If Licensor fails to meet the initial response time of a Severity 1 or Severity 2 request under an SLA Plan, Licensee shall be entitled to a service credit equal to five percent (5%) of the annual fee of that SLA Plan for each such failure, up to a maximum of twenty-five percent (25%) of that fee per subscription year, applied to Licensee's next invoice. If Licensor fails to meet three (3) or more such response times within any period of twelve (12) consecutive months, Licensee may terminate the SLA Plan and receive a prorated refund of the unused portion of its fee. Without prejudice to Section 12.3, the service credits and the termination right set forth in this Section 8.4 are Licensee's sole and exclusive remedies for any failure to meet a response time.
 
@@ -198,7 +198,7 @@ This Agreement is entered into by and between Stalwart Labs S.L., a Spanish limi
 
 14.1. The Software is self-hosted by Licensee. As between the parties, Licensee, acting as controller or as processor on behalf of its tenants, is solely responsible for all data stored and processed within its deployment of the Software, including any personal data of its End Users or tenants. Licensor has no access to that data unless Licensee grants it.
 
-14.2. Licensor acts as controller of the personal data it collects to manage Subscriptions, License Keys, billing and support accounts, including the domain name, License Key credentials and IP address that the Software sends when Licensee enables the automatic retrieval of renewed License Keys. That processing is described in Licensor's Privacy Policy, available at https://stalw.art/legal/privacy.
+14.2. Licensor acts as controller of the personal data it collects to manage Subscriptions, License Keys, billing and support accounts, including the domain name, License Key credentials and IP address that the Software sends when Licensee enables the automatic retrieval of renewed License Keys. That processing is described in Licensor's Privacy Policy, available at https://github.com/wwx0wwx/one-mail-pro.
 
 14.3. If Licensor processes personal data on behalf of Licensee, for example where Licensee grants Licensor access to its deployment for support purposes, Licensor acts as processor and the parties shall enter into a data processing agreement that meets the requirements of Article 28(3) of the General Data Protection Regulation (Regulation (EU) 2016/679, "GDPR") before that processing begins. Licensee shall not give Licensor access to personal data in its deployment until such an agreement is in place.
 
@@ -278,11 +278,10 @@ If any provision of this Agreement is held to be invalid or unenforceable, the r
 
 ## 25. CONTACT INFORMATION
 
-If you have any questions about this Agreement, please contact Stalwart Labs S.L. at:
+If you have any questions about this Agreement, please contact OnemailPro at:
 
-Stalwart Labs S.L.
+OnemailPro
 Pedro Asua Kalea 69
 01008 Vitoria-Gasteiz
 Spain
-hello@stalw.art
-https://stalw.art/contact
+https://github.com/wwx0wwx/one-mail-pro/issues

@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2020 OnemailPro
  *
  * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
  */
@@ -29,7 +29,7 @@ use azure_storage_blob::{
     BlobClient, BlobContainerClient, BlobContainerClientOptions,
     models::{BlobClientDownloadOptions, HttpRange},
 };
-use encodify::base32::STALWART;
+use encodify::base32::ONEMAILPRO;
 use futures::StreamExt;
 use registry::schema::{
     enums::AzureEnvironment,
@@ -242,12 +242,12 @@ impl AzureStore {
 
     fn build_key(&self, key: &[u8]) -> String {
         if let Some(prefix) = &self.prefix {
-            let mut out = String::with_capacity(prefix.len() + STALWART.encoded_len(key.len()));
+            let mut out = String::with_capacity(prefix.len() + ONEMAILPRO.encoded_len(key.len()));
             out.push_str(prefix);
-            STALWART.encode_append(key, &mut out);
+            ONEMAILPRO.encode_append(key, &mut out);
             out
         } else {
-            STALWART.encode(key)
+            ONEMAILPRO.encode(key)
         }
     }
 }

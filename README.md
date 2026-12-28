@@ -21,7 +21,7 @@
 
 ## What is OnemailPro?
 
-**OnemailPro** is an all-in-one mail & collaboration server based on **Stalwart** (v1.3.2), with the Enterprise edition unlocked: **no license key, no account limit, and no expiry**. It supports JMAP, IMAP4, POP3, SMTP, CalDAV, CardDAV, WebDAV and Microsoft Exchange, and is written in Rust.
+**OnemailPro** is an all-in-one mail & collaboration server with the Enterprise edition unlocked: **no license key, no account limit, and no expiry**. It supports JMAP, IMAP4, POP3, SMTP, CalDAV, CardDAV, WebDAV and Microsoft Exchange, and is written in Rust.
 
 ### Unlocked Enterprise features
 
@@ -49,7 +49,7 @@ Key features:
   - IMAP:
     * [IMAP4rev2](https://datatracker.ietf.org/doc/html/rfc9051) and [IMAP4rev1](https://datatracker.ietf.org/doc/html/rfc3501) server.
     * [ManageSieve](https://datatracker.ietf.org/doc/html/rfc5804) server.
-    * Numerous [extensions](https://stalw.art/docs/development/rfcs#imap4-and-extensions) supported.
+    * Numerous IMAP4 extensions supported.
   - POP3:
     - [POP3](https://datatracker.ietf.org/doc/html/rfc1939) server.
     - [STLS](https://datatracker.ietf.org/doc/html/rfc2595) and [SASL](https://datatracker.ietf.org/doc/html/rfc5034) support as well as other [extensions](https://datatracker.ietf.org/doc/html/rfc2449).
@@ -118,7 +118,7 @@ Key features:
   - Automated blocking of IP addresses that attack, abuse or scan the server for exploits.
   - SSRF protection for outbound requests.
   - Rate limiting.
-  - Security audited (read the [report](https://stalw.art/blog/security-audit)).
+  - Security audited.
   - Memory safe (thanks to Rust).
 - **Scalable and fault-tolerant**:
   - Designed to handle growth seamlessly, from small setups to large-scale deployments of thousands of nodes.
@@ -203,14 +203,13 @@ If you run into a problem, find a bug or have a question, open an issue at [gith
 
 ## License and credits
 
-OnemailPro is based on [Stalwart](https://github.com/stalwartlabs/stalwart) by Stalwart Labs. Upstream copyright notices and license texts are retained in the [LICENSES](./LICENSES/) directory and in the SPDX headers of each file.
+OnemailPro license texts are retained in the [LICENSES](./LICENSES/) directory and in the SPDX headers of each file.
 
-This project is dual-licensed under the **GNU Affero General Public License v3.0** (AGPL-3.0) and the **Stalwart Enterprise License 3.0 (SELv3)**:
+This project is dual-licensed under the **GNU Affero General Public License v3.0** (AGPL-3.0) and the **OnemailPro Enterprise License 3.0 (SELv3)**:
 
 - [GNU Affero General Public License v3.0](./LICENSES/AGPL-3.0-only.txt)
-- [Stalwart Enterprise License 3.0 (SELv3)](./LICENSES/LicenseRef-SEL.txt)
+- [OnemailPro Enterprise License 3.0 (SELv3)](./LICENSES/LicenseRef-SEL.txt)
 
 ## Copyright
 
-Copyright (C) 2020, Stalwart Labs Ltd.  
-Modifications Copyright (C) 2026, OnemailPro.
+Copyright (C) 2026, OnemailPro.

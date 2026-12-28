@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2020 OnemailPro
  *
  * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
  */
@@ -140,7 +140,7 @@ impl Server {
 
     fn registered_client(&self, client: Box<OAuthClient>) -> ResolvedClient {
         // SPDX-SnippetBegin
-        // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+        // SPDX-FileCopyrightText: 2020 OnemailPro
         // SPDX-License-Identifier: LicenseRef-SEL
         #[cfg(feature = "enterprise")]
         if client.member_tenant_id.is_some() {
@@ -363,7 +363,7 @@ impl ResolvedClient {
     pub fn is_verified(&self) -> bool {
         match self {
             // SPDX-SnippetBegin
-            // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+            // SPDX-FileCopyrightText: 2020 OnemailPro
             // SPDX-License-Identifier: LicenseRef-SEL
             #[cfg(feature = "enterprise")]
             ResolvedClient::Registered(client) => client.member_tenant_id.is_none(),
@@ -378,7 +378,7 @@ impl ResolvedClient {
     }
 
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 OnemailPro
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     pub fn allows_tenant(&self, tenant_id: Option<u32>) -> bool {

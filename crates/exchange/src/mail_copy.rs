@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2020 OnemailPro
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
@@ -534,7 +534,7 @@ pub async fn copy_across(
 ) -> trc::Result<Vec<AcrossCopied>> {
     let destination = server.account(to_account).await?;
     // SPDX-SnippetBegin
-    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+    // SPDX-FileCopyrightText: 2020 OnemailPro
     // SPDX-License-Identifier: LicenseRef-SEL
     #[cfg(feature = "enterprise")]
     let mut tenant_budget = server.tenant_quota_budget(&destination).await?;
@@ -555,7 +555,7 @@ pub async fn copy_across(
                     source,
                     &destination,
                     // SPDX-SnippetBegin
-                    // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+                    // SPDX-FileCopyrightText: 2020 OnemailPro
                     // SPDX-License-Identifier: LicenseRef-SEL
                     #[cfg(feature = "enterprise")]
                     &mut tenant_budget,

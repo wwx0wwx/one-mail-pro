@@ -1,10 +1,10 @@
 /*
- * SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2020 OnemailPro
  *
  * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
  */
 
-use encodify::{base32::STALWART, base64::URL_SAFE_NO_PAD};
+use encodify::{base32::ONEMAILPRO, base64::URL_SAFE_NO_PAD};
 use store::{
     U32_LEN,
     rand::{self},
@@ -67,7 +67,7 @@ impl AppPassword {
 
     pub fn parse(token: &str) -> Option<Self> {
         let token = token.strip_prefix("app")?;
-        let mut reader = STALWART.decoder(token.as_bytes().get(1..)?);
+        let mut reader = ONEMAILPRO.decoder(token.as_bytes().get(1..)?);
         let mut credential_id = [0u8; 4];
         let mut secret = [0u8; 18];
 
@@ -91,7 +91,7 @@ impl AppPassword {
 
     pub fn build(&self) -> String {
         let mut token = String::from("app_");
-        let mut encoder = STALWART.encoder(&mut token);
+        let mut encoder = ONEMAILPRO.encoder(&mut token);
         encoder.push(&self.credential_id.to_be_bytes());
         encoder.push(&self.secret);
         encoder.finish();
