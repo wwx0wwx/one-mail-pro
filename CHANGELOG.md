@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file. This project adheres to [Semantic Versioning](http://semver.org/).
 
+## [0.1.3] - 2026-12-29
+
+### Fixed
+- Returned the schema digest without the checksum file name or line ending, fixing management and account pages that stayed on Loading after login.
+- Added exact IMAP substring matching for `SUBJECT`, `HEADER` and message-id header searches, including searches over existing indexes after the one-time rebuild.
+- Checked Sent-mail quota before accepting an authenticated SMTP submission, marked automatic Sent copies as read, and persisted failed copies for deduplicated repair.
+- Reused the existing message and IMAP UID when `APPEND` receives a message already saved by SMTP submission.
+- Wrote data-store configuration through a synced temporary file and atomic rename while retaining the previous valid configuration as `.bak`.
+- Updated release-managed WebUI registrations when OnemailPro is upgraded.
+- Added checksummed logical backup manifests, strict incomplete-import detection, and immediate search-index rebuild scheduling after import.
+
 ## [0.1.2] - 2026-12-28
 
 ### Changed

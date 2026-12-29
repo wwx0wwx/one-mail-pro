@@ -7,7 +7,12 @@
 use crate::{RegistryStore, RegistryStoreInner, Store};
 use registry::schema::structs::{DataStore, FoundationDbCluster, FoundationDbClusterFile};
 use serde::{Deserialize, de::IgnoredAny};
-use std::{io, net::IpAddr, path::PathBuf};
+use std::{
+    io,
+    net::IpAddr,
+    path::{Path, PathBuf},
+    sync::atomic::{AtomicU64, Ordering},
+};
 use tokio::{fs::OpenOptions, io::AsyncWriteExt};
 use utils::snowflake::SnowflakeIdGenerator;
 
@@ -89,23 +94,94 @@ impl RegistryStoreInner {
     }
 
     pub(crate) async fn read_data_store(&self) -> RegistryInit {
-        match tokio::fs::read_to_string(&self.local_path).await {
-            Ok(contents) => match parse_data_store(&contents) {
-                Ok(data_store) => RegistryInit::Ok(Box::new(data_store)),
-                Err(err) => RegistryInit::Err(format!(
-                    "Failed to parse data store settings at {}: {}",
-                    self.local_path.display(),
-                    err
-                )),
-            },
-            Err(err) if err.kind() == std::io::ErrorKind::NotFound => RegistryInit::Bootstrap,
-            Err(err) => RegistryInit::Err(format!(
-                "Failed to read data store settings at {}: {}",
-                self.local_path.display(),
-                err
-            )),
+        let primary = read_data_store_file(&self.local_path).await;
+        if matches!(primary, RegistryInit::Ok(_)) {
+            return primary;
+        }
+        match read_data_store_file(&backup_path(&self.local_path)).await {
+            RegistryInit::Ok(data_store) => RegistryInit::Ok(data_store),
+            RegistryInit::Bootstrap => primary,
+            RegistryInit::Err(_) => primary,
         }
     }
+}
+
+async fn read_data_store_file(path: &Path) -> RegistryInit {
+    match tokio::fs::read_to_string(path).await {
+        Ok(contents) => match parse_data_store(&contents) {
+            Ok(data_store) => RegistryInit::Ok(Box::new(data_store)),
+            Err(err) => RegistryInit::Err(format!(
+                "Failed to parse data store settings at {}: {}",
+                path.display(),
+                err
+            )),
+        },
+        Err(err) if err.kind() == std::io::ErrorKind::NotFound => RegistryInit::Bootstrap,
+        Err(err) => RegistryInit::Err(format!(
+            "Failed to read data store settings at {}: {}",
+            path.display(),
+            err
+        )),
+    }
+}
+
+fn backup_path(path: &Path) -> PathBuf {
+    let mut backup = path.as_os_str().to_owned();
+    backup.push(".bak");
+    PathBuf::from(backup)
+}
+
+static TEMP_FILE_SEQUENCE: AtomicU64 = AtomicU64::new(0);
+
+async fn write_data_store_atomic(path: &Path, contents: &[u8]) -> io::Result<()> {
+    let sequence = TEMP_FILE_SEQUENCE.fetch_add(1, Ordering::Relaxed);
+    let file_name = path.file_name().unwrap_or_default().to_string_lossy();
+    let temp_path = path.with_file_name(format!(
+        ".{file_name}.tmp.{}.{sequence}",
+        std::process::id()
+    ));
+    let backup_path = backup_path(path);
+
+    let mut options = OpenOptions::new();
+    options.write(true).create_new(true);
+    #[cfg(unix)]
+    options.mode(DATA_STORE_FILE_MODE);
+    let result = async {
+        let mut file = options.open(&temp_path).await?;
+        #[cfg(unix)]
+        file.set_permissions(Permissions::from_mode(DATA_STORE_FILE_MODE))
+            .await?;
+        file.write_all(contents).await?;
+        file.sync_all().await?;
+        drop(file);
+
+        if tokio::fs::try_exists(path).await? {
+            tokio::fs::copy(path, &backup_path).await?;
+            OpenOptions::new()
+                .read(true)
+                .open(&backup_path)
+                .await?
+                .sync_all()
+                .await?;
+        }
+
+        tokio::fs::rename(&temp_path, path).await?;
+        #[cfg(unix)]
+        if let Some(parent) = path.parent() {
+            OpenOptions::new()
+                .read(true)
+                .open(parent)
+                .await?
+                .sync_all()
+                .await?;
+        }
+        Ok(())
+    }
+    .await;
+    if result.is_err() {
+        let _ = tokio::fs::remove_file(&temp_path).await;
+    }
+    result
 }
 
 fn parse_data_store(contents: &str) -> Result<DataStore, String> {
@@ -137,22 +213,57 @@ impl RegistryStore {
                 .caused_by(trc::location!())
                 .reason(err)
         };
-        let mut options = OpenOptions::new();
-        options.write(true).create(true).truncate(true);
-        #[cfg(unix)]
-        options.mode(DATA_STORE_FILE_MODE);
-        let mut file = options
-            .open(&self.0.local_path)
+        write_data_store_atomic(&self.0.local_path, json_text.as_bytes())
             .await
-            .map_err(write_error)?;
-        #[cfg(unix)]
-        let _ = file
-            .set_permissions(Permissions::from_mode(DATA_STORE_FILE_MODE))
-            .await;
-        file.write_all(json_text.as_bytes())
-            .await
-            .map_err(write_error)?;
-        file.flush().await.map_err(write_error)
+            .map_err(write_error)
+    }
+}
+
+#[cfg(test)]
+mod atomic_write_tests {
+    use super::{
+        DataStore, RegistryInit, RegistryStoreInner, backup_path, write_data_store_atomic,
+    };
+
+    #[tokio::test]
+    async fn atomically_replaces_and_keeps_the_previous_settings() {
+        let directory = std::env::temp_dir().join(format!(
+            "onemailpro-config-{}-{}",
+            std::process::id(),
+            super::TEMP_FILE_SEQUENCE.fetch_add(1, std::sync::atomic::Ordering::Relaxed)
+        ));
+        tokio::fs::create_dir_all(&directory).await.unwrap();
+        let path = directory.join("data_store.json");
+        tokio::fs::write(&path, b"first").await.unwrap();
+
+        write_data_store_atomic(&path, b"second").await.unwrap();
+
+        assert_eq!(tokio::fs::read(&path).await.unwrap(), b"second");
+        assert_eq!(tokio::fs::read(backup_path(&path)).await.unwrap(), b"first");
+        tokio::fs::remove_dir_all(directory).await.unwrap();
+    }
+
+    #[tokio::test]
+    async fn falls_back_to_the_previous_valid_settings() {
+        let directory = std::env::temp_dir().join(format!(
+            "onemailpro-config-{}-{}",
+            std::process::id(),
+            super::TEMP_FILE_SEQUENCE.fetch_add(1, std::sync::atomic::Ordering::Relaxed)
+        ));
+        tokio::fs::create_dir_all(&directory).await.unwrap();
+        let path = directory.join("data_store.json");
+        let previous = path.with_extension("json.bak");
+        tokio::fs::write(&path, b"{broken").await.unwrap();
+        tokio::fs::write(
+            &previous,
+            serde_json::to_vec(&DataStore::default()).unwrap(),
+        )
+        .await
+        .unwrap();
+
+        let inner = RegistryStoreInner::new(path);
+        assert!(matches!(inner.read_data_store().await, RegistryInit::Ok(_)));
+        tokio::fs::remove_dir_all(directory).await.unwrap();
     }
 }
 

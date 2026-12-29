@@ -21,34 +21,62 @@ use types::{collection::Collection, field::Field, keyword::DRAFT, special_use::S
 
 const DRAFT_BIT: u32 = 1 << DRAFT;
 
+pub(super) struct DuplicateMessage {
+    pub document_id: u32,
+    pub uid: u32,
+    pub thread_id: u32,
+    pub change_id: u64,
+}
+
 pub(super) async fn has_duplicate_in(
     server: &Server,
     account_id: u32,
     duplicate_ids: &[u32],
     mailbox_id: u32,
-) -> trc::Result<bool> {
+) -> trc::Result<Option<DuplicateMessage>> {
     let is_target = |target: u32| target == mailbox_id || target == JUNK_ID;
     if let Some(cache) = server.fresh_messages(account_id) {
-        return Ok(duplicate_ids.iter().any(|document_id| {
-            cache.email_by_id(document_id).is_some_and(|message| {
-                message.keywords() & DRAFT_BIT == 0
-                    && message
-                        .mailboxes()
-                        .iter()
-                        .any(|mailbox| is_target(mailbox.mailbox_id))
-            })
-        }));
+        for document_id in duplicate_ids {
+            let Some(message) = cache.email_by_id(document_id) else {
+                continue;
+            };
+            if message.keywords() & DRAFT_BIT == 0
+                && let Some(mailbox) = message
+                    .mailboxes()
+                    .iter()
+                    .find(|mailbox| is_target(mailbox.mailbox_id))
+            {
+                return Ok(Some(DuplicateMessage {
+                    document_id: *document_id,
+                    uid: mailbox.uid,
+                    thread_id: message.thread_id(),
+                    change_id: cache
+                        .message_data(*document_id)
+                        .map_or(u64::MAX, |data| data.change_id),
+                }));
+            }
+        }
+        return Ok(None);
     }
 
     let documents = sorted_ids(duplicate_ids);
-    let mut found = false;
+    let mut found = None;
     server
-        .message_datas(account_id, &documents, |_, data| {
-            found |= data.keywords & DRAFT_BIT == 0
-                && data
+        .message_datas(account_id, &documents, |document_id, data| {
+            if found.is_none()
+                && data.keywords & DRAFT_BIT == 0
+                && let Some(mailbox) = data
                     .mailboxes
                     .iter()
-                    .any(|mailbox| is_target(mailbox.mailbox_id));
+                    .find(|mailbox| is_target(mailbox.mailbox_id))
+            {
+                found = Some(DuplicateMessage {
+                    document_id,
+                    uid: mailbox.uid,
+                    thread_id: data.thread_id,
+                    change_id: data.change_id,
+                });
+            }
             Ok(true)
         })
         .await

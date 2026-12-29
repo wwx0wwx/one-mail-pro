@@ -150,6 +150,7 @@ pub enum TextMatch {
     Exact,
     Standard,
     Prefix,
+    Substring,
 }
 
 #[derive(Debug, PartialEq, Clone)]

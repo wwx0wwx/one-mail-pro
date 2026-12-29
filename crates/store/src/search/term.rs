@@ -74,6 +74,7 @@ pub(crate) struct GlobalIndexer {
 pub(crate) struct Document {
     pub terms: IndexMap<CheekyHash, Term, nohash_hasher::BuildNoHashHasher<u64>>,
     pub fields: IndexMap<u8, Vec<u32>, ahash::RandomState>,
+    pub values: Vec<(u8, String, String)>,
     size: usize,
     truncated: bool,
 }
@@ -143,6 +144,13 @@ impl AccountIndexer {
     ) {
         match value {
             SearchValue::Text { value, language } => {
+                if field_id == SearchField::Email(EmailSearchField::Subject).u8_id()
+                    || field_id == SearchField::Email(EmailSearchField::Headers).u8_id()
+                {
+                    document
+                        .values
+                        .push((field_id, String::new(), value.to_lowercase()));
+                }
                 let language = *language;
                 let add_position = language != Language::None;
                 tokenize(value, language, |token| {
@@ -169,6 +177,11 @@ impl AccountIndexer {
             }
             SearchValue::KeyValues(map) => {
                 for (key, value) in map {
+                    if field_id == SearchField::Email(EmailSearchField::Headers).u8_id() {
+                        document
+                            .values
+                            .push((field_id, key.clone(), value.to_lowercase()));
+                    }
                     let term = CheekyHash::new(key.as_bytes());
                     match document.add_term(term, field_id, false) {
                         TermAdmission::Rejected => break,
@@ -625,6 +638,78 @@ impl Document {
     }
 }
 
+#[cfg(test)]
+mod substring_tests {
+    use super::AccountIndexer;
+    use crate::{
+        search::{
+            EmailSearchField, IndexDocument, SearchField,
+            document::{matches_substring, substring_query},
+        },
+        write::SearchIndex as WriteSearchIndex,
+    };
+
+    fn encoded(index_document: IndexDocument) -> Vec<u8> {
+        let mut indexer = AccountIndexer::default();
+        indexer
+            .index_document(index_document, 1)
+            .encode()
+            .into_document()
+    }
+
+    fn matches(
+        index_document: IndexDocument,
+        field: EmailSearchField,
+        key: Option<&str>,
+        query: &str,
+    ) -> bool {
+        let stored = encoded(index_document);
+        let mut scratch = Vec::new();
+        let document = crate::search::codec::read_document(&stored, &mut scratch).unwrap();
+        matches_substring(
+            document,
+            SearchField::Email(field).u8_id(),
+            key,
+            &substring_query(query),
+        )
+        .unwrap()
+    }
+
+    #[test]
+    fn subject_matches_arbitrary_contiguous_substrings() {
+        let mut document = IndexDocument::new(WriteSearchIndex::Email);
+        document.index_text(
+            EmailSearchField::Subject,
+            "Release OnemailPro-candidate-2026 notes",
+            nlp::language::Language::None,
+        );
+
+        assert!(matches(
+            document,
+            EmailSearchField::Subject,
+            None,
+            "ONEMAILPRO-CAND"
+        ));
+    }
+
+    #[test]
+    fn message_id_header_matches_partial_values() {
+        let mut document = IndexDocument::new(WriteSearchIndex::Email);
+        document.insert_key_value(
+            EmailSearchField::Headers,
+            "Message-ID",
+            "<release-candidate-2026@example.test>",
+        );
+
+        assert!(matches(
+            document,
+            EmailSearchField::Headers,
+            Some("message-id"),
+            "candidate-20"
+        ));
+    }
+}
+
 impl Document {
     pub(crate) fn encode(&self) -> codec::Writer {
         let mut writer =
@@ -641,6 +726,14 @@ impl Document {
             for position in positions {
                 writer.push_leb128(*position);
             }
+        }
+        writer.push_leb128(self.values.len());
+        for (field, key, value) in &self.values {
+            writer.push_u8(*field);
+            writer.push_leb128(key.len());
+            writer.push_bytes(key.as_bytes());
+            writer.push_leb128(value.len());
+            writer.push_bytes(value.as_bytes());
         }
 
         writer

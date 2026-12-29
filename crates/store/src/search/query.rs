@@ -127,7 +127,8 @@ impl Store {
                     let result = if skip_depth.is_none() {
                         if let Some(unit) = plan.unfetched_unit(leaf) {
                             ctx.prefetch(plan.leaves(unit.clone())).await?;
-                            ctx.verify_phrases(plan.leaves_mut(unit)).await?;
+                            ctx.verify_phrases(plan.leaves_mut(unit.clone())).await?;
+                            ctx.verify_substrings(plan.leaves_mut(unit)).await?;
                         }
                         ctx.evaluate(plan.take(leaf))?
                     } else {
@@ -403,6 +404,14 @@ struct PhraseCheck {
     matched: RoaringBitmap,
 }
 
+struct SubstringCheck {
+    leaf: usize,
+    field: u8,
+    key: Option<Box<str>>,
+    value: String,
+    matched: RoaringBitmap,
+}
+
 fn probe_order(index: SearchIndex, probe: &Probe) -> (u8, &[u8], usize, u8) {
     (
         index.term_group(probe.0),
@@ -604,6 +613,9 @@ impl AccountContext<'_> {
             Leaf::Phrase { .. } => Err(trc::StoreEvent::UnexpectedError
                 .into_err()
                 .details("Unverified phrase")),
+            Leaf::Substring { .. } => Err(trc::StoreEvent::UnexpectedError
+                .into_err()
+                .details("Unverified substring")),
             Leaf::UnsupportedRange => Err(trc::StoreEvent::NotSupported
                 .into_err()
                 .details("Integer range filters are not supported")),
@@ -719,6 +731,82 @@ impl AccountContext<'_> {
 
             if let Some(err) = corrupted {
                 return Err(err);
+            }
+        }
+
+        for check in checks {
+            if let Some(leaf) = leaves.get_mut(check.leaf) {
+                *leaf = Leaf::Resolved(check.matched);
+            }
+        }
+        Ok(())
+    }
+
+    async fn verify_substrings(&self, leaves: &mut [Leaf]) -> trc::Result<()> {
+        let mut checks = Vec::new();
+        for (leaf, filter) in leaves.iter_mut().enumerate() {
+            if let Leaf::Substring { field, key, value } = filter {
+                checks.push(SubstringCheck {
+                    leaf,
+                    field: *field,
+                    key: key.clone(),
+                    value: mem::take(value),
+                    matched: RoaringBitmap::new(),
+                });
+            }
+        }
+        if checks.is_empty() {
+            return Ok(());
+        }
+
+        let mut scratch = Vec::new();
+        let mut documents = self.mask.iter().peekable();
+        while documents.peek().is_some() {
+            let ranges = documents
+                .by_ref()
+                .take(PHRASE_DOCUMENT_BATCH)
+                .map(|document_id| {
+                    let key = codec::account_document_key(self.index, self.account_id, document_id);
+                    IterateParams::new(codec::document_key(key.clone()), codec::document_key(key))
+                })
+                .collect::<Vec<_>>();
+            let mut corrupted = None;
+
+            self.store
+                .iterate_many(ranges, |key, value| {
+                    let verified = key
+                        .get(key.len().wrapping_sub(U32_LEN)..)
+                        .and_then(|bytes| bytes.try_into().ok())
+                        .map(u32::from_be_bytes)
+                        .zip(codec::read_document(value, &mut scratch))
+                        .and_then(|(document_id, document)| {
+                            for check in &mut checks {
+                                if crate::search::document::matches_substring(
+                                    document,
+                                    check.field,
+                                    check.key.as_deref(),
+                                    &check.value,
+                                )? {
+                                    check.matched.insert(document_id);
+                                }
+                            }
+                            Some(())
+                        });
+                    if verified.is_some() {
+                        Ok(true)
+                    } else {
+                        corrupted = Some(trc::Error::corrupted_key(
+                            key,
+                            Some(value),
+                            trc::location!(),
+                        ));
+                        Ok(false)
+                    }
+                })
+                .await?;
+
+            if let Some(error) = corrupted {
+                return Err(error);
             }
         }
 
@@ -882,6 +970,14 @@ impl GlobalContext<'_> {
                             .await?;
                         Ok(self.prefix(field, prefix).clone())
                     }
+                    TextMatch::Substring => {
+                        self.substring(
+                            field,
+                            None,
+                            &crate::search::document::substring_query(&value),
+                        )
+                        .await
+                    }
                 }
             }
             SearchFilter::Integer { field, op, value } => {
@@ -902,9 +998,19 @@ impl GlobalContext<'_> {
                     .filter(|ch| !ch.is_control())
                     .map(|ch| ch.to_ascii_lowercase())
                     .collect::<String>();
+                if let KeyValueMatch::Contains(value) = &op {
+                    return self
+                        .substring(
+                            field,
+                            Some(&key),
+                            &crate::search::document::substring_query(value),
+                        )
+                        .await;
+                }
                 let value = match &op {
-                    KeyValueMatch::Equals(value) | KeyValueMatch::Contains(value) => value.as_str(),
+                    KeyValueMatch::Equals(value) => value.as_str(),
                     KeyValueMatch::Exists => "",
+                    KeyValueMatch::Contains(_) => unreachable!(),
                 };
                 let mut probes = Vec::new();
                 let mut buf = String::new();
@@ -922,6 +1028,68 @@ impl GlobalContext<'_> {
             }
             _ => unreachable!(),
         }
+    }
+
+    async fn substring(
+        &self,
+        field: u8,
+        substring_key: Option<&str>,
+        value: &str,
+    ) -> trc::Result<RoaringTreemap> {
+        let candidates = self.document_ids().await?;
+        if candidates.is_empty() {
+            return Ok(RoaringTreemap::new());
+        }
+
+        let begin = vec![self.index.to_u8()];
+        let mut end = begin.clone();
+        end[0] = end[0].wrapping_add(1);
+        let mut matched = RoaringTreemap::new();
+        let mut scratch = Vec::new();
+        let mut corrupted = None;
+        self.store
+            .iterate(
+                IterateParams::new(codec::term_key(begin), codec::term_key(end)),
+                |key, stored| {
+                    if key.len() != 1 + 8 {
+                        Ok(true)
+                    } else {
+                        let document_id =
+                            u64::from_be_bytes(key[1..].try_into().expect("document ID length"));
+                        if !candidates.contains(document_id) {
+                            return Ok(true);
+                        }
+                        let verified = codec::read_document(stored, &mut scratch).and_then(|doc| {
+                            crate::search::document::matches_substring(
+                                doc,
+                                field,
+                                substring_key,
+                                value,
+                            )
+                        });
+                        match verified {
+                            Some(true) => {
+                                matched.insert(document_id);
+                                Ok(true)
+                            }
+                            Some(false) => Ok(true),
+                            None => {
+                                corrupted = Some(trc::Error::corrupted_key(
+                                    key,
+                                    Some(stored),
+                                    trc::location!(),
+                                ));
+                                Ok(false)
+                            }
+                        }
+                    }
+                },
+            )
+            .await?;
+        if let Some(error) = corrupted {
+            return Err(error);
+        }
+        Ok(matched)
     }
 
     fn intersect(&self, mut probes: impl Iterator<Item = (u8, CheekyHash)>) -> RoaringTreemap {

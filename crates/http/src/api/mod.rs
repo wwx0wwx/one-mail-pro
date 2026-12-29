@@ -43,6 +43,17 @@ use utils::url_params::UrlParams;
 
 const MAX_ANONYMOUS_BODY_SIZE: usize = 64 * 1024;
 
+const fn schema_digest(checksum: &str) -> &str {
+    let bytes = checksum.as_bytes();
+    let mut end = 0;
+
+    while end < bytes.len() && !bytes[end].is_ascii_whitespace() {
+        end += 1;
+    }
+
+    checksum.split_at(end).0
+}
+
 pub trait ManagementApi: Sync + Send {
     fn handle_api_request(
         &self,
@@ -183,16 +194,18 @@ impl ManagementApi for Server {
                 static SCHEMA_JSON: &[u8] =
                     include_bytes!("../../../../resources/schema/schema.json.gz");
                 #[cfg(feature = "enterprise")]
-                const SCHEMA_HASH: &str =
-                    include_str!("../../../../resources/schema/schema.json.sha256");
+                const SCHEMA_HASH: &str = schema_digest(include_str!(
+                    "../../../../resources/schema/schema.json.sha256"
+                ));
                 // SPDX-SnippetEnd
 
                 #[cfg(not(feature = "enterprise"))]
                 static SCHEMA_JSON: &[u8] =
                     include_bytes!("../../../../resources/schema/schema_oss.json.gz");
                 #[cfg(not(feature = "enterprise"))]
-                const SCHEMA_HASH: &str =
-                    include_str!("../../../../resources/schema/schema_oss.json.sha256");
+                const SCHEMA_HASH: &str = schema_digest(include_str!(
+                    "../../../../resources/schema/schema_oss.json.sha256"
+                ));
 
                 if path.get(1).is_some_and(|hash| hash == &SCHEMA_HASH) {
                     Ok(Resource::new("application/json", SCHEMA_JSON)
@@ -440,6 +453,24 @@ pub fn accept_language(req: &HttpRequest) -> &str {
 }
 
 pub(crate) const BASIC_CHALLENGE: &str = "Basic realm=\"OnemailPro Server\"";
+
+#[cfg(test)]
+mod schema_tests {
+    use super::schema_digest;
+
+    #[test]
+    fn schema_digest_ignores_filename_and_newline() {
+        assert_eq!(
+            schema_digest("0123456789abcdef  schema.json.gz\n"),
+            "0123456789abcdef"
+        );
+    }
+
+    #[test]
+    fn schema_digest_rejects_an_empty_checksum() {
+        assert_eq!(schema_digest("  schema.json.gz\n"), "");
+    }
+}
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum AuthChallenge {

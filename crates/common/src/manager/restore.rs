@@ -4,15 +4,20 @@
  * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
  */
 
-use super::backup::MAGIC_MARKER;
+use super::backup::{BackupFamily, BackupManifest, MAGIC_MARKER, MANIFEST_FILE, sha256_file};
 use crate::{Core, DATABASE_SCHEMA_VERSION};
 use lz4_flex::frame::FrameDecoder;
+use registry::schema::{
+    enums::TaskStoreMaintenanceType,
+    structs::{Task, TaskStatus, TaskStoreMaintenance},
+};
 use std::{
     fs::File,
     io::{BufReader, ErrorKind, Read},
     path::{Path, PathBuf},
 };
 use store::write::blob_codec::BlobOpts;
+use store::write::now;
 use store::{
     BlobStore, IterateParams, Shape, Store, Subspace, U32_LEN,
     write::{
@@ -26,12 +31,35 @@ use utils::{UnwrapFailure, exit_failed, failed};
 impl Core {
     pub async fn restore(&self, src: PathBuf) {
         // Backup the core
-        let paths = if src.is_dir() {
+        let manifest = src
+            .is_dir()
+            .then(|| std::fs::read(src.join(MANIFEST_FILE)).ok())
+            .flatten()
+            .map(|contents| {
+                serde_json::from_slice::<BackupManifest>(&contents)
+                    .failed("Failed to parse backup manifest")
+            });
+        if let Some(manifest) = &manifest {
+            validate_manifest(&src, manifest).unwrap_or_else(|message| failed(&message));
+        } else if src.is_dir() {
+            eprintln!(
+                "Legacy backup without {}, completeness cannot be verified.",
+                MANIFEST_FILE
+            );
+        }
+
+        let paths = if let Some(manifest) = manifest {
+            manifest
+                .files
+                .into_iter()
+                .map(|file| src.join(file.name))
+                .collect()
+        } else if src.is_dir() {
             let mut paths = Vec::new();
             for entry in std::fs::read_dir(&src).failed("Failed to read directory") {
                 let entry = entry.failed("Failed to read entry");
                 let path = entry.path();
-                if path.is_file() {
+                if path.is_file() && path.file_name() != Some(MANIFEST_FILE.as_ref()) {
                     paths.push(path);
                 }
             }
@@ -74,7 +102,74 @@ impl Core {
         for task in tasks {
             task.await.failed("Failed to wait for task");
         }
+
+        let mut batch = BatchBuilder::new();
+        batch.schedule_task(Task::StoreMaintenance(TaskStoreMaintenance {
+            maintenance_type: TaskStoreMaintenanceType::ReindexAccounts,
+            status: TaskStatus::at(now() as i64),
+            shard_index: None,
+        }));
+        self.storage
+            .data
+            .write_batch(&mut batch)
+            .await
+            .failed("Failed to schedule search index rebuild");
     }
+}
+
+fn validate_manifest(root: &Path, manifest: &BackupManifest) -> Result<(), String> {
+    if manifest.version != 1 {
+        return Err(format!(
+            "Unsupported backup manifest version: {}",
+            manifest.version
+        ));
+    }
+    if manifest.schema_version != DATABASE_SCHEMA_VERSION {
+        return Err(format!(
+            "Invalid database schema version in backup manifest: Expected {}, found {}",
+            DATABASE_SCHEMA_VERSION, manifest.schema_version
+        ));
+    }
+
+    let mut listed = std::collections::HashSet::new();
+    for file in &manifest.files {
+        let path = Path::new(&file.name);
+        if path.file_name() != Some(file.name.as_ref()) || !listed.insert(file.name.as_str()) {
+            return Err(format!(
+                "Invalid or duplicate backup file name: {}",
+                file.name
+            ));
+        }
+        let path = root.join(path);
+        let (size, checksum) = sha256_file(&path)
+            .map_err(|err| format!("Backup is incomplete: missing {} ({err})", path.display()))?;
+        if size != file.size {
+            return Err(format!(
+                "Backup file size mismatch for {}: expected {}, found {}",
+                file.name, file.size, size
+            ));
+        }
+        if checksum != file.sha256 {
+            return Err(format!(
+                "Backup file checksum mismatch for {}: expected {}, found {}",
+                file.name, file.sha256, checksum
+            ));
+        }
+    }
+    if manifest.complete {
+        for subspace in Subspace::ALL
+            .iter()
+            .filter(|subspace| subspace.family().is_some())
+        {
+            let name = format!("subspace_{}", subspace.name());
+            if !listed.contains(name.as_str()) {
+                return Err(format!(
+                    "Backup is incomplete: manifest does not list {name}"
+                ));
+            }
+        }
+    }
+    Ok(())
 }
 
 async fn subspace_has_data(store: &Store, subspace: Subspace) -> bool {
@@ -285,5 +380,53 @@ impl KeyValueReader {
             .read_exact(&mut bytes)
             .failed("Failed to read bytes");
         bytes
+    }
+}
+
+#[cfg(test)]
+mod manifest_tests {
+    use super::validate_manifest;
+    use crate::{
+        DATABASE_SCHEMA_VERSION,
+        manager::backup::{BackupManifest, BackupManifestFile, sha256_hex},
+    };
+    use std::sync::atomic::{AtomicU64, Ordering};
+
+    static SEQUENCE: AtomicU64 = AtomicU64::new(0);
+
+    fn manifest(contents: &[u8]) -> BackupManifest {
+        BackupManifest {
+            version: 1,
+            schema_version: DATABASE_SCHEMA_VERSION,
+            complete: false,
+            files: vec![BackupManifestFile {
+                name: "subspace_t".into(),
+                size: contents.len() as u64,
+                sha256: sha256_hex(contents),
+            }],
+            rebuild_indexes: Vec::new(),
+        }
+    }
+
+    #[test]
+    fn rejects_a_missing_or_changed_file() {
+        let directory = std::env::temp_dir().join(format!(
+            "onemailpro-manifest-{}-{}",
+            std::process::id(),
+            SEQUENCE.fetch_add(1, Ordering::Relaxed)
+        ));
+        std::fs::create_dir_all(&directory).unwrap();
+        let path = directory.join("subspace_t");
+        std::fs::write(&path, b"blob").unwrap();
+        let manifest = manifest(b"blob");
+        assert!(validate_manifest(&directory, &manifest).is_ok());
+
+        std::fs::remove_file(&path).unwrap();
+        assert!(
+            validate_manifest(&directory, &manifest)
+                .unwrap_err()
+                .contains("incomplete")
+        );
+        std::fs::remove_dir_all(directory).unwrap();
     }
 }

@@ -289,6 +289,8 @@ fn build_query(filters: &[SearchFilter]) -> FilterGroup {
 
                     if op == &TextMatch::Exact {
                         queries.insert(format!("{value:?}"));
+                    } else if op == &TextMatch::Substring {
+                        queries.insert(value.to_string());
                     } else {
                         for token in value.split_whitespace() {
                             queries.insert(token.to_string());

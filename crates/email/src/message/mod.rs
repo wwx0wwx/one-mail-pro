@@ -17,6 +17,7 @@ pub mod mdn;
 pub mod messagedata;
 pub mod metadata;
 pub mod query;
+pub mod sent;
 pub mod sortkeys;
 pub mod thread;
 

@@ -593,7 +593,7 @@ impl<T: SessionStream> SessionData<T> {
                                     value,
                                     self.server.core.email.default_language,
                                 );
-                                filters.push(SearchFilter::has_text(
+                                filters.push(SearchFilter::has_substring(
                                     EmailSearchField::Subject,
                                     search_subject_query(&text),
                                     language,
@@ -632,10 +632,14 @@ impl<T: SessionStream> SessionData<T> {
                     }
                 }
                 Filter::Subject(text) => {
-                    filters.push(SearchFilter::has_text_detect(
-                        EmailSearchField::Subject,
-                        search_subject_query(&text),
+                    let (text, language) = Language::detect(
+                        search_subject_query(&text).into_owned(),
                         self.server.core.email.default_language,
+                    );
+                    filters.push(SearchFilter::has_substring(
+                        EmailSearchField::Subject,
+                        text,
+                        language,
                     ));
                 }
                 Filter::Text(text) => {

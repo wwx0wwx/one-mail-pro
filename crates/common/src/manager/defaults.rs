@@ -24,6 +24,7 @@ use store::{
         bootstrap::Bootstrap,
         write::{RegistryWrite, RegistryWriteResult},
     },
+    write::{AnyClass, AnyKey, BatchBuilder, ValueClass, now},
 };
 
 pub const ASN_IPV4: &str =
@@ -34,6 +35,21 @@ pub const GEO_IPV4: &str =
     "https://github.com/sapics/ip-location-db/releases/download/latest/user-country-ipv4.csv";
 pub const GEO_IPV6: &str =
     "https://github.com/sapics/ip-location-db/releases/download/latest/user-country-ipv6.csv";
+
+fn is_default_webui_url(url: &str) -> bool {
+    url.starts_with("https://github.com/wwx0wwx/one-mail-pro/releases/download/v")
+        && url.ends_with("/webui.zip")
+}
+
+#[test]
+fn recognizes_only_release_managed_webui_urls() {
+    assert!(is_default_webui_url(
+        "https://github.com/wwx0wwx/one-mail-pro/releases/download/v0.1.2/webui.zip"
+    ));
+    assert!(!is_default_webui_url(
+        "https://example.test/custom/webui.zip"
+    ));
+}
 
 pub trait BootstrapDefaults {
     fn insert_safe_defaults(&mut self) -> impl Future<Output = ()> + Send;
@@ -71,6 +87,57 @@ async fn insert_safe_defaults(bp: &mut Bootstrap) -> trc::Result<()> {
                 .into(),
             ))
             .await?;
+    } else {
+        for application in bp.registry.list::<Application>().await? {
+            let Some(old_object) = bp.registry.get(application.id).await? else {
+                continue;
+            };
+            let mut value = Application::from(old_object.clone());
+            if value.resource_url == crate::webui::WEBUI_URL
+                || !is_default_webui_url(&value.resource_url)
+            {
+                continue;
+            }
+            value.resource_url = crate::webui::WEBUI_URL.into();
+            let new_object = registry::schema::prelude::Object {
+                inner: value.into(),
+                revision: old_object.revision,
+            };
+            bp.registry
+                .write(RegistryWrite::update(
+                    application.id.id(),
+                    &new_object,
+                    &old_object,
+                ))
+                .await?;
+        }
+    }
+
+    let search_version_key = AnyKey {
+        subspace: store::Subspace::System,
+        key: vec![crate::KV_SEARCH_SUBSTRING_VERSION],
+    };
+    if bp
+        .data_store
+        .get_value::<u32>(search_version_key.clone())
+        .await?
+        != Some(1)
+    {
+        let mut batch = BatchBuilder::new();
+        batch
+            .set(
+                ValueClass::Any(AnyClass {
+                    subspace: search_version_key.subspace,
+                    key: search_version_key.key,
+                }),
+                1u32.to_le_bytes().to_vec(),
+            )
+            .schedule_task(Task::StoreMaintenance(TaskStoreMaintenance {
+                maintenance_type: TaskStoreMaintenanceType::ReindexAccounts,
+                status: TaskStatus::at(now() as i64),
+                shard_index: None,
+            }));
+        bp.data_store.write_batch(&mut batch).await?;
     }
 
     if is_bootstrap_mode {

@@ -63,6 +63,7 @@ struct FieldTokens<'a> {
     words: AHashSet<Cow<'a, str>>,
     stemmed: AHashSet<Cow<'a, str>>,
     ordered: Vec<Cow<'a, str>>,
+    values: Vec<Cow<'a, str>>,
 }
 
 struct ComponentTokens<'a, 'x> {
@@ -83,7 +84,7 @@ impl InstanceTextFilter {
             return;
         };
         let words = match op {
-            TextMatch::Prefix => vec![QueryWord {
+            TextMatch::Prefix | TextMatch::Substring => vec![QueryWord {
                 word: value.to_lowercase(),
                 stem: None,
             }],
@@ -194,6 +195,7 @@ impl<'a> ComponentTokens<'a, '_> {
         let keep_order = self.ordered_fields.contains(&field);
         let mut tokens = FieldTokens::default();
         for value in field_values(component, field, self.attendees) {
+            tokens.values.push(Cow::Owned(value.to_lowercase()));
             tokenize(value, language, |token| {
                 if keep_order {
                     tokens.ordered.push(token.word.clone());
@@ -248,6 +250,10 @@ impl TextCondition {
                     .iter()
                     .any(|token| token.starts_with(&word.word))
             }),
+            TextMatch::Substring => self
+                .words
+                .iter()
+                .all(|word| tokens.values.iter().any(|value| value.contains(&word.word))),
         }
     }
 }

@@ -28,6 +28,7 @@ use email::{
     message::{
         delete::EmailDeletion,
         messagedata::{EmailMessageData, MessageData, PendingMessageData},
+        sent::SentCopy,
     },
     sieve::SieveScript,
 };
@@ -197,8 +198,11 @@ async fn store_maintenance(server: &Server, task: &TaskStoreMaintenance) -> trc:
                 let status = TaskStatus::at(now);
 
                 #[cfg(not(onemailpro_tests))]
-                let status =
-                    TaskStatus::at(now + rand::RngExt::random_range(&mut rand::rng(), 0..=300));
+                let status = if maintenance_type == TaskAccountMaintenanceType::Reindex {
+                    TaskStatus::at(now)
+                } else {
+                    TaskStatus::at(now + rand::RngExt::random_range(&mut rand::rng(), 0..=300))
+                };
 
                 batch.schedule_task(Task::AccountMaintenance(TaskAccountMaintenance {
                     account_id: account_id.into(),
@@ -442,6 +446,13 @@ async fn store_maintenance(server: &Server, task: &TaskStoreMaintenance) -> trc:
                         "Simulated throttled failure",
                     )),
                 });
+            }
+
+            if task.maintenance_type == TaskStoreMaintenanceType::RemoveLockQueueMessage {
+                server
+                    .repair_pending_sent_copies()
+                    .await
+                    .caused_by(trc::location!())?;
             }
 
             let prefixes = match task.maintenance_type {

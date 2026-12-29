@@ -382,12 +382,21 @@ impl PostgresStore {
                                     "to_tsquery('{PG_UNSTEMMED_LANG}', coalesce(nullif(array_to_string(tsvector_to_array(to_tsvector('{PG_UNSTEMMED_LANG}', ${value_pos})), ':* & '), '') || ':*', ''))"
                                 );
                             }
+                            TextMatch::Substring => {
+                                let _ = write!(
+                                    query,
+                                    "to_tsquery('{PG_UNSTEMMED_LANG}', coalesce(nullif(array_to_string(tsvector_to_array(to_tsvector('{PG_UNSTEMMED_LANG}', ${value_pos})), ':* & '), '') || ':*', ''))"
+                                );
+                            }
                         }
                         query.push_str(form.close());
                     } else {
                         match op {
                             TextMatch::Prefix => {
                                 let _ = write!(query, " LIKE ${value_pos} || '%'");
+                            }
+                            TextMatch::Substring => {
+                                let _ = write!(query, " LIKE '%' || ${value_pos} || '%'");
                             }
                             _ => {
                                 let _ = write!(query, " = ${value_pos}");

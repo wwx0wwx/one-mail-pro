@@ -362,14 +362,22 @@ impl EmailIngest for Server {
             ..
         } = fields;
 
-        // Skip duplicate messages for SMTP ingestion
-        if !thread_result.duplicate_ids.is_empty()
-            && let IngestSource::Smtp {
+        let skip_smtp_duplicate = match params.source {
+            IngestSource::Smtp {
                 envelope_from,
                 sender_authentication,
                 ..
-            } = params.source
-            && Box::pin(checks::has_duplicate_in(
+            } if sender_authentication == SenderAuthentication::Submission => !matches!(
+                self.account_id_from_email(envelope_from, false).await,
+                Ok(Some(id)) if id == account_id
+            ),
+            IngestSource::Smtp { .. } => true,
+            _ => false,
+        };
+        let duplicate = if !thread_result.duplicate_ids.is_empty()
+            && (skip_smtp_duplicate || matches!(params.source, IngestSource::Imap { .. }))
+        {
+            Box::pin(checks::has_duplicate_in(
                 self,
                 account_id,
                 &thread_result.duplicate_ids,
@@ -377,12 +385,10 @@ impl EmailIngest for Server {
             ))
             .await
             .caused_by(trc::location!())?
-            && !(sender_authentication == SenderAuthentication::Submission
-                && matches!(
-                    self.account_id_from_email(envelope_from, false).await,
-                    Ok(Some(id)) if id == account_id
-                ))
-        {
+        } else {
+            None
+        };
+        if let Some(duplicate) = duplicate {
             trc::event!(
                 MessageIngest(MessageIngestEvent::Duplicate),
                 SpanId = params.session_id,
@@ -391,11 +397,11 @@ impl EmailIngest for Server {
             );
 
             return Ok(PendingIngest::Duplicate(IngestedEmail {
-                document_id: 0,
-                thread_id: 0,
-                change_id: u64::MAX,
+                document_id: duplicate.document_id,
+                thread_id: duplicate.thread_id,
+                change_id: duplicate.change_id,
                 blob_id: BlobId::default(),
-                imap_uids: Vec::new(),
+                imap_uids: vec![duplicate.uid],
                 size: 0,
                 thread_recheck: None,
             }));

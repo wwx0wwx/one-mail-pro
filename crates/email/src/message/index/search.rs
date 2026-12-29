@@ -305,14 +305,19 @@ impl HeaderId {
 }
 
 pub fn header_value_match(header: &HeaderName<'_>, value: String) -> KeyValueMatch {
-    if matches!(
+    let value = if matches!(
         header,
         HeaderName::MessageId
             | HeaderName::InReplyTo
             | HeaderName::References
             | HeaderName::ResentMessageId
     ) {
-        KeyValueMatch::Equals(message_ids_query(value))
+        message_ids_query(value)
+    } else {
+        value
+    };
+    if value.is_empty() {
+        KeyValueMatch::Exists
     } else {
         KeyValueMatch::Contains(value)
     }

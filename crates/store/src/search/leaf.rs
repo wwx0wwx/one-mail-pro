@@ -31,6 +31,11 @@ pub(crate) enum Leaf {
         field: u8,
         words: Vec<CheekyHash>,
     },
+    Substring {
+        field: u8,
+        key: Option<Box<str>>,
+        value: String,
+    },
     Prefix {
         field: u8,
         prefix: Box<[u8]>,
@@ -112,6 +117,11 @@ impl Leaf {
                             }
                         }
                     }
+                    TextMatch::Substring => Leaf::Substring {
+                        field,
+                        key: None,
+                        value: crate::search::document::substring_query(value),
+                    },
                 }
             }
             SearchFilter::Integer { field, op, value } => {
@@ -130,9 +140,17 @@ impl Leaf {
                     .filter(|ch| !ch.is_control())
                     .map(|ch| ch.to_ascii_lowercase())
                     .collect::<String>();
+                if let KeyValueMatch::Contains(value) = op {
+                    return Leaf::Substring {
+                        field: field.u8_id(),
+                        key: Some(key.into_boxed_str()),
+                        value: crate::search::document::substring_query(value),
+                    };
+                }
                 let value = match op {
-                    KeyValueMatch::Equals(value) | KeyValueMatch::Contains(value) => value.as_str(),
+                    KeyValueMatch::Equals(value) => value.as_str(),
                     KeyValueMatch::Exists => "",
+                    KeyValueMatch::Contains(_) => unreachable!(),
                 };
                 let mut terms = Vec::new();
                 let mut distinct = DistinctTerms::default();
@@ -166,6 +184,7 @@ impl Leaf {
             Leaf::Groups { groups, .. } => groups.len(),
             Leaf::Terms { terms, .. } => terms.len(),
             Leaf::Phrase { words, .. } => words.len(),
+            Leaf::Substring { .. } => 0,
             Leaf::Prefix { .. } => 1,
             Leaf::Empty | Leaf::Resolved(_) | Leaf::UnsupportedRange => 0,
         }
@@ -189,6 +208,7 @@ impl Leaf {
                 probes.extend(words.iter().map(|hash| (*field, *hash)));
             }
             Leaf::Empty | Leaf::Prefix { .. } | Leaf::Resolved(_) | Leaf::UnsupportedRange => {}
+            Leaf::Substring { .. } => {}
         }
     }
 }

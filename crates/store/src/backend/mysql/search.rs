@@ -206,6 +206,15 @@ fn build_filter(query: &mut String, filters: &[SearchFilter]) -> Vec<Value> {
                 }
 
                 if field.is_text() {
+                    if matches!(op, TextMatch::Substring) {
+                        query.push_str("LOWER(");
+                        query.push_str(field.column());
+                        query.push_str(") LIKE ?");
+                        values.push(Value::Bytes(
+                            format!("%{}%", value.to_lowercase()).into_bytes(),
+                        ));
+                        continue;
+                    }
                     let text_query = match op {
                         TextMatch::Exact => format!("{value:?}"),
                         TextMatch::Standard => {
@@ -231,6 +240,7 @@ fn build_filter(query: &mut String, filters: &[SearchFilter]) -> Vec<Value> {
                             }
                             text_query
                         }
+                        TextMatch::Substring => unreachable!(),
                     };
                     let _ = write!(
                         query,
@@ -244,6 +254,7 @@ fn build_filter(query: &mut String, filters: &[SearchFilter]) -> Vec<Value> {
                         TextMatch::Prefix => {
                             let _ = write!(query, " LIKE CONCAT(?, '%')");
                         }
+                        TextMatch::Substring => unreachable!(),
                         _ => {
                             query.push_str(" = ?");
                         }

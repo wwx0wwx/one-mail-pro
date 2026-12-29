@@ -6,9 +6,13 @@
 
 use crate::Core;
 use ahash::AHashSet;
+#[cfg(test)]
+use aws_lc_rs::digest::digest;
+use aws_lc_rs::digest::{Context, SHA256};
 use lz4_flex::frame::FrameEncoder;
+use serde::{Deserialize, Serialize};
 use std::{
-    io::{BufWriter, Write},
+    io::{BufWriter, Read, Write},
     path::{Path, PathBuf},
     sync::mpsc::{self, SyncSender},
 };
@@ -20,6 +24,54 @@ use types::blob_hash::{BLOB_HASH_LEN, BlobHash};
 use utils::{UnwrapFailure, codec::leb128::Leb128, exit_failed};
 
 pub(super) const MAGIC_MARKER: u8 = 123;
+pub(super) const MANIFEST_FILE: &str = "backup_manifest.json";
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub(super) struct BackupManifest {
+    pub version: u32,
+    pub schema_version: u32,
+    pub complete: bool,
+    pub files: Vec<BackupManifestFile>,
+    pub rebuild_indexes: Vec<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub(super) struct BackupManifestFile {
+    pub name: String,
+    pub size: u64,
+    pub sha256: String,
+}
+
+#[cfg(test)]
+pub(super) fn sha256_hex(value: &[u8]) -> String {
+    digest(&SHA256, value)
+        .as_ref()
+        .iter()
+        .map(|byte| format!("{byte:02x}"))
+        .collect()
+}
+
+pub(super) fn sha256_file(path: &Path) -> std::io::Result<(u64, String)> {
+    let mut file = std::fs::File::open(path)?;
+    let mut context = Context::new(&SHA256);
+    let mut size = 0u64;
+    let mut buffer = [0u8; 64 * 1024];
+    loop {
+        let read = file.read(&mut buffer)?;
+        if read == 0 {
+            break;
+        }
+        context.update(&buffer[..read]);
+        size += read as u64;
+    }
+    let checksum = context
+        .finish()
+        .as_ref()
+        .iter()
+        .map(|byte| format!("{byte:02x}"))
+        .collect();
+    Ok((size, checksum))
+}
 
 #[derive(Debug, Clone, Copy, Hash, PartialEq, Eq)]
 pub(super) enum Family {
@@ -76,8 +128,15 @@ impl Core {
             .into_iter()
             .collect();
         }
+        let complete = params.families.len() == 8;
 
-        for subspace in params.families.into_iter().flat_map(|f| f.subspaces()) {
+        let subspaces = params
+            .families
+            .iter()
+            .flat_map(|family| family.subspaces())
+            .collect::<Vec<_>>();
+        for subspace in &subspaces {
+            let subspace = *subspace;
             let (async_handle, sync_handle) = if subspace == Subspace::Blobs {
                 self.backup_blobs(&params.dest, subspace, schema_version)
             } else {
@@ -90,6 +149,29 @@ impl Core {
         for handle in sync_handles {
             handle.join().expect("Failed to join thread");
         }
+
+        let mut files = Vec::with_capacity(subspaces.len());
+        for subspace in &subspaces {
+            let name = format!("subspace_{}", subspace.name());
+            let (size, sha256) = sha256_file(&params.dest.join(&name))
+                .failed("Failed to read exported backup for manifest");
+            files.push(BackupManifestFile { name, size, sha256 });
+        }
+        let manifest = BackupManifest {
+            version: 1,
+            schema_version,
+            complete,
+            files,
+            rebuild_indexes: ["SearchTerm", "SearchDocument", "SearchQueue"]
+                .into_iter()
+                .map(str::to_string)
+                .collect(),
+        };
+        std::fs::write(
+            params.dest.join(MANIFEST_FILE),
+            serde_json::to_vec_pretty(&manifest).failed("Failed to serialize backup manifest"),
+        )
+        .failed("Failed to write backup manifest");
     }
 
     fn backup_blobs(&self, dest: &Path, subspace: Subspace, schema_version: u32) -> TaskHandle {

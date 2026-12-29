@@ -181,6 +181,8 @@ pub const KV_LOCK_CONFIG_MIGRATION: u8 = 27;
 pub const KV_RATE_LIMIT_GATEWAY: u8 = 28;
 pub const KV_SCHEDULING: u8 = 29;
 pub const KV_RATE_LIMIT_SCHEDULING: u8 = 30;
+pub const KV_PENDING_SENT_COPY: u8 = 31;
+pub const KV_SEARCH_SUBSTRING_VERSION: u8 = 32;
 
 #[derive(Clone)]
 pub struct Server {

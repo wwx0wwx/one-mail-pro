@@ -110,6 +110,10 @@ impl Writer {
         self.buf.push(value);
     }
 
+    pub fn push_bytes(&mut self, value: &[u8]) {
+        self.buf.extend_from_slice(value);
+    }
+
     pub fn push_term(&mut self, term: &CheekyHash) {
         self.buf.push(term.len() as u8);
         self.buf.extend_from_slice(term.as_key());

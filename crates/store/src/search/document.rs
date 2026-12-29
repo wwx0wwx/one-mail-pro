@@ -177,6 +177,49 @@ impl IndexDocument {
     }
 }
 
+pub(crate) fn substring_query(value: &str) -> String {
+    sanitize_text(value).to_lowercase()
+}
+
+pub(crate) fn matches_substring(
+    document: &[u8],
+    field: u8,
+    key: Option<&str>,
+    value: &str,
+) -> Option<bool> {
+    let mut reader = codec::Reader::new(document);
+
+    for _ in 0..reader.leb128::<usize>()? {
+        reader.term()?;
+        reader.leb128::<u32>()?;
+    }
+    for _ in 0..reader.leb128::<usize>()? {
+        reader.u8()?;
+        let positions = reader.leb128::<usize>()?;
+        reader.skip_leb128(positions)?;
+    }
+
+    let Some(value_count) = reader.leb128::<usize>() else {
+        return Some(false);
+    };
+    for _ in 0..value_count {
+        let value_field = reader.u8()?;
+        let key_len = reader.leb128::<usize>()?;
+        let value_key = std::str::from_utf8(reader.slice(key_len)?).ok()?;
+        let value_len = reader.leb128::<usize>()?;
+        let stored = std::str::from_utf8(reader.slice(value_len)?).ok()?;
+        if value_field == field
+            && key.is_none_or(|key| key == value_key)
+            && (!stored.is_empty() || value.is_empty())
+            && stored.contains(value)
+        {
+            return Some(true);
+        }
+    }
+
+    Some(false)
+}
+
 impl SearchFilter {
     pub fn text_eq(field: impl Into<SearchField>, value: impl Into<String>) -> Self {
         SearchFilter::Text {
@@ -259,6 +302,19 @@ impl SearchFilter {
             field: field.into(),
             op,
             value: text,
+            language,
+        }
+    }
+
+    pub fn has_substring(
+        field: impl Into<SearchField>,
+        text: impl Into<String>,
+        language: Language,
+    ) -> Self {
+        SearchFilter::Text {
+            field: field.into(),
+            op: TextMatch::Substring,
+            value: text.into(),
             language,
         }
     }

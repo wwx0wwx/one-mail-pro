@@ -227,6 +227,16 @@ fn build_query(filters: &[SearchFilter]) -> Value {
                                 "match_phrase_prefix": { field.field_name(): value }
                             }));
                         }
+                        TextMatch::Substring => {
+                            conditions.push(json!({
+                                "wildcard": {
+                                    format!("{}.keyword", field.field_name()): {
+                                        "value": format!("*{value}*"),
+                                        "case_insensitive": true
+                                    }
+                                }
+                            }));
+                        }
                     }
                 } else {
                     let cond = if op == &TextMatch::Prefix {

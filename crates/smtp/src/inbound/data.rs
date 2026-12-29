@@ -33,10 +33,7 @@ use common::{
     scripts::ScriptModification,
 };
 use compact_str::{CompactString, ToCompactString};
-use email::{
-    mailbox::lookup::MailboxLookup,
-    message::ingest::{EmailIngest, IngestEmail, IngestSource},
-};
+use email::{mailbox::lookup::MailboxLookup, message::sent::SentCopy};
 use mail_auth::{
     AuthenticatedMessage, AuthenticationResults, Dkim2Result, DkimResult, DmarcResult, ReceivedSpf,
     SpfOutput, SpfResult,
@@ -931,6 +928,51 @@ impl<T: SessionStream> Session<T> {
         let dkim2_verified = dkim2_output.as_ref().or(dkim2_proof.as_ref());
         let quotas = self.server.queue_quotas(&message).await;
         let queue_id = message.queue_id;
+        let sent_copy = if origin == MessageOrigin::Client
+            && self.is_authenticated()
+            && let Some(access_token) = self.data.access_token.clone()
+        {
+            let account_id = access_token.account_id();
+            let mailbox_id = match self
+                .server
+                .mailbox_id_by_role(account_id, SpecialUse::Sent)
+                .await
+            {
+                Ok(Some(mailbox_id)) => Some(mailbox_id),
+                Ok(None) => None,
+                Err(err) => {
+                    trc::error!(
+                        err.span_id(self.data.session_id)
+                            .details("Failed to locate Sent mailbox")
+                    );
+                    return (b"451 4.3.5 Unable to accept message at this time.\r\n"[..]).into();
+                }
+            };
+            if let Some(mailbox_id) = mailbox_id {
+                let mut sent_message = Vec::with_capacity(headers.len() + raw_message.len());
+                sent_message.extend_from_slice(&headers);
+                sent_message.extend_from_slice(raw_message);
+                if MessageParser::new().parse(&sent_message).is_none() {
+                    return (b"451 4.3.5 Unable to save message copy.\r\n"[..]).into();
+                }
+                if let Err(err) = self
+                    .server
+                    .check_sent_copy_quota(account_id, sent_message.len())
+                    .await
+                {
+                    trc::error!(
+                        err.span_id(self.data.session_id)
+                            .details("Insufficient quota for Sent mailbox copy")
+                    );
+                    return (b"452 4.3.1 Mail system full, try again later.\r\n"[..]).into();
+                }
+                Some((account_id, mailbox_id, sent_message))
+            } else {
+                None
+            }
+        } else {
+            None
+        };
         match message
             .queue(
                 QueueParams::new(raw_message, self.data.session_id, &self.server)
@@ -949,60 +991,63 @@ impl<T: SessionStream> Session<T> {
             QueueOutcome::Queued => {
                 self.state = State::Accepted(queue_id);
                 self.data.messages_sent += 1;
-                if origin == MessageOrigin::Client
-                    && self.is_authenticated()
-                    && let Some(access_token) = self.data.access_token.clone()
-                {
-                    let account_id = access_token.account_id();
+                if let Some((account_id, mailbox_id, sent_message)) = sent_copy {
                     match self
                         .server
-                        .mailbox_id_by_role(account_id, SpecialUse::Sent)
+                        .persist_sent_copy(
+                            account_id,
+                            mailbox_id,
+                            self.data.session_id,
+                            &sent_message,
+                        )
                         .await
                     {
-                        Ok(Some(mailbox_id)) => {
-                            let mut sent_message =
-                                Vec::with_capacity(headers.len() + raw_message.len());
-                            sent_message.extend_from_slice(&headers);
-                            sent_message.extend_from_slice(raw_message);
-                            if let Some(parsed_message) = MessageParser::new().parse(&sent_message)
+                        Ok(()) => {
+                            if let Err(err) = self
+                                .server
+                                .save_sent_copy(
+                                    account_id,
+                                    mailbox_id,
+                                    self.data.session_id,
+                                    &sent_message,
+                                )
+                                .await
                             {
-                                if let Err(err) = self
-                                    .server
-                                    .email_ingest(IngestEmail {
-                                        raw_message: &sent_message,
-                                        blob_hash: None,
-                                        message: Some(&parsed_message),
-                                        access_token: &access_token,
-                                        mailbox_ids: vec![mailbox_id],
-                                        keywords: Vec::new(),
-                                        received_at: None,
-                                        source: IngestSource::Jmap {
-                                            train_classifier: false,
-                                        },
-                                        metadata: None,
-                                        session_id: self.data.session_id,
-                                    })
-                                    .await
-                                {
-                                    trc::error!(
-                                        err.span_id(self.data.session_id)
-                                            .details("Failed to save SMTP submission in Sent")
-                                    );
-                                }
-                            } else {
-                                trc::event!(
-                                    Smtp(SmtpEvent::MessageParseFailed),
-                                    SpanId = self.data.session_id,
-                                    Details = "Failed to parse copy for Sent mailbox",
+                                trc::error!(
+                                    err.span_id(self.data.session_id)
+                                        .details("Delayed saving SMTP submission in Sent")
+                                );
+                            } else if let Err(err) = self
+                                .server
+                                .complete_sent_copy(account_id, mailbox_id, &sent_message)
+                                .await
+                            {
+                                trc::error!(
+                                    err.span_id(self.data.session_id)
+                                        .details("Failed to clear pending Sent copy")
                                 );
                             }
                         }
-                        Ok(None) => {}
                         Err(err) => {
                             trc::error!(
                                 err.span_id(self.data.session_id)
-                                    .details("Failed to locate Sent mailbox")
+                                    .details("Failed to persist pending Sent copy")
                             );
+                            if let Err(err) = self
+                                .server
+                                .save_sent_copy(
+                                    account_id,
+                                    mailbox_id,
+                                    self.data.session_id,
+                                    &sent_message,
+                                )
+                                .await
+                            {
+                                trc::error!(
+                                    err.span_id(self.data.session_id)
+                                        .details("Failed to save SMTP submission in Sent")
+                                );
+                            }
                         }
                     }
                 }
