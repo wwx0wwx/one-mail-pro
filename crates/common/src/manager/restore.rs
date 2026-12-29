@@ -29,22 +29,49 @@ use types::{collection::Collection, field::Field};
 use utils::{UnwrapFailure, exit_failed, failed};
 
 impl Core {
-    pub async fn restore(&self, src: PathBuf) {
+    pub async fn restore(&self, src: PathBuf, allow_legacy: bool) {
         // Backup the core
-        let manifest = src
-            .is_dir()
-            .then(|| std::fs::read(src.join(MANIFEST_FILE)).ok())
-            .flatten()
-            .map(|contents| {
-                serde_json::from_slice::<BackupManifest>(&contents)
-                    .failed("Failed to parse backup manifest")
-            });
+        let manifest = if src.is_dir() {
+            match std::fs::read(src.join(MANIFEST_FILE)) {
+                Ok(contents) => Some(
+                    serde_json::from_slice::<BackupManifest>(&contents)
+                        .failed("Failed to parse backup manifest"),
+                ),
+                Err(err) if err.kind() == ErrorKind::NotFound => None,
+                Err(err) => failed(&format!(
+                    "Failed to read backup manifest {}: {err}",
+                    src.join(MANIFEST_FILE).display()
+                )),
+            }
+        } else {
+            None
+        };
         if let Some(manifest) = &manifest {
             validate_manifest(&src, manifest).unwrap_or_else(|message| failed(&message));
         } else if src.is_dir() {
+            if !allow_legacy {
+                failed(&format!(
+                    "Backup manifest {} is missing. Re-export with this version or pass \
+                     --allow-legacy-import to import a legacy backup.",
+                    MANIFEST_FILE
+                ));
+            }
+            let missing = missing_legacy_files(&src);
+            if !missing.is_empty() {
+                eprintln!("Legacy backup is incomplete; missing required data files:");
+                for name in missing {
+                    eprintln!("  {name}");
+                }
+                exit_failed();
+            }
             eprintln!(
-                "Legacy backup without {}, completeness cannot be verified.",
+                "Legacy backup without {}, using explicit compatibility mode.",
                 MANIFEST_FILE
+            );
+        } else if !allow_legacy {
+            failed(
+                "A single store dump requires --allow-legacy-import. Prefer a directory backup \
+                 containing backup_manifest.json.",
             );
         }
 
@@ -115,6 +142,15 @@ impl Core {
             .await
             .failed("Failed to schedule search index rebuild");
     }
+}
+
+fn missing_legacy_files(root: &Path) -> Vec<String> {
+    Subspace::ALL
+        .iter()
+        .filter(|subspace| subspace.family().is_some())
+        .map(|subspace| format!("subspace_{}", subspace.name()))
+        .filter(|name| !root.join(name).is_file())
+        .collect()
 }
 
 fn validate_manifest(root: &Path, manifest: &BackupManifest) -> Result<(), String> {
@@ -385,10 +421,10 @@ impl KeyValueReader {
 
 #[cfg(test)]
 mod manifest_tests {
-    use super::validate_manifest;
+    use super::{missing_legacy_files, validate_manifest};
     use crate::{
         DATABASE_SCHEMA_VERSION,
-        manager::backup::{BackupManifest, BackupManifestFile, sha256_hex},
+        manager::backup::{BackupFamily, BackupManifest, BackupManifestFile, sha256_hex},
     };
     use std::sync::atomic::{AtomicU64, Ordering};
 
@@ -426,6 +462,31 @@ mod manifest_tests {
             validate_manifest(&directory, &manifest)
                 .unwrap_err()
                 .contains("incomplete")
+        );
+        std::fs::remove_dir_all(directory).unwrap();
+    }
+
+    #[test]
+    fn legacy_preflight_detects_a_missing_blob_subspace() {
+        let directory = std::env::temp_dir().join(format!(
+            "onemailpro-restore-legacy-{}-{}",
+            std::process::id(),
+            SEQUENCE.fetch_add(1, Ordering::Relaxed)
+        ));
+        std::fs::create_dir_all(&directory).unwrap();
+        for subspace in store::Subspace::ALL
+            .iter()
+            .filter(|subspace| subspace.family().is_some())
+        {
+            if *subspace != store::Subspace::Blobs {
+                std::fs::write(directory.join(format!("subspace_{}", subspace.name())), [])
+                    .unwrap();
+            }
+        }
+        let missing = missing_legacy_files(&directory);
+        assert_eq!(
+            missing,
+            vec![format!("subspace_{}", store::Subspace::Blobs.name())]
         );
         std::fs::remove_dir_all(directory).unwrap();
     }

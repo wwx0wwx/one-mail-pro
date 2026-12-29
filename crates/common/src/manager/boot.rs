@@ -56,6 +56,7 @@ Options:
   -c, --config <PATH>              Start server with the specified configuration file
   -e, --export <PATH>              Export all store data to a specific path
   -i, --import <PATH>              Import store data from a specific path
+      --allow-legacy-import        Allow importing a directory backup without backup_manifest.json
   -o, --console                    Open the store console
   -r, --restore-backup <PATH>      Restore the data store from a local backup directory, then exit
       --backup-name <NAME>         Backup to restore (default: the newest one in the directory)
@@ -69,7 +70,7 @@ Options:
 #[derive(PartialEq, Eq)]
 enum StoreOp {
     Export(BackupParams),
-    Import(PathBuf),
+    Import(PathBuf, bool),
     Console,
     None,
 }
@@ -82,6 +83,7 @@ impl BootManager {
         let mut restore_backup_name = None;
         let mut restore_key_file: Option<PathBuf> = None;
         let mut restore_mode = RestoreMode::RequireEmpty;
+        let mut allow_legacy_import = false;
 
         if config_path.is_none() {
             let mut args = std::env::args().skip(1);
@@ -93,7 +95,13 @@ impl BootManager {
             }) {
                 let (key, value) = if let Some((key, value)) = arg.split_once('=') {
                     (key.to_string(), Some(value.trim().to_string()))
-                } else if hashify::set!(arg.as_bytes(), "console", "o", "force") {
+                } else if hashify::set!(
+                    arg.as_bytes(),
+                    "console",
+                    "o",
+                    "force",
+                    "allow-legacy-import"
+                ) {
                     (arg, None)
                 } else {
                     (arg, args.next())
@@ -115,7 +123,13 @@ impl BootManager {
                         import_export = StoreOp::Export(BackupParams::new(value.into()));
                     }
                     ("import" | "i", Some(value)) => {
-                        import_export = StoreOp::Import(value.into());
+                        import_export = StoreOp::Import(value.into(), false);
+                    }
+                    ("allow-legacy-import", None) => {
+                        allow_legacy_import = true;
+                        if let StoreOp::Import(path, _) = import_export {
+                            import_export = StoreOp::Import(path, true);
+                        }
                     }
                     ("console" | "o", None) => {
                         import_export = StoreOp::Console;
@@ -148,6 +162,9 @@ impl BootManager {
                     eprintln!("Missing '--config' argument for import/export/restore.")
                 }
                 std::process::exit(0);
+            }
+            if let StoreOp::Import(path, _) = import_export {
+                import_export = StoreOp::Import(path, allow_legacy_import);
             }
         }
 
@@ -320,14 +337,14 @@ impl BootManager {
                 drop(bootstrap);
                 runtime::exit(0);
             }
-            StoreOp::Import(path) => {
+            StoreOp::Import(path, allow_legacy) => {
                 // Enable telemetry
                 telemetry.enable(false);
 
                 // Parse settings and restore
                 Core::parse(&mut bootstrap, storage)
                     .await
-                    .restore(path)
+                    .restore(path, allow_legacy)
                     .await;
                 drop(bootstrap);
                 runtime::exit(0);

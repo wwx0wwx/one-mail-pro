@@ -5,28 +5,21 @@
  */
 
 use crate::message::{
-    index::{
-        MAX_MESSAGE_PARTS, attachment::AttachmentText, extractors::VisitText,
-        subject::search_subject,
-    },
+    index::{MAX_MESSAGE_PARTS, attachment::AttachmentText, subject::search_subject},
     metadata::{
         AddressHeader, AddressItem, Addresses, ArchivedMessageMetadata, EnvelopeView, HeaderId,
         HeaderList, Occurrence, PartFlags, PartKind, PartSource, PartView,
     },
 };
 use common::config::mailstore::email::ExtractLimits;
-use mail_parser::{HeaderForm, HeaderName, HeaderValue, html_to_text};
-use nlp::{
-    language::{
-        Language,
-        detect::{LanguageDetector, MIN_LANGUAGE_SCORE},
-    },
-    tokenizers::word::WordTokenizer,
+use mail_parser::{HeaderForm, HeaderName, html_to_text};
+use nlp::language::{
+    Language,
+    detect::{LanguageDetector, MIN_LANGUAGE_SCORE},
 };
-use std::{borrow::Cow, str::from_utf8};
+use std::borrow::Cow;
 use store::{
     ahash::AHashSet,
-    backend::MAX_TOKEN_LENGTH,
     search::{EmailSearchField, IndexDocument, KeyValueMatch, SearchField},
     write::SearchIndex,
 };
@@ -216,9 +209,15 @@ impl DocumentBuilder<'_> {
         for header in root.iter().rev() {
             match header.id() {
                 id @ (HeaderId::FROM | HeaderId::TO | HeaderId::CC | HeaderId::BCC) => {
-                    if index_headers && let Some(name) = id.as_str() {
-                        self.document
-                            .insert_key_value(EmailSearchField::Headers, name, "");
+                    if index_headers
+                        && let Some(name) = id.as_str()
+                        && let Some(field) = headers.get(header.field_range())
+                    {
+                        self.document.insert_key_value(
+                            EmailSearchField::Headers,
+                            name,
+                            id.key_value(header.raw_value_in(field)),
+                        );
                     }
                 }
                 HeaderId::SUBJECT => {
@@ -256,51 +255,26 @@ impl DocumentBuilder<'_> {
 }
 
 impl HeaderId {
-    fn key_value_form(self) -> Option<HeaderForm> {
-        match self {
-            HeaderId::REPLY_TO | HeaderId::SENDER | HeaderId::LIST_ID => {
-                Some(HeaderForm::Addresses)
-            }
-            HeaderId::COMMENTS
-            | HeaderId::CONTENT_DESCRIPTION
-            | HeaderId::CONTENT_LOCATION
-            | HeaderId::CONTENT_TRANSFER_ENCODING => Some(HeaderForm::Text),
-            HeaderId::IN_REPLY_TO
-            | HeaderId::MESSAGE_ID
-            | HeaderId::REFERENCES
-            | HeaderId::RESENT_MESSAGE_ID
-            | HeaderId::CONTENT_ID => Some(HeaderForm::MessageIds),
-            HeaderId::KEYWORDS | HeaderId::CONTENT_LANGUAGE => Some(HeaderForm::CommaList),
-            _ => None,
-        }
-    }
-
     fn key_value(self, raw: &[u8]) -> String {
-        let mut value = String::with_capacity(raw.len());
-        let mut push = |text: &str| {
-            if !value.is_empty() {
-                value.push(' ');
-            }
-            value.push_str(text);
-        };
-        if let Some(form) = self.key_value_form() {
-            let parsed = form.parse(raw);
-            match parsed.value() {
-                parsed @ HeaderValue::Address(_) => {
-                    parsed.visit_addresses(|_, text| push(text));
-                    return value;
+        let text = String::from_utf8_lossy(raw);
+        let mut value = String::with_capacity(text.len());
+        let mut last_is_space = true;
+        for ch in text.chars() {
+            match ch {
+                '\x09'..='\x0d' | ' ' => {
+                    if !last_is_space {
+                        value.push(' ');
+                        last_is_space = true;
+                    }
                 }
-                parsed @ (HeaderValue::Text(_) | HeaderValue::TextList(_)) => {
-                    parsed.visit_text(&mut push);
-                    return value;
+                '\0'..='\x1f' | '\x7f'..='\u{9f}' => {}
+                ch => {
+                    value.push(ch);
+                    last_is_space = false;
                 }
-                _ => {}
             }
         }
-        for word in WordTokenizer::new(from_utf8(raw).unwrap_or_default(), MAX_TOKEN_LENGTH) {
-            push(word.word.as_ref());
-        }
-        value
+        value.trim().to_string()
     }
 }
 
@@ -434,6 +408,35 @@ impl<'a> EnvelopeView<'a> {
                 self.addresses(AddressHeader::Bcc, Occurrence::All),
             ),
         ]
+    }
+}
+
+#[cfg(test)]
+mod header_value_tests {
+    use super::HeaderId;
+
+    #[test]
+    fn preserves_punctuation_in_custom_header_values() {
+        assert_eq!(
+            HeaderId::OTHER.key_value(b"abc-867-Custom"),
+            "abc-867-Custom"
+        );
+    }
+
+    #[test]
+    fn preserves_address_substrings_and_folded_whitespace() {
+        assert_eq!(
+            HeaderId::FROM.key_value(b"Alice  <alice@example.com>\r\n"),
+            "Alice <alice@example.com>"
+        );
+    }
+
+    #[test]
+    fn preserves_message_id_for_substring_matching() {
+        assert_eq!(
+            HeaderId::MESSAGE_ID.key_value(b" <abc-123@example.com> "),
+            "<abc-123@example.com>"
+        );
     }
 }
 

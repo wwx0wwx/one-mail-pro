@@ -133,13 +133,54 @@ fn backup_path(path: &Path) -> PathBuf {
 
 static TEMP_FILE_SEQUENCE: AtomicU64 = AtomicU64::new(0);
 
-async fn write_data_store_atomic(path: &Path, contents: &[u8]) -> io::Result<()> {
+fn temp_path_for(path: &Path) -> PathBuf {
     let sequence = TEMP_FILE_SEQUENCE.fetch_add(1, Ordering::Relaxed);
     let file_name = path.file_name().unwrap_or_default().to_string_lossy();
-    let temp_path = path.with_file_name(format!(
+    path.with_file_name(format!(
         ".{file_name}.tmp.{}.{sequence}",
         std::process::id()
-    ));
+    ))
+}
+
+async fn sync_parent(path: &Path) -> io::Result<()> {
+    #[cfg(unix)]
+    if let Some(parent) = path.parent() {
+        OpenOptions::new()
+            .read(true)
+            .open(parent)
+            .await?
+            .sync_all()
+            .await?;
+    }
+    Ok(())
+}
+
+async fn write_file_atomic(path: &Path, contents: &[u8]) -> io::Result<()> {
+    let temp_path = temp_path_for(path);
+    let mut options = OpenOptions::new();
+    options.write(true).create_new(true);
+    #[cfg(unix)]
+    options.mode(DATA_STORE_FILE_MODE);
+    let result = async {
+        let mut file = options.open(&temp_path).await?;
+        #[cfg(unix)]
+        file.set_permissions(Permissions::from_mode(DATA_STORE_FILE_MODE))
+            .await?;
+        file.write_all(contents).await?;
+        file.sync_all().await?;
+        drop(file);
+        tokio::fs::rename(&temp_path, path).await?;
+        sync_parent(path).await
+    }
+    .await;
+    if result.is_err() {
+        let _ = tokio::fs::remove_file(&temp_path).await;
+    }
+    result
+}
+
+async fn write_data_store_atomic(path: &Path, contents: &[u8]) -> io::Result<()> {
+    let temp_path = temp_path_for(path);
     let backup_path = backup_path(path);
 
     let mut options = OpenOptions::new();
@@ -156,25 +197,18 @@ async fn write_data_store_atomic(path: &Path, contents: &[u8]) -> io::Result<()>
         drop(file);
 
         if tokio::fs::try_exists(path).await? {
-            tokio::fs::copy(path, &backup_path).await?;
-            OpenOptions::new()
-                .read(true)
-                .open(&backup_path)
-                .await?
-                .sync_all()
-                .await?;
+            let current = tokio::fs::read(path).await?;
+            if std::str::from_utf8(&current)
+                .ok()
+                .and_then(|contents| parse_data_store(contents).ok())
+                .is_some()
+            {
+                write_file_atomic(&backup_path, &current).await?;
+            }
         }
 
         tokio::fs::rename(&temp_path, path).await?;
-        #[cfg(unix)]
-        if let Some(parent) = path.parent() {
-            OpenOptions::new()
-                .read(true)
-                .open(parent)
-                .await?
-                .sync_all()
-                .await?;
-        }
+        sync_parent(path).await?;
         Ok(())
     }
     .await;
@@ -234,12 +268,14 @@ mod atomic_write_tests {
         ));
         tokio::fs::create_dir_all(&directory).await.unwrap();
         let path = directory.join("data_store.json");
-        tokio::fs::write(&path, b"first").await.unwrap();
+        let first = serde_json::to_vec(&DataStore::default()).unwrap();
+        let second = serde_json::to_vec_pretty(&DataStore::default()).unwrap();
+        tokio::fs::write(&path, &first).await.unwrap();
 
-        write_data_store_atomic(&path, b"second").await.unwrap();
+        write_data_store_atomic(&path, &second).await.unwrap();
 
-        assert_eq!(tokio::fs::read(&path).await.unwrap(), b"second");
-        assert_eq!(tokio::fs::read(backup_path(&path)).await.unwrap(), b"first");
+        assert_eq!(tokio::fs::read(&path).await.unwrap(), second);
+        assert_eq!(tokio::fs::read(backup_path(&path)).await.unwrap(), first);
         tokio::fs::remove_dir_all(directory).await.unwrap();
     }
 
@@ -263,6 +299,35 @@ mod atomic_write_tests {
 
         let inner = RegistryStoreInner::new(path);
         assert!(matches!(inner.read_data_store().await, RegistryInit::Ok(_)));
+        tokio::fs::remove_dir_all(directory).await.unwrap();
+    }
+
+    #[tokio::test]
+    async fn saving_after_fallback_keeps_the_last_valid_backup() {
+        let directory = std::env::temp_dir().join(format!(
+            "onemailpro-config-{}-{}",
+            std::process::id(),
+            super::TEMP_FILE_SEQUENCE.fetch_add(1, std::sync::atomic::Ordering::Relaxed)
+        ));
+        tokio::fs::create_dir_all(&directory).await.unwrap();
+        let path = directory.join("data_store.json");
+        let previous = backup_path(&path);
+        let old_valid = serde_json::to_vec(&DataStore::default()).unwrap();
+        let new_valid = serde_json::to_vec_pretty(&DataStore::default()).unwrap();
+        tokio::fs::write(&path, b"{broken").await.unwrap();
+        tokio::fs::write(&previous, &old_valid).await.unwrap();
+
+        let inner = RegistryStoreInner::new(path.clone());
+        assert!(matches!(inner.read_data_store().await, RegistryInit::Ok(_)));
+
+        write_data_store_atomic(&path, &new_valid).await.unwrap();
+        assert_eq!(tokio::fs::read(&previous).await.unwrap(), old_valid);
+
+        tokio::fs::write(&path, b"{broken again").await.unwrap();
+        assert!(matches!(inner.read_data_store().await, RegistryInit::Ok(_)));
+
+        write_data_store_atomic(&path, &old_valid).await.unwrap();
+        assert_eq!(tokio::fs::read(&previous).await.unwrap(), old_valid);
         tokio::fs::remove_dir_all(directory).await.unwrap();
     }
 }

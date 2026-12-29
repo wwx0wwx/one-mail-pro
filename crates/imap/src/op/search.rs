@@ -599,34 +599,8 @@ impl<T: SessionStream> SessionData<T> {
                                     language,
                                 ));
                             }
-                            header @ (HeaderName::From
-                            | HeaderName::To
-                            | HeaderName::Cc
-                            | HeaderName::Bcc) => {
-                                filters.push(SearchFilter::has_text(
-                                    match header {
-                                        HeaderName::From => EmailSearchField::From,
-                                        HeaderName::To => EmailSearchField::To,
-                                        HeaderName::Cc => EmailSearchField::Cc,
-                                        HeaderName::Bcc => EmailSearchField::Bcc,
-                                        _ => unreachable!(),
-                                    },
-                                    value,
-                                    Language::None,
-                                ));
-                            }
                             header => {
-                                let op = if value.is_empty() {
-                                    KeyValueMatch::Exists
-                                } else {
-                                    header_value_match(&header, value)
-                                };
-
-                                filters.push(SearchFilter::KeyValue {
-                                    field: EmailSearchField::Headers.into(),
-                                    key: header.as_str().to_lowercase(),
-                                    op,
-                                });
+                                filters.push(header_search_filter(&header, value));
                             }
                         }
                     }
@@ -756,6 +730,53 @@ impl<T: SessionStream> SessionData<T> {
             .await
             .map(|res| (res, include_highest_modseq))
             .caused_by(trc::location!())
+    }
+}
+
+fn header_search_filter(header: &HeaderName<'_>, value: String) -> SearchFilter {
+    let op = if value.is_empty() {
+        KeyValueMatch::Exists
+    } else {
+        header_value_match(header, value)
+    };
+    SearchFilter::KeyValue {
+        field: EmailSearchField::Headers.into(),
+        key: header.as_str().to_lowercase(),
+        op,
+    }
+}
+
+#[cfg(test)]
+mod header_search_tests {
+    use super::header_search_filter;
+    use mail_parser::HeaderName;
+    use store::search::{EmailSearchField, KeyValueMatch, SearchFilter};
+
+    #[test]
+    fn address_header_uses_raw_substring_filter() {
+        let filter = header_search_filter(&HeaderName::From, "user@example".to_string());
+        assert_eq!(
+            filter,
+            SearchFilter::KeyValue {
+                field: EmailSearchField::Headers.into(),
+                key: "from".to_string(),
+                op: KeyValueMatch::Contains("user@example".to_string()),
+            }
+        );
+    }
+
+    #[test]
+    fn message_id_header_uses_substring_filter() {
+        let filter =
+            header_search_filter(&HeaderName::MessageId, "<abc-123@example.com>".to_string());
+        assert_eq!(
+            filter,
+            SearchFilter::KeyValue {
+                field: EmailSearchField::Headers.into(),
+                key: "message-id".to_string(),
+                op: KeyValueMatch::Contains("abc-123@example.com".to_string()),
+            }
+        );
     }
 }
 

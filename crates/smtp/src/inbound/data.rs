@@ -955,17 +955,6 @@ impl<T: SessionStream> Session<T> {
                 if MessageParser::new().parse(&sent_message).is_none() {
                     return (b"451 4.3.5 Unable to save message copy.\r\n"[..]).into();
                 }
-                if let Err(err) = self
-                    .server
-                    .check_sent_copy_quota(account_id, sent_message.len())
-                    .await
-                {
-                    trc::error!(
-                        err.span_id(self.data.session_id)
-                            .details("Insufficient quota for Sent mailbox copy")
-                    );
-                    return (b"452 4.3.1 Mail system full, try again later.\r\n"[..]).into();
-                }
                 Some((account_id, mailbox_id, sent_message))
             } else {
                 None
@@ -973,7 +962,71 @@ impl<T: SessionStream> Session<T> {
         } else {
             None
         };
-        match message
+        let sent_copy_account = sent_copy.as_ref().map(|(account_id, ..)| *account_id);
+        if let Some(account_id) = sent_copy_account {
+            match self.server.lock_sent_copy(account_id).await {
+                Ok(true) => {}
+                Ok(false) => {
+                    trc::error!(
+                        trc::EventType::MessageIngest(trc::MessageIngestEvent::Error)
+                            .into_err()
+                            .span_id(self.data.session_id)
+                            .details("Timed out waiting for Sent copy quota reservation")
+                    );
+                    return (b"451 4.3.5 Unable to reserve mailbox quota, try again later.\r\n"[..])
+                        .into();
+                }
+                Err(err) => {
+                    trc::error!(
+                        err.span_id(self.data.session_id)
+                            .details("Failed to lock Sent copy quota reservation")
+                    );
+                    return (b"451 4.3.5 Unable to reserve mailbox quota, try again later.\r\n"[..])
+                        .into();
+                }
+            }
+        }
+        if let Some((account_id, mailbox_id, sent_message)) = sent_copy.as_ref() {
+            if let Err(err) = self
+                .server
+                .check_sent_copy_quota(*account_id, sent_message.len())
+                .await
+            {
+                trc::error!(
+                    err.span_id(self.data.session_id)
+                        .details("Insufficient quota for Sent mailbox copy")
+                );
+                if let Some(account_id) = sent_copy_account
+                    && let Err(err) = self.server.unlock_sent_copy(account_id).await
+                {
+                    trc::error!(
+                        err.span_id(self.data.session_id)
+                            .details("Failed to release Sent copy quota lock")
+                    );
+                }
+                return (b"452 4.3.1 Mail system full, try again later.\r\n"[..]).into();
+            }
+            if let Err(err) = self
+                .server
+                .persist_sent_copy(*account_id, *mailbox_id, self.data.session_id, sent_message)
+                .await
+            {
+                trc::error!(
+                    err.span_id(self.data.session_id)
+                        .details("Failed to persist pending Sent copy before queueing")
+                );
+                if let Some(account_id) = sent_copy_account
+                    && let Err(err) = self.server.unlock_sent_copy(account_id).await
+                {
+                    trc::error!(
+                        err.span_id(self.data.session_id)
+                            .details("Failed to release Sent copy quota lock")
+                    );
+                }
+                return (b"451 4.3.5 Unable to save message copy, try again later.\r\n"[..]).into();
+            }
+        }
+        let response: Vec<u8> = match message
             .queue(
                 QueueParams::new(raw_message, self.data.session_id, &self.server)
                     .with_train_spam(train_spam)
@@ -991,77 +1044,72 @@ impl<T: SessionStream> Session<T> {
             QueueOutcome::Queued => {
                 self.state = State::Accepted(queue_id);
                 self.data.messages_sent += 1;
-                if let Some((account_id, mailbox_id, sent_message)) = sent_copy {
-                    match self
+                if let Some((account_id, mailbox_id, sent_message)) = sent_copy.as_ref() {
+                    if let Err(err) = self
                         .server
-                        .persist_sent_copy(
-                            account_id,
-                            mailbox_id,
+                        .save_sent_copy(
+                            *account_id,
+                            *mailbox_id,
                             self.data.session_id,
-                            &sent_message,
+                            sent_message,
                         )
                         .await
                     {
-                        Ok(()) => {
-                            if let Err(err) = self
-                                .server
-                                .save_sent_copy(
-                                    account_id,
-                                    mailbox_id,
-                                    self.data.session_id,
-                                    &sent_message,
-                                )
-                                .await
-                            {
-                                trc::error!(
-                                    err.span_id(self.data.session_id)
-                                        .details("Delayed saving SMTP submission in Sent")
-                                );
-                            } else if let Err(err) = self
-                                .server
-                                .complete_sent_copy(account_id, mailbox_id, &sent_message)
-                                .await
-                            {
-                                trc::error!(
-                                    err.span_id(self.data.session_id)
-                                        .details("Failed to clear pending Sent copy")
-                                );
-                            }
-                        }
-                        Err(err) => {
-                            trc::error!(
-                                err.span_id(self.data.session_id)
-                                    .details("Failed to persist pending Sent copy")
-                            );
-                            if let Err(err) = self
-                                .server
-                                .save_sent_copy(
-                                    account_id,
-                                    mailbox_id,
-                                    self.data.session_id,
-                                    &sent_message,
-                                )
-                                .await
-                            {
-                                trc::error!(
-                                    err.span_id(self.data.session_id)
-                                        .details("Failed to save SMTP submission in Sent")
-                                );
-                            }
-                        }
+                        trc::error!(
+                            err.span_id(self.data.session_id)
+                                .details("Delayed saving SMTP submission in Sent")
+                        );
+                    } else if let Err(err) = self
+                        .server
+                        .complete_sent_copy(*account_id, *mailbox_id, sent_message)
+                        .await
+                    {
+                        trc::error!(
+                            err.span_id(self.data.session_id)
+                                .details("Failed to clear pending Sent copy")
+                        );
                     }
                 }
-                format!("250 2.0.0 Message queued with id {queue_id:x}.\r\n")
-                    .into_bytes()
-                    .into()
+                format!("250 2.0.0 Message queued with id {queue_id:x}.\r\n").into_bytes()
             }
             QueueOutcome::QuotaExceeded => {
-                (b"452 4.3.1 Mail system full, try again later.\r\n"[..]).into()
+                if let Some((account_id, mailbox_id, sent_message)) = sent_copy.as_ref()
+                    && let Err(err) = self
+                        .server
+                        .complete_sent_copy(*account_id, *mailbox_id, sent_message)
+                        .await
+                {
+                    trc::error!(
+                        err.span_id(self.data.session_id)
+                            .details("Failed to clear pending Sent copy after quota rejection")
+                    );
+                }
+                b"452 4.3.1 Mail system full, try again later.\r\n".to_vec()
             }
             QueueOutcome::Failed => {
-                (b"451 4.3.5 Unable to accept message at this time.\r\n"[..]).into()
+                if let Some((account_id, mailbox_id, sent_message)) = sent_copy.as_ref()
+                    && let Err(err) = self
+                        .server
+                        .complete_sent_copy(*account_id, *mailbox_id, sent_message)
+                        .await
+                {
+                    trc::error!(
+                        err.span_id(self.data.session_id)
+                            .details("Failed to clear pending Sent copy after queue failure")
+                    );
+                }
+                b"451 4.3.5 Unable to accept message at this time.\r\n".to_vec()
             }
+        };
+        if let Some(account_id) = sent_copy_account
+            && let Err(err) = self.server.unlock_sent_copy(account_id).await
+        {
+            trc::error!(
+                err.span_id(self.data.session_id)
+                    .details("Failed to release Sent copy quota lock")
+            );
         }
+        response.into()
     }
 
     pub async fn build_message(

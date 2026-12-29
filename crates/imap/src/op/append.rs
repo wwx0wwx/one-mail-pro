@@ -16,6 +16,7 @@ use email::{
         group::{IngestGroup, ThreadKey},
         recheck::ThreadRecheck,
     },
+    message::sent::SentCopy,
 };
 use imap_proto::{
     Command, ResponseCode, StatusResponse,
@@ -212,6 +213,31 @@ impl<T: SessionStream> SessionData<T> {
                 Some(parsed) if grouping => ThreadKey::new(parsed),
                 _ => ThreadKey::default(),
             };
+            if let Some(existing) = self
+                .server
+                .find_sent_copy(account_id, mailbox_id, &message.message)
+                .await
+                .map_err(|err| append_error(err).id(arguments.tag.clone()))?
+            {
+                match group.flush(&self.server).await {
+                    Ok(emails) => appended(
+                        emails,
+                        account_id,
+                        recheck,
+                        &mut created,
+                        &mut last_change_id,
+                    ),
+                    Err(err) => return Err(append_error(err).id(arguments.tag)),
+                }
+                if let Some(&uid) = existing.imap_uids.first() {
+                    created.push(Row {
+                        uid,
+                        id: existing.document_id,
+                    });
+                    last_change_id = Some(existing.change_id);
+                }
+                continue;
+            }
             if group.must_flush_before(message.message.len()) {
                 match group.flush(&self.server).await {
                     Ok(emails) => appended(

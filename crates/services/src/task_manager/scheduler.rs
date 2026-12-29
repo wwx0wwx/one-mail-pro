@@ -17,6 +17,7 @@ use common::{
     config::mailstore::spamfilter,
     gateway::store::{ExternalPublicKeyStore, KEY_CHECK_INTERVAL},
 };
+use email::message::sent::SentCopy;
 use registry::{
     schema::{
         enums::{TaskSpamFilterMaintenanceType, TaskStoreMaintenanceType, TaskType},
@@ -64,6 +65,7 @@ enum Event {
     CalculateMetrics,
     TrainSpamClassifier,
     CheckExternalPublicKeys,
+    RepairSentCopies,
     RenewNodeIdLease,
     // SPDX-SnippetBegin
     // SPDX-FileCopyrightText: 2020 OnemailPro
@@ -83,6 +85,8 @@ enum Event {
 struct Queue {
     heap: BinaryHeap<Action>,
 }
+
+const SENT_COPY_REPAIR_INTERVAL: Duration = Duration::from_secs(60);
 
 // SPDX-SnippetBegin
 // SPDX-FileCopyrightText: 2020 OnemailPro
@@ -155,6 +159,10 @@ pub fn spawn_task_scheduler(inner: Arc<Inner>) {
             queue.schedule(
                 Instant::now() + KEY_CHECK_INTERVAL,
                 Event::CheckExternalPublicKeys,
+            );
+            queue.schedule(
+                Instant::now() + SENT_COPY_REPAIR_INTERVAL,
+                Event::RepairSentCopies,
             );
 
             // OTEL Push Metrics
@@ -553,6 +561,18 @@ pub fn spawn_task_scheduler(inner: Arc<Inner>) {
                             }
                         }
                     }
+                    Event::RepairSentCopies => {
+                        queue.schedule(
+                            Instant::now() + SENT_COPY_REPAIR_INTERVAL,
+                            Event::RepairSentCopies,
+                        );
+                        if let Err(err) = server.repair_pending_sent_copies().await {
+                            trc::error!(
+                                err.details("Failed to repair pending Sent copies")
+                                    .caused_by(trc::location!())
+                            );
+                        }
+                    }
                     Event::TrainSpamClassifier => {
                         if let Some(train_interval) = server
                             .core
@@ -859,6 +879,7 @@ impl Event {
             Event::CalculateMetrics => "calculateMetrics",
             Event::TrainSpamClassifier => "trainSpamClassifier",
             Event::CheckExternalPublicKeys => "checkExternalPublicKeys",
+            Event::RepairSentCopies => "repairSentCopies",
             Event::RenewNodeIdLease => "renewNodeIdLease",
             // SPDX-SnippetBegin
             // SPDX-FileCopyrightText: 2020 OnemailPro

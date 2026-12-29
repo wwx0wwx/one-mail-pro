@@ -117,12 +117,11 @@ async fn insert_safe_defaults(bp: &mut Bootstrap) -> trc::Result<()> {
         subspace: store::Subspace::System,
         key: vec![crate::KV_SEARCH_SUBSTRING_VERSION],
     };
-    if bp
+    let search_version = bp
         .data_store
         .get_value::<u32>(search_version_key.clone())
-        .await?
-        != Some(1)
-    {
+        .await?;
+    if !search_substring_version_is_current(search_version) {
         let mut batch = BatchBuilder::new();
         batch
             .set(
@@ -130,7 +129,7 @@ async fn insert_safe_defaults(bp: &mut Bootstrap) -> trc::Result<()> {
                     subspace: search_version_key.subspace,
                     key: search_version_key.key,
                 }),
-                1u32.to_le_bytes().to_vec(),
+                SEARCH_SUBSTRING_VERSION.to_be_bytes().to_vec(),
             )
             .schedule_task(Task::StoreMaintenance(TaskStoreMaintenance {
                 maintenance_type: TaskStoreMaintenanceType::ReindexAccounts,
@@ -644,6 +643,39 @@ async fn insert_safe_defaults(bp: &mut Bootstrap) -> trc::Result<()> {
     }
 
     Ok(())
+}
+
+const SEARCH_SUBSTRING_VERSION: u32 = 2;
+#[cfg(test)]
+const SEARCH_SUBSTRING_LEGACY_V1_BE: u32 = 1;
+#[cfg(test)]
+const SEARCH_SUBSTRING_LEGACY_V1_LE: u32 = 0x0100_0000;
+
+fn search_substring_version_is_current(version: Option<u32>) -> bool {
+    version == Some(SEARCH_SUBSTRING_VERSION)
+}
+
+#[cfg(test)]
+mod search_version_tests {
+    use super::{
+        SEARCH_SUBSTRING_LEGACY_V1_BE, SEARCH_SUBSTRING_LEGACY_V1_LE, SEARCH_SUBSTRING_VERSION,
+        search_substring_version_is_current,
+    };
+
+    #[test]
+    fn treats_only_the_canonical_v2_value_as_current() {
+        assert!(search_substring_version_is_current(Some(
+            SEARCH_SUBSTRING_VERSION
+        )));
+        assert!(!search_substring_version_is_current(Some(
+            SEARCH_SUBSTRING_LEGACY_V1_BE
+        )));
+        assert!(!search_substring_version_is_current(Some(
+            SEARCH_SUBSTRING_LEGACY_V1_LE
+        )));
+        assert!(!search_substring_version_is_current(None));
+        assert!(!search_substring_version_is_current(Some(0)));
+    }
 }
 
 const V1_0_0_LAST_PERMISSION: Permission = Permission::SysWebHookQuery;

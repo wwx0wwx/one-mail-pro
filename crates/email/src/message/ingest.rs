@@ -129,6 +129,9 @@ pub enum IngestSource<'x> {
     Imap {
         train_classifier: bool,
     },
+    SentCopy {
+        train_classifier: bool,
+    },
     Restore,
 }
 
@@ -374,14 +377,17 @@ impl EmailIngest for Server {
             IngestSource::Smtp { .. } => true,
             _ => false,
         };
-        let duplicate = if !thread_result.duplicate_ids.is_empty()
-            && (skip_smtp_duplicate || matches!(params.source, IngestSource::Imap { .. }))
-        {
+        let expected_blob_hash = params
+            .blob_hash
+            .cloned()
+            .unwrap_or_else(|| BlobHash::generate(params.raw_message));
+        let duplicate = if !thread_result.duplicate_ids.is_empty() && skip_smtp_duplicate {
             Box::pin(checks::has_duplicate_in(
                 self,
                 account_id,
                 &thread_result.duplicate_ids,
                 params.mailbox_ids.first().copied().unwrap_or(INBOX_ID),
+                &expected_blob_hash,
             ))
             .await
             .caused_by(trc::location!())?
@@ -644,7 +650,9 @@ impl EmailIngest for Server {
 
                 is_spam
             }
-            IngestSource::Jmap { train_classifier } | IngestSource::Imap { train_classifier } => {
+            IngestSource::Jmap { train_classifier }
+            | IngestSource::Imap { train_classifier }
+            | IngestSource::SentCopy { train_classifier } => {
                 // Determine spam training
                 if train_classifier && self.core.spam.enabled {
                     if params.keywords.contains(&Keyword::Junk) {
@@ -682,7 +690,9 @@ impl EmailIngest for Server {
 
         let encryption = match params.source {
             IngestSource::Jmap { .. } if params.keywords.contains(&Keyword::Draft) => None,
-            IngestSource::Jmap { .. } | IngestSource::Imap { .. } => account
+            IngestSource::Jmap { .. }
+            | IngestSource::Imap { .. }
+            | IngestSource::SentCopy { .. } => account
                 .encryption()
                 .filter(|e| self.core.email.encrypt && e.encrypt_on_append),
             IngestSource::Smtp { .. } => account.encryption().filter(|_| self.core.email.encrypt),
@@ -925,7 +935,9 @@ impl EmailIngest for Server {
         } else if !message_ids.is_empty()
             && matches!(
                 params.source,
-                IngestSource::Jmap { .. } | IngestSource::Imap { .. }
+                IngestSource::Jmap { .. }
+                    | IngestSource::Imap { .. }
+                    | IngestSource::SentCopy { .. }
             )
         {
             Some(PendingThread::new(
@@ -962,7 +974,9 @@ impl EmailIngest for Server {
                     }
                 }
                 IngestSource::Jmap { .. } | IngestSource::Restore => MessageIngestEvent::JmapAppend,
-                IngestSource::Imap { .. } => MessageIngestEvent::ImapAppend,
+                IngestSource::Imap { .. } | IngestSource::SentCopy { .. } => {
+                    MessageIngestEvent::ImapAppend
+                }
             },
             encrypted: is_encrypted,
             mailbox_ids: std::mem::take(&mut params.mailbox_ids),

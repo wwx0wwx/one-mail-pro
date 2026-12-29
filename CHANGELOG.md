@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. This project adheres to [Semantic Versioning](http://semver.org/).
 
+## [0.1.4] - 2026-12-29
+
+### Fixed
+- Stopped IMAP `APPEND` from merging messages that share a Message-ID but differ in body or attachments; only an exact raw-message match of an SMTP-saved Sent copy reuses its UID, and the lookup is confined to the target mailbox.
+- Serialized authenticated SMTP submissions per account so concurrent quota checks cannot both pass; each accepted message now records a graded pending Sent copy before queueing, legacy 40-byte pending keys are repaired and the retry runs on its own 60-second schedule.
+- Indexed raw From, To, Cc, Bcc and custom header values and searched them as true substrings, so address fragments, Message-ID fragments and header punctuation are found.
+- Made the search-index format marker version comparison endianness-explicit and rebuilt existing v0.1.3 indexes exactly once (missing, big-endian 1 and the old little-endian bytes all upgrade to version 2).
+- Kept the last valid configuration backup when saving after a fallback, validating the current file before atomically replacing `.bak`.
+- Required `backup_manifest.json` for logical import by default, added `--allow-legacy-import` for old directory dumps with a preflight check of every data subspace, and reported manifest read errors instead of treating them as legacy backups.
+
 ## [0.1.3] - 2026-12-29
 
 ### Fixed

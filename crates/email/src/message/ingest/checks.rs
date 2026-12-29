@@ -6,8 +6,8 @@
 
 use crate::{
     cache::{MessageCacheFetch, email::MessageCacheAccess, mailbox::MailboxCacheAccess},
-    mailbox::{JUNK_ID, Mailbox, SENT_ID, lookup::MailboxLookup},
-    message::messagedata::{EmailMessageData, MessageData},
+    mailbox::{Mailbox, SENT_ID, lookup::MailboxLookup},
+    message::messagedata::{EmailMessageData, MessageData, MetadataForm, MetadataValue},
 };
 use common::Server;
 use store::{
@@ -17,7 +17,10 @@ use store::{
 };
 use tinyvec::TinyVec;
 use trc::AddContext;
-use types::{collection::Collection, field::Field, keyword::DRAFT, special_use::SpecialUse};
+use types::{
+    blob_hash::BlobHash, collection::Collection, field::Field, keyword::DRAFT,
+    special_use::SpecialUse,
+};
 
 const DRAFT_BIT: u32 = 1 << DRAFT;
 
@@ -33,8 +36,9 @@ pub(super) async fn has_duplicate_in(
     account_id: u32,
     duplicate_ids: &[u32],
     mailbox_id: u32,
+    blob_hash: &BlobHash,
 ) -> trc::Result<Option<DuplicateMessage>> {
-    let is_target = |target: u32| target == mailbox_id || target == JUNK_ID;
+    let mut candidates = Vec::new();
     if let Some(cache) = server.fresh_messages(account_id) {
         for document_id in duplicate_ids {
             let Some(message) = cache.email_by_id(document_id) else {
@@ -44,40 +48,60 @@ pub(super) async fn has_duplicate_in(
                 && let Some(mailbox) = message
                     .mailboxes()
                     .iter()
-                    .find(|mailbox| is_target(mailbox.mailbox_id))
+                    .find(|mailbox| mailbox.mailbox_id == mailbox_id)
             {
-                return Ok(Some(DuplicateMessage {
-                    document_id: *document_id,
-                    uid: mailbox.uid,
-                    thread_id: message.thread_id(),
-                    change_id: cache
+                candidates.push((
+                    *document_id,
+                    mailbox.uid,
+                    message.thread_id(),
+                    cache
                         .message_data(*document_id)
                         .map_or(u64::MAX, |data| data.change_id),
-                }));
+                ));
             }
         }
+    } else {
+        let documents = sorted_ids(duplicate_ids);
+        server
+            .message_datas(account_id, &documents, |document_id, data| {
+                if data.keywords & DRAFT_BIT == 0
+                    && let Some(mailbox) = data
+                        .mailboxes
+                        .iter()
+                        .find(|mailbox| mailbox.mailbox_id == mailbox_id)
+                {
+                    candidates.push((document_id, mailbox.uid, data.thread_id, data.change_id));
+                }
+                Ok(true)
+            })
+            .await
+            .caused_by(trc::location!())?;
+    }
+    if candidates.is_empty() {
         return Ok(None);
     }
 
-    let documents = sorted_ids(duplicate_ids);
+    let documents: Vec<u32> = candidates.iter().map(|(id, ..)| *id).collect();
     let mut found = None;
     server
-        .message_datas(account_id, &documents, |document_id, data| {
-            if found.is_none()
-                && data.keywords & DRAFT_BIT == 0
-                && let Some(mailbox) = data
-                    .mailboxes
-                    .iter()
-                    .find(|mailbox| is_target(mailbox.mailbox_id))
-            {
+        .message_metadata(account_id, &documents, |document_id, bytes| {
+            let Some(&(_, uid, thread_id, change_id)) =
+                candidates.iter().find(|(id, ..)| *id == document_id)
+            else {
+                return Ok(true);
+            };
+            let value = MetadataValue::decode(bytes, MetadataForm::Structure)?;
+            if value.unarchive()?.blob_hash() == *blob_hash {
                 found = Some(DuplicateMessage {
                     document_id,
-                    uid: mailbox.uid,
-                    thread_id: data.thread_id,
-                    change_id: data.change_id,
+                    uid,
+                    thread_id,
+                    change_id,
                 });
+                Ok(false)
+            } else {
+                Ok(true)
             }
-            Ok(true)
         })
         .await
         .caused_by(trc::location!())?;
